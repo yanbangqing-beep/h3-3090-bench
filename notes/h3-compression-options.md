@@ -14,7 +14,14 @@
 
 50 个 block 的校准在这张卡上花了 24 分钟；作者称 8 场景按眼看的画质没掉。
 
-**卡点**：nunchaku 的预编译 wheel 对 torch 2.12/cu130 没有对应版本，本机 venv 也没 pip（要经 `/tmp/pipdst` 引导）。下一步若要试，先确认 nunchaku 是否支持 cu130 或是否要单独降 torch。
+**卡点已解（2026-12-07 实测）**：
+
+- PyPI 上的 `nunchaku 0.16.1` 只是 Python 包（`py3-none-any`），不带 kernel；kernel 在 GitHub Releases 的 wheel 里。
+- release 列表要跟进 301 重定向（`api.github.com/repositories/884123664/releases`）。`v1.3.0dev20260306` 共 28 个 asset，**包含** `nunchaku-1.3.0.dev20260306+cu13.0torch2.12-cp312-cp312-linux_x86_64.whl`（132 MB），与本机 python 3.12.3 + torch 2.12.1+cu130 精确匹配。
+- 下载走 `https://gh-proxy.com/https://github.com/...`（直连约 50–200 KB/s，代理 61 s 下完 132 MB）。
+- 安装：`PYTHONPATH=/tmp/pipdst .venv/bin/python -m pip install --target /tmp/nunck --no-deps --no-index <wheel>`（本机 venv 无 pip，用解包出来的 pip 做引导）。
+- 导入：`PYTHONPATH=/tmp/nunck:/tmp/minideps` 下 `import nunchaku` 成功，`_C.ops` 暴露 `gemm_w4a4` / `quantize_w4a4_act_fuse_lora` / `attention_fp16` 等；sm_86 通过（`setup.py` 的 `get_sm_targets()` 白名单里本就有 `86`）。
+- 还差一步：跑真实模型要 W4A4 权重 + `sztlink/h3-consumer-bench` 的 loader（build diffusers 模块化 H3 pipeline 分支、替换 300 个 block linear、预计算 AdaLN 表、视频 VAE leaf-offload）。
 
 ## 2. Video Rebirth HyperFlow H3 Flash
 
