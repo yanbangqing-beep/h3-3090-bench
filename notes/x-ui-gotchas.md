@@ -35,3 +35,17 @@ With an image attached, `keyboard.insertText` right after `setInputFiles` can si
 ## Over-limit drafts: the Post button stays disabled and forced clicks do nothing
 
 A Chinese tweet of 277 characters is ~500 weight (CJK counts 2), well past the 280 limit. In that state `button[data-testid="tweetButton"]` is `disabled`, and setting `b.disabled=false` then clicking is silently reverted by React — the page just stays on `x.com/compose/post`. Always compute the weight first (CJK/emoji = 2, ASCII = 1) and keep replies under 270.
+
+## Video posts: `setInputFiles` on the dialog input, CDP text entry, CDP click
+
+A video in the composer covers the editor with an overlay: `page.click('div[data-testid="tweetTextarea_0"]')` times out with `<div> intercepts pointer events`, and clicking `Remove media` fails the same way. Two identical `input[data-testid="fileInput"]` nodes exist (modal + inline composer), so a bare `input[type="file"]` selector is ambiguous. Working sequence:
+
+1. `page.setInputFiles('div[role="dialog"] input[data-testid="fileInput"]', absPath)` — attaches without any pointer action.
+2. `page.evaluate(() => document.querySelector('div[role="dialog"] div[data-testid="tweetTextarea_0"]').focus())`.
+3. Type with `page.cdp("Input.insertText", { text })` per line and `page.cdp("Input.dispatchKeyEvent", { type: "keyDown"/"keyUp", key: "Enter", ... })` for newlines. `keyboard.insertText` after a programmatic focus raised a spurious `file chooser cancelled` error here; CDP input does not.
+4. Poll `button[data-testid="tweetButton"]` until `disabled === false` (video processing keeps it disabled, ~20 s for a 2 MB clip).
+5. Click with `Input.dispatchMouseEvent` mouseMoved/mousePressed/mouseReleased at the button's centre from `getBoundingClientRect()`. Afterwards `location.href` becomes `https://x.com/home`; confirm the post exists by loading the profile and reading the newest `article`.
+
+## File channel 3090 → Mac exists: `scp ubuntu-home:...`
+
+Earlier rounds treated the remote as shell-only and shipped 1080p crops through base64 in tool output. Not needed: `~/.ssh/config` has `Host ubuntu-home` (`Port 22222`, ProxyCommand through the Seoul relay), so `scp -o BatchMode=yes ubuntu-home:'/media/hunter/文档/pi-H3/videos/x.mp4' ./x.mp4` works from the Mac shell. Third-party hosts were tried first and failed or annoyed: `0x0.st` → 503, `tmpfiles.org` API accepts the upload but its `/dl/` link returns an HTML viewer page, `litterbox.catbox.moe` → 500.
