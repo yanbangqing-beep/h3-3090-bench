@@ -48,6 +48,20 @@ matters more than it sounds — see *The cache trap* below.
 Sparse attention is worth **2.1×** at 8 steps and 1.7–2.7× at 2–4 steps. It saves time,
 not memory: VRAM is flat at ~23 GB either way.
 
+### The single-switch ablation, in one line
+
+Same weights, same 8 steps, same seed, only the attention node swapped:
+
+```
+132.1 s -> 62.0 s          (2.1x)
+23.35 GB -> 23.37 GB       (+0.02 GB, noise)
+```
+
+Time and memory are two different switches. Sparse attention, step distillation and
+model hot-swapping buy **time**. Resolution, VAE residency and how many models are
+resident at once buy **memory**. Tuning one while worrying about the other is how people
+end up slow *and* out of VRAM.
+
 ### Resolution trade-off (ref2va, 8 steps, dense, 124 frames)
 
 | Resolution | Time | VRAM peak |
