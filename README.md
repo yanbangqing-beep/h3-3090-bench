@@ -46,7 +46,7 @@ figure. See *The cache trap* below for the other way timings lie.
 | Family | Steps | Attention | Time | VRAM peak |
 |---|---|---|---|---|
 | fl2va | 2 | dense | 48.0 s | 23.31 GB |
-| fl2va | 2 | spark | **18.0 s** | 23.33 GB |
+| fl2va | 2 | spark | **18.0 s** (warm) | 23.33 GB |
 | fl2va | 4 | dense | 66.0 s | 23.29 GB |
 | fl2va | 4 | spark | **30.0 s** | 23.33 GB |
 | ref2va | 4 | dense | 64.0 s | 23.47 GB |
@@ -56,6 +56,9 @@ figure. See *The cache trap* below for the other way timings lie.
 
 Sparse attention is worth **2.1×** at 8 steps and 1.7–2.7× at 2–4 steps. It saves time,
 not memory: VRAM is flat at ~23 GB either way.
+
+Timings in this table are the flat **warm** case (weights resident). Add about 18 s the
+first time you run after a restart; the ratio between the rows does not change.
 
 ### Resolution trade-off (ref2va, 8 steps, dense, 124 frames)
 
@@ -69,7 +72,7 @@ not memory: VRAM is flat at ~23 GB either way.
 
 | Length | Frames | 2 steps | 4 steps | 4-step cost |
 |---|---|---|---|---|
-| 5 s | 124 | 18.0 s | 30.0 s | 1.67× |
+| 5 s | 124 | 18.0 s (warm) | 30.0 s (warm) | 1.67× |
 | 10 s | 243 | 54.9 s | 94.1 s | 1.71× |
 | 15 s | 362 | 94.1 s | 136.1 s | **1.45×** |
 
