@@ -212,3 +212,7 @@ ComfyUI 社区把短片段 OOM 归因到"规划器预算乐观"，有人报告 `
 
 复现方法：`systemctl --user stop pi-h3-comfyui` → `~/Documents/Codex/2026-12-04/hi/outputs/start-pi-h3.sh --port 8190 --vram-headroom 1` → `run-h1.py`（`bench-h1.py`，`S` 改成 8190）→ 跑完杀 8190 实例并 `systemctl --user start pi-h3-comfyui`。
 **坑**：`pkill -f "port 8190"` 会连自己的 SSH 会话一起打死（命令行里含同一字符串），要用不含该串的匹配或按 PID 杀。
+
+## DWD UltraFrame 1.1 on 3090 (2026-12-07)
+
+First 3090 run of the zero-VAE adapter: 1920×1088 / 124 frames / 2+1 Fast, cold start = **106.6 s** end-to-end (mp4 encode included), peak **23864 MiB** (23.3 GB of 24). The "~10 GB saved" is a decode-peak claim; on 24 GB the int8 UNet sets the floor, so the win here is time and resolution rather than headroom. Details and install gotchas: `notes/dwd-ultraframe-3090.md`.
