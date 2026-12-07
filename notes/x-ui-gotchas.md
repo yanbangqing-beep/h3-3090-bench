@@ -23,3 +23,7 @@ Skipping either confirm dialog looks successful in the script and changes nothin
 ## Deleting
 
 Caret → menu item matching `^Delete` → `confirmationSheetConfirm`. Deleting a post with replies also deletes the thread under it.
+
+## Reply via intent URL: wait 6 s, then verify the URL changed
+
+`https://x.com/intent/post?in_reply_to=<id>&text=...` sometimes lands on Home (posted) and sometimes stays on the intent URL with the composer filled and nothing sent. The difference is timing, not the button: after `goto`, wait **6000 ms**, confirm `composer true`, then click `tweetButton`. After the click, read `location.href` — if it is still `x.com/intent/post?...` the reply did **not** go out; retrying from scratch works. Waiting only 1500 ms produced two silent failures in the same session (verified by opening each target thread and checking for our handle).
