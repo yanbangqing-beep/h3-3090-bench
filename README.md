@@ -1,18 +1,5 @@
 # MiniMax H3 on a single RTX 3090 (24 GB)
 
-## If you only need the short version
-
-| Question | Answer |
-|---|---|
-| 5 s clip, 544×960 | **18.0 s** (2-step + sparse), 23.3 GB |
-| 15 s clip, 544×960 | **94.1 s** (2-step + sparse) |
-| 768p 5 s | **58.0 s** (2-step + sparse) |
-| Does sparse attention save VRAM? | No. 23.35 vs 23.37 GB |
-| Can an LLM share the card? | Idle yes (15.4 GB resident), while rendering no (23.2 GB peak) |
-| Does a bigger GPU help? | Headroom, not speed — 32 GB makes co-residency possible |
-
-Everything below is measured, not estimated, and every run started from a cold cache.
-
 Measured wall-clock times and VRAM peaks for MiniMax H3 video generation with the
 pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
 
@@ -61,20 +48,6 @@ matters more than it sounds — see *The cache trap* below.
 Sparse attention is worth **2.1×** at 8 steps and 1.7–2.7× at 2–4 steps. It saves time,
 not memory: VRAM is flat at ~23 GB either way.
 
-### The single-switch ablation, in one line
-
-Same weights, same 8 steps, same seed, only the attention node swapped:
-
-```
-132.1 s -> 62.0 s          (2.1x)
-23.35 GB -> 23.37 GB       (+0.02 GB, noise)
-```
-
-Time and memory are two different switches. Sparse attention, step distillation and
-model hot-swapping buy **time**. Resolution, VAE residency and how many models are
-resident at once buy **memory**. Tuning one while worrying about the other is how people
-end up slow *and* out of VRAM.
-
 ### Resolution trade-off (ref2va, 8 steps, dense, 124 frames)
 
 | Resolution | Time | VRAM peak |
@@ -103,6 +76,20 @@ Longer clips amortise the extra steps: going 10 s → 15 s adds 42 s of render b
 
 A single 3090 does 768p 5 s in 58 s — **not** in "under 40 s". Claims in that range are
 usually a shorter clip, a smaller resolution, or a warm cache.
+
+### What happens on 16 GB
+
+ComfyUI started with `--reserve-vram 8` (8 GB held back, ~16 GB usable), same graph,
+cold cache:
+
+| Setting | Time | VRAM peak |
+|---|---|---|
+| 544x960, 2-step + sparse, 24 GB | 18.0 s | 23.33 GB |
+| 544x960, 2-step + sparse, ~16 GB | **38.0 s** | 17.42 GB |
+
+It runs. The cost is **2.1x the time** — weights get swapped to system RAM and GPU
+utilisation drops to 54%. This is a software cap, not a real 16 GB card, so treat it as
+a lower bound on what 16 GB allows.
 
 ### Residency (can an LLM live next to H3?)
 
