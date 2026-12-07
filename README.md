@@ -158,3 +158,8 @@ then submit once. Times are wall-clock from submit to the last frame written, in
 model load; a warm run is much faster and not comparable.
 
 Measured 2026-12-07. Hardware and numbers only — no cherry-picking of seeds; seed 42 throughout.
+
+## Notes
+
+- [claims-and-evidence.md](notes/claims-and-evidence.md) — every number quoted here and on X, mapped to the run label it came from. Rows marked *author* are someone else's measurement, not ours.
+- [helio-h3-ultra.md](notes/helio-h3-ultra.md) — the Helio sub-3-bit H3 release, its real VRAM caps, and the 7.80 GB emulation trick.
