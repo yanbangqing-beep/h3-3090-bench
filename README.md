@@ -3,9 +3,18 @@
 Measured wall-clock times and VRAM peaks for MiniMax H3 video generation with the
 pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
 
-Everything here was produced on the same machine with the same prompt and seed, and
-**every run started from a cold cache** (ComfyUI restarted beforehand). That last point
-matters more than it sounds — see *The cache trap* below.
+Everything here was produced on the same machine with the same prompt and seed.
+
+**Two timings, not one.** "Restart ComfyUI" does not clear the OS file cache, so the same
+run costs very different wall-clock time depending on whether the weights are already in
+memory:
+
+- **warm / resident** — weights already in VRAM or page cache: 18.0 s for 544x960, 5 s
+- **cold start** — first run after a restart with the disks not cached: 36.0 s
+
+Every table below reports the **run time as measured**, and where it matters the text
+says which. If you compare against a number from a fresh machine, expect the cold-start
+figure. See *The cache trap* below for the other way timings lie.
 
 ## Hardware
 
@@ -84,12 +93,14 @@ cold cache:
 
 | Setting | Time | VRAM peak |
 |---|---|---|
-| 544x960, 2-step + sparse, 24 GB | 18.0 s | 23.33 GB |
-| 544x960, 2-step + sparse, ~16 GB | **38.0 s** | 17.42 GB |
+| 544x960, 2-step + sparse, 24 GB, first run after restart | 36.0 s | 23.33 GB |
+| 544x960, 2-step + sparse, 24 GB, weights already resident | **18.0 s** | 23.20 GB |
+| 544x960, 2-step + sparse, ~16 GB, first run after restart | **38.0 s** | 17.42 GB |
 
-It runs. The cost is **2.1x the time** — weights get swapped to system RAM and GPU
-utilisation drops to 54%. This is a software cap, not a real 16 GB card, so treat it as
-a lower bound on what 16 GB allows.
+It runs, and the cost is small: **about 1.06x** against the same cold-start baseline —
+GPU utilisation drops to 54% while weights stream from system RAM, but the wall clock
+barely moves. This is a software cap, not a real 16 GB card, so treat it as a lower
+bound on what 16 GB allows.
 
 ### Residency (can an LLM live next to H3?)
 
