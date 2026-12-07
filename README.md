@@ -1,5 +1,18 @@
 # MiniMax H3 on a single RTX 3090 (24 GB)
 
+## If you only need the short version
+
+| Question | Answer |
+|---|---|
+| 5 s clip, 544×960 | **18.0 s** (2-step + sparse), 23.3 GB |
+| 15 s clip, 544×960 | **94.1 s** (2-step + sparse) |
+| 768p 5 s | **58.0 s** (2-step + sparse) |
+| Does sparse attention save VRAM? | No. 23.35 vs 23.37 GB |
+| Can an LLM share the card? | Idle yes (15.4 GB resident), while rendering no (23.2 GB peak) |
+| Does a bigger GPU help? | Headroom, not speed — 32 GB makes co-residency possible |
+
+Everything below is measured, not estimated, and every run started from a cold cache.
+
 Measured wall-clock times and VRAM peaks for MiniMax H3 video generation with the
 pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
 
