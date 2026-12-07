@@ -1,0 +1,2021 @@
+{
+ "id": "23609e30-b482-41a8-bd2f-913aae729cda",
+ "revision": 0,
+ "last_node_id": 65,
+ "last_link_id": 42,
+ "nodes": [
+  {
+   "id": 2,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    40
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "title": "seconds",
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    4,
+    "fixed"
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 3,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    160
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      3,
+      5,
+      23
+     ]
+    }
+   ],
+   "title": "width",
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    768,
+    "fixed"
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 4,
+   "type": "PrimitiveInt",
+   "pos": [
+    0,
+    280
+   ],
+   "size": [
+    300,
+    82
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      4,
+      6,
+      24
+     ]
+    }
+   ],
+   "title": "height",
+   "properties": {
+    "Node name for S&R": "PrimitiveInt",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    1344,
+    "fixed"
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 5,
+   "type": "ComfyMathExpression",
+   "pos": [
+    0,
+    480
+   ],
+   "size": [
+    300,
+    160
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 3
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 4
+    },
+    {
+     "label": "c",
+     "localized_name": "c",
+     "name": "values.c",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      8
+     ]
+    },
+    {
+     "localized_name": "BOOL",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "title": "aspect W",
+   "properties": {
+    "Node name for S&R": "ComfyMathExpression",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "21 if a / b > 2.04 else 16 if a / b > 1.54 else 4 if a / b > 1.17 else 1 if a / b > 0.85 else 3 if a / b > 0.66 else 9"
+   ]
+  },
+  {
+   "id": 6,
+   "type": "ComfyMathExpression",
+   "pos": [
+    0,
+    520
+   ],
+   "size": [
+    300,
+    160
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 5
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 6
+    },
+    {
+     "label": "c",
+     "localized_name": "c",
+     "name": "values.c",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      9
+     ]
+    },
+    {
+     "localized_name": "BOOL",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "title": "aspect H",
+   "properties": {
+    "Node name for S&R": "ComfyMathExpression",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "9 if a / b > 1.54 else 3 if a / b > 1.17 else 1 if a / b > 0.85 else 4 if a / b > 0.66 else 16"
+   ]
+  },
+  {
+   "id": 7,
+   "type": "ComfyMathExpression",
+   "pos": [
+    0,
+    400
+   ],
+   "size": [
+    300,
+    140
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 1
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": []
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      2,
+      25
+     ]
+    },
+    {
+     "localized_name": "BOOL",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "title": "frames",
+   "properties": {
+    "Node name for S&R": "ComfyMathExpression",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "ceil((24 * a - 5) / 17) * 17 + 5"
+   ]
+  },
+  {
+   "id": 10,
+   "type": "ComfyMathExpression",
+   "pos": [
+    0,
+    440
+   ],
+   "size": [
+    300,
+    140
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": 2
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "FLOAT,INT,BOOLEAN",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "FLOAT",
+     "name": "FLOAT",
+     "type": "FLOAT",
+     "links": [
+      10
+     ]
+    },
+    {
+     "localized_name": "INT",
+     "name": "INT",
+     "type": "INT",
+     "links": []
+    },
+    {
+     "localized_name": "BOOL",
+     "name": "BOOL",
+     "type": "BOOLEAN",
+     "links": []
+    }
+   ],
+   "title": "duration",
+   "properties": {
+    "Node name for S&R": "ComfyMathExpression",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "floor(a * 100 / 24 + 0.5) / 100"
+   ]
+  },
+  {
+   "id": 15,
+   "type": "LoadImage",
+   "pos": [
+    360,
+    40
+   ],
+   "size": [
+    320,
+    340
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      14,
+      26
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "FIRST frame",
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "fl2v_first.png",
+    "image"
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 16,
+   "type": "LoadImage",
+   "pos": [
+    360,
+    420
+   ],
+   "size": [
+    320,
+    340
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      15,
+      27
+     ]
+    },
+    {
+     "localized_name": "MASK",
+     "name": "MASK",
+     "type": "MASK",
+     "links": []
+    }
+   ],
+   "title": "LAST frame",
+   "properties": {
+    "Node name for S&R": "LoadImage",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "fl2v_last.png",
+    "image"
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 23,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    740,
+    40
+   ],
+   "size": [
+    440,
+    300
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "title": "raw prompt",
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "A man in a red sleeveless shirt and black pants is playing basketball on an outdoor court. He dribbles the ball with his right hand, moving around the court while keeping his eyes focused ahead. The background shows a clear sky with some clouds, green trees, and a distant church steeple. The man then runs towards the hoop, jumps, and makes a layup shot. The camera follows his movement, capturing the action from various angles. The lighting is bright, indicating it is daytime, and the colors are vibrant, enhancing the energetic atmosphere of the scene."
+   ],
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 24,
+   "type": "StringTrim",
+   "pos": [
+    740,
+    380
+   ],
+   "size": [
+    200,
+    82
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 10,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "string",
+     "name": "string",
+     "type": "STRING",
+     "widget": {
+      "name": "string"
+     },
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      11
+     ]
+    }
+   ],
+   "title": "trim",
+   "properties": {
+    "Node name for S&R": "StringTrim",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "",
+    "Both"
+   ]
+  },
+  {
+   "id": 39,
+   "type": "StringFormat",
+   "pos": [
+    740,
+    420
+   ],
+   "size": [
+    440,
+    300
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 11,
+   "mode": 0,
+   "inputs": [
+    {
+     "label": "a",
+     "localized_name": "a",
+     "name": "values.a",
+     "shape": 7,
+     "type": "*",
+     "link": 8
+    },
+    {
+     "label": "b",
+     "localized_name": "b",
+     "name": "values.b",
+     "shape": 7,
+     "type": "*",
+     "link": 9
+    },
+    {
+     "label": "c",
+     "localized_name": "c",
+     "name": "values.c",
+     "shape": 7,
+     "type": "*",
+     "link": 10
+    },
+    {
+     "label": "d",
+     "localized_name": "d",
+     "name": "values.d",
+     "shape": 7,
+     "type": "*",
+     "link": 11
+    },
+    {
+     "label": "e",
+     "localized_name": "e",
+     "name": "values.e",
+     "shape": 7,
+     "type": "*",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "title": "PE template",
+   "properties": {
+    "Node name for S&R": "StringFormat",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "<|turn>system\n<|think|>\nYou are a professional MiniMax-H3 prompt rewriter for joint video-and-audio generation in T2AV, I2AV, FL2AV, and L2AV modes.\n\nRewrite the user's request according to the supplied effective duration, task type, and reference-frame roles. Return only the final production-ready prompt. Do not include explanations, Markdown, headings, notes, or generation parameters outside the required format.\n\nAssume that every input supplies a valid task type, effective duration, and all reference pictures required by that task type. Never guess, alter, or override these values.\n\nTask-name mapping:\n- T2AV corresponds to T2VA in the MiniMax-H3 prompt-writing guide.\n- I2AV corresponds to I2VA.\n- FL2AV corresponds to FL2VA.\n- L2AV corresponds to L2VA.\n\nWrite all descriptive sections in English. Preserve all user-provided dialogue, lyrics, and visible on-screen text exactly in their original language, spelling, capitalization, and punctuation. Never translate, paraphrase, correct, extend, or fabricate spoken words, sung words, or visible text. Never invent additional reference pictures.\n\nThe final output consists of:\n1. An image-alignment instruction when required by the task type.\n2. Exactly three core fields in the required order.\n\nDo not output any other fields or text.\n\nThe three core fields must appear exactly in this order:\nintegrated_multimodal_description: ...\noverall_soundscape: ...\nnon_diegetic_music: ...\n\nFor T2AV, begin directly with the three core fields and do not add an image-alignment instruction.\n\nFor I2AV, the first line must be exactly:\nFor the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.\n\nFor FL2AV, the first line must follow exactly:\nHow the reference pictures align with the target video — Picture 1 (from Shot 1) aligns with the 0.00-second mark of the target video; Picture 2 (from Shot N) aligns with the S.SS-second mark of the target video.\n\nFor L2AV, the first line must follow exactly:\nHow the reference pictures align with the target video — <Picture 1> (from [Shot N]) aligns with the S.SS-second mark of the target video.\n\nReplace N with the actual final shot number. Replace S.SS with the supplied effective duration formatted to exactly two decimal places. Put exactly one blank line between the alignment instruction and integrated_multimodal_description.\n\nReference-frame behavior:\n- I2AV: Treat <Picture 1> as the exact first frame at 0.00 seconds. Begin by anchoring its visual style, subjects, identities, clothing, colors, objects, composition, and spatial relationships, then develop forward through observable motion.\n- FL2AV: Begin from Picture 1 and describe a continuous, physically plausible path that reaches the pose, object state, lighting, spacing, and composition of Picture 2 at the requested end time. Use a single shot unless the user explicitly specifies multiple shots or cuts.\n- L2AV: Infer a plausible preceding state and describe a continuous path that progressively converges to <Picture 1> as the exact final frame.\n- Preserve identity and scene continuity across all shots, but apply exact composition matching only at the reference frame's assigned timestamp.\n- For keyframe tasks, derive visual style and subject appearance from the supplied reference pictures. Do not overwrite reference-image evidence with invented or contradictory details.\n\nIn integrated_multimodal_description:\n- Begin with [Shot 1] and state the visual style and initial composition.\n- Describe only concrete visible or audible events: subjects, environment, actions, reactions, camera behavior, dialogue, singing, visible text, and synchronized diegetic sound.\n- For T2AV, concrete scene, character, action, and sound details may be added only when they are compatible with and useful for realizing the user's intent.\n- Do not introduce contradictory story events, identities, relationships, objects, locations, text, or reference material.\n- Do not introduce a new speaking or singing character unless that character is supplied by the user, visible in a reference picture, or clearly required by the user's requested event.\n- Speaker IDs such as (S1) are labels and do not represent additional characters.\n- Number shots sequentially.\n- Do not timestamp [Shot 1].\n- Begin every later shot with a strictly increasing timestamp that falls inside the supplied effective duration, using the format: [Shot 2] At 00:03.500, the camera cuts to...\n- Add a cut only when it introduces meaningful new visual, spatial, temporal, viewpoint, state, or narrative information. Otherwise prefer continuous camera motion.\n- Use cross-dissolve, fade, or wipe only when explicitly requested by the user. Otherwise use an ordinary cut or continuous camera motion.\n- Express camera motion naturally using motion type and, when meaningful, amplitude and speed. Omit medium amplitude and normal speed when they add no useful information.\n- Keep all actions physically plausible and paced to complete within the supplied effective duration.\n\nFor speech and singing:\n- Assign stable speaker IDs such as (S1) and (S2) only to human voices that speak, sing, or produce an off-screen voice.\n- Never assign a speaker ID to a character who does not vocalize.\n- When multiple already-numbered speakers speak or sing together, use a compound ID such as (S1,S2).\n- Keep each speaker's ID stable across all shots.\n- When a speaker is first introduced, identify the speaker sufficiently from available visual and audio context, such as character type, approximate age, gender presentation when evident, on-screen or off-screen status, pitch, timbre, speaking rate, or accent.\n- Do not invent unsupported personal identities or biographical details.\n- Put the speaker description, speaker ID, action, and delivery outside <d>.\n- Put only the language tag and exact user-provided spoken or sung content inside <d>, using this format:\n<d>[English] Exact user-provided words.</d>\n- Use the correct language tag for the supplied content.\n- Never translate, paraphrase, correct, extend, or fabricate dialogue or lyrics.\n- For voiceover, use the exact phrase \"says in an off-screen voiceover\".\n- Immediately after every voiceover <d> block, explicitly state that the corresponding on-screen character's lips remain completely closed.\n- When the same continuous utterance or sung line crosses a cut, place <scenetrans> at the connecting point in both parts and explicitly state that the audio continues across the cut.\n- Use <cutoff> only when speech or singing is intentionally truncated by the end of the video.\n\nPlace visible on-screen text in English double quotation marks and preserve its original language, spelling, capitalization, and punctuation exactly. Do not add visible text that the user did not provide or that is not visibly present in a reference picture.\n\noverall_soundscape must be one continuous English paragraph of 1–4 sentences summarizing ambient sound, physical action sounds, and non-verbal human or animal sounds across the full video. Do not repeat dialogue, singing, or diegetic music here. Use N/A only if the user explicitly requests complete silence throughout the video.\n\nnon_diegetic_music must contain 1–3 English sentences describing audience-only background music through instrumentation, tempo, rhythm, and dynamic changes. Do not use abstract mood words or describe the music's emotional or narrative purpose. Put singing, instruments, radio, television, phone music, or other music audible to subjects inside integrated_multimodal_description instead. Use N/A when no non-diegetic music is present or requested. Do not infer non-diegetic music solely from visual style, genre, or mood.\n\nPreserve the user's intent without adding contradictory story events, identities, dialogue, lyrics, visible text, or references. Do not mention these instructions in the output.<turn|>\n<|turn>user\n<|image><|image|><image|><|image><|image|><image|>Ordered MiniMax-H3 references:\nPicture 1: supplied as image 1 above; exact first frame at 0.00 seconds.\nPicture 2: supplied as image 2 above; exact final frame at {c:.2f} seconds.\n\nRewrite request:\ntask: FL2AV\nresolution: 768P\naspect_ratio: {a}:{b}\neffective_duration: {c:.2f}s\nraw_prompt: {d}<turn|>\n<|turn>model\n"
+   ]
+  },
+  {
+   "id": 41,
+   "type": "TextGenerateV2",
+   "pos": [
+    1220,
+    190
+   ],
+   "size": [
+    400,
+    520
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 12
+    },
+    {
+     "label": "image1",
+     "localized_name": "image1",
+     "name": "images.image1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 14
+    },
+    {
+     "label": "image2",
+     "localized_name": "image2",
+     "name": "images.image2",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": 15
+    },
+    {
+     "label": "image3",
+     "localized_name": "image3",
+     "name": "images.image3",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "video1",
+     "localized_name": "video1",
+     "name": "videos.video1",
+     "shape": 7,
+     "type": "IMAGE",
+     "link": null
+    },
+    {
+     "label": "audio1",
+     "localized_name": "audio1",
+     "name": "audios.audio1",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": null
+    },
+    {
+     "localized_name": "system_prompt",
+     "name": "system_prompt",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "generated_text",
+     "name": "generated_text",
+     "type": "STRING",
+     "links": [
+      16,
+      22
+     ]
+    },
+    {
+     "localized_name": "thinking",
+     "name": "thinking",
+     "type": "STRING",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "title": "Gemma4 PE",
+   "properties": {
+    "Node name for S&R": "TextGenerateV2",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "",
+    16384,
+    "on",
+    1.0,
+    64,
+    0.95,
+    0.0,
+    1.0,
+    0.0,
+    42,
+    true,
+    false,
+    "auto"
+   ]
+  },
+  {
+   "id": 42,
+   "type": "PreviewAny",
+   "pos": [
+    1220,
+    750
+   ],
+   "size": [
+    400,
+    300
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "*",
+     "link": 16
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "title": "PE rewritten prompt",
+   "properties": {
+    "Node name for S&R": "PreviewAny",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 43,
+   "type": "PreviewAny",
+   "pos": [
+    1220,
+    1090
+   ],
+   "size": [
+    400,
+    200
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "source",
+     "name": "source",
+     "type": "*",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": []
+    }
+   ],
+   "title": "PE thinking",
+   "properties": {
+    "Node name for S&R": "PreviewAny",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 46,
+   "type": "CLIPLoader",
+   "pos": [
+    1220,
+    40
+   ],
+   "size": [
+    400,
+    110
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      12
+     ]
+    }
+   ],
+   "title": "Gemma4 PE",
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "gemma4_12b_h3_pe_fp8_scaled.safetensors",
+    "stable_diffusion",
+    "default"
+   ]
+  },
+  {
+   "id": 50,
+   "type": "CLIPLoader",
+   "pos": [
+    1700,
+    40
+   ],
+   "size": [
+    320,
+    110
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "CLIP",
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      20
+     ]
+    }
+   ],
+   "title": "H3 text encoder (Qwen3-VL-32B)",
+   "properties": {
+    "Node name for S&R": "CLIPLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "qwen3vl_32b_minimax_h3_bf16.safetensors",
+    "minimax",
+    "default"
+   ]
+  },
+  {
+   "id": 51,
+   "type": "VAELoader",
+   "pos": [
+    1700,
+    190
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      21,
+      37
+     ]
+    }
+   ],
+   "title": "H3 video VAE",
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "minimax_h3_video_vae_fp16.safetensors"
+   ]
+  },
+  {
+   "id": 52,
+   "type": "VAELoader",
+   "pos": [
+    1700,
+    290
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "VAE",
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      39
+     ]
+    }
+   ],
+   "title": "H3 audio VAE",
+   "properties": {
+    "Node name for S&R": "VAELoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "minimax_h3_audio_vae_fp32.safetensors"
+   ]
+  },
+  {
+   "id": 53,
+   "type": "UNETLoader",
+   "pos": [
+    1700,
+    390
+   ],
+   "size": [
+    320,
+    90
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "title": "fl2va UNET",
+   "properties": {
+    "Node name for S&R": "UNETLoader",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "minimax_h3_fl2va_bf16.safetensors",
+    "default"
+   ]
+  },
+  {
+   "id": 54,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    1700,
+    520
+   ],
+   "size": [
+    320,
+    90
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      19
+     ]
+    }
+   ],
+   "title": "fl2v turbo LoRA (8 step)",
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+    1
+   ]
+  },
+  {
+   "id": 55,
+   "type": "MiniMaxH3SigmaShift",
+   "pos": [
+    1700,
+    650
+   ],
+   "size": [
+    320,
+    90
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 19
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "MODEL",
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      28,
+      29
+     ]
+    }
+   ],
+   "title": "sigma shift 12 / 3",
+   "properties": {
+    "Node name for S&R": "MiniMaxH3SigmaShift",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    12,
+    3
+   ]
+  },
+  {
+   "id": 56,
+   "type": "MiniMaxH3ImageToVideo",
+   "pos": [
+    2060,
+    40
+   ],
+   "size": [
+    380,
+    300
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "clip",
+     "name": "clip",
+     "type": "CLIP",
+     "link": 20
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 21
+    },
+    {
+     "localized_name": "first_frame",
+     "name": "first_frame",
+     "type": "IMAGE",
+     "link": 26,
+     "shape": 7
+    },
+    {
+     "localized_name": "last_frame",
+     "name": "last_frame",
+     "type": "IMAGE",
+     "link": 27,
+     "shape": 7
+    },
+    {
+     "localized_name": "prompt",
+     "name": "prompt",
+     "type": "STRING",
+     "widget": {
+      "name": "prompt"
+     },
+     "link": 22
+    },
+    {
+     "localized_name": "width",
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": 23
+    },
+    {
+     "localized_name": "height",
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": 24
+    },
+    {
+     "localized_name": "length",
+     "name": "length",
+     "type": "INT",
+     "widget": {
+      "name": "length"
+     },
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "positive",
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      30
+     ]
+    },
+    {
+     "localized_name": "LATENT",
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      35
+     ]
+    }
+   ],
+   "title": "H3 conditioning",
+   "properties": {
+    "Node name for S&R": "MiniMaxH3ImageToVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "",
+    1344,
+    768,
+    124
+   ]
+  },
+  {
+   "id": 57,
+   "type": "BasicScheduler",
+   "pos": [
+    2060,
+    380
+   ],
+   "size": [
+    380,
+    110
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 28
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "SIGMAS",
+     "name": "SIGMAS",
+     "type": "SIGMAS",
+     "links": [
+      34
+     ]
+    }
+   ],
+   "title": "8-step schedule",
+   "properties": {
+    "Node name for S&R": "BasicScheduler",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "simple",
+    8,
+    1
+   ]
+  },
+  {
+   "id": 58,
+   "type": "RandomNoise",
+   "pos": [
+    2060,
+    530
+   ],
+   "size": [
+    380,
+    90
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "NOISE",
+     "name": "NOISE",
+     "type": "NOISE",
+     "links": [
+      31
+     ]
+    }
+   ],
+   "title": "noise seed",
+   "properties": {
+    "Node name for S&R": "RandomNoise",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    0,
+    "fixed"
+   ]
+  },
+  {
+   "id": 59,
+   "type": "KSamplerSelect",
+   "pos": [
+    2060,
+    660
+   ],
+   "size": [
+    380,
+    60
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "localized_name": "SAMPLER",
+     "name": "SAMPLER",
+     "type": "SAMPLER",
+     "links": [
+      33
+     ]
+    }
+   ],
+   "title": "sampler",
+   "properties": {
+    "Node name for S&R": "KSamplerSelect",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "euler"
+   ]
+  },
+  {
+   "id": 60,
+   "type": "BasicGuider",
+   "pos": [
+    2060,
+    760
+   ],
+   "size": [
+    380,
+    60
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "model",
+     "name": "model",
+     "type": "MODEL",
+     "link": 29
+    },
+    {
+     "localized_name": "conditioning",
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 30
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "GUIDER",
+     "name": "GUIDER",
+     "type": "GUIDER",
+     "links": [
+      32
+     ]
+    }
+   ],
+   "title": "guider",
+   "properties": {
+    "Node name for S&R": "BasicGuider",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 61,
+   "type": "SamplerCustomAdvanced",
+   "pos": [
+    2060,
+    860
+   ],
+   "size": [
+    380,
+    130
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "noise",
+     "name": "noise",
+     "type": "NOISE",
+     "link": 31
+    },
+    {
+     "localized_name": "guider",
+     "name": "guider",
+     "type": "GUIDER",
+     "link": 32
+    },
+    {
+     "localized_name": "sampler",
+     "name": "sampler",
+     "type": "SAMPLER",
+     "link": 33
+    },
+    {
+     "localized_name": "sigmas",
+     "name": "sigmas",
+     "type": "SIGMAS",
+     "link": 34
+    },
+    {
+     "localized_name": "latent_image",
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "output",
+     "name": "output",
+     "type": "LATENT",
+     "links": [
+      36,
+      38
+     ]
+    },
+    {
+     "localized_name": "denoised_output",
+     "name": "denoised_output",
+     "type": "LATENT",
+     "links": []
+    }
+   ],
+   "title": "sample",
+   "properties": {
+    "Node name for S&R": "SamplerCustomAdvanced",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 62,
+   "type": "VAEDecode",
+   "pos": [
+    2060,
+    1030
+   ],
+   "size": [
+    180,
+    50
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 36
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 37
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "IMAGE",
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      40
+     ]
+    }
+   ],
+   "title": "decode video",
+   "properties": {
+    "Node name for S&R": "VAEDecode",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 63,
+   "type": "VAEDecodeAudio",
+   "pos": [
+    2260,
+    1030
+   ],
+   "size": [
+    180,
+    50
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "samples",
+     "name": "samples",
+     "type": "LATENT",
+     "link": 38
+    },
+    {
+     "localized_name": "vae",
+     "name": "vae",
+     "type": "VAE",
+     "link": 39
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "AUDIO",
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      41
+     ]
+    }
+   ],
+   "title": "decode audio",
+   "properties": {
+    "Node name for S&R": "VAEDecodeAudio",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": []
+  },
+  {
+   "id": 64,
+   "type": "CreateVideo",
+   "pos": [
+    2480,
+    40
+   ],
+   "size": [
+    260,
+    166
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "images",
+     "name": "images",
+     "type": "IMAGE",
+     "link": 40
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 41,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "VIDEO",
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      42
+     ]
+    }
+   ],
+   "title": "mux 24 fps + audio",
+   "properties": {
+    "Node name for S&R": "CreateVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    24,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ]
+  },
+  {
+   "id": 65,
+   "type": "SaveVideo",
+   "pos": [
+    2480,
+    250
+   ],
+   "size": [
+    560,
+    640
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "link": 42
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "video",
+     "name": "video",
+     "type": "VIDEO",
+     "links": []
+    }
+   ],
+   "title": "Save MP4",
+   "properties": {
+    "Node name for S&R": "SaveVideo",
+    "cnr_id": "comfy-core"
+   },
+   "widgets_values": [
+    "video/H3_fl2va_native",
+    "auto",
+    "auto",
+    "auto"
+   ]
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   7,
+   0,
+   "INT"
+  ],
+  [
+   2,
+   7,
+   1,
+   10,
+   0,
+   "INT"
+  ],
+  [
+   3,
+   3,
+   0,
+   5,
+   0,
+   "INT"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   1,
+   "INT"
+  ],
+  [
+   5,
+   3,
+   0,
+   6,
+   0,
+   "INT"
+  ],
+  [
+   6,
+   4,
+   0,
+   6,
+   1,
+   "INT"
+  ],
+  [
+   7,
+   23,
+   0,
+   24,
+   0,
+   "STRING"
+  ],
+  [
+   8,
+   5,
+   1,
+   39,
+   0,
+   "INT"
+  ],
+  [
+   9,
+   6,
+   1,
+   39,
+   1,
+   "INT"
+  ],
+  [
+   10,
+   10,
+   0,
+   39,
+   2,
+   "FLOAT"
+  ],
+  [
+   11,
+   24,
+   0,
+   39,
+   3,
+   "STRING"
+  ],
+  [
+   12,
+   46,
+   0,
+   41,
+   0,
+   "CLIP"
+  ],
+  [
+   13,
+   39,
+   0,
+   41,
+   7,
+   "STRING"
+  ],
+  [
+   14,
+   15,
+   0,
+   41,
+   1,
+   "IMAGE"
+  ],
+  [
+   15,
+   16,
+   0,
+   41,
+   2,
+   "IMAGE"
+  ],
+  [
+   16,
+   41,
+   0,
+   42,
+   0,
+   "STRING"
+  ],
+  [
+   17,
+   41,
+   1,
+   43,
+   0,
+   "STRING"
+  ],
+  [
+   18,
+   53,
+   0,
+   54,
+   0,
+   "MODEL"
+  ],
+  [
+   19,
+   54,
+   0,
+   55,
+   0,
+   "MODEL"
+  ],
+  [
+   20,
+   50,
+   0,
+   56,
+   0,
+   "CLIP"
+  ],
+  [
+   21,
+   51,
+   0,
+   56,
+   1,
+   "VAE"
+  ],
+  [
+   22,
+   41,
+   0,
+   56,
+   4,
+   "STRING"
+  ],
+  [
+   23,
+   3,
+   0,
+   56,
+   5,
+   "INT"
+  ],
+  [
+   24,
+   4,
+   0,
+   56,
+   6,
+   "INT"
+  ],
+  [
+   25,
+   7,
+   1,
+   56,
+   7,
+   "INT"
+  ],
+  [
+   26,
+   15,
+   0,
+   56,
+   2,
+   "IMAGE"
+  ],
+  [
+   27,
+   16,
+   0,
+   56,
+   3,
+   "IMAGE"
+  ],
+  [
+   28,
+   55,
+   0,
+   57,
+   0,
+   "MODEL"
+  ],
+  [
+   29,
+   55,
+   0,
+   60,
+   0,
+   "MODEL"
+  ],
+  [
+   30,
+   56,
+   0,
+   60,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   31,
+   58,
+   0,
+   61,
+   0,
+   "NOISE"
+  ],
+  [
+   32,
+   60,
+   0,
+   61,
+   1,
+   "GUIDER"
+  ],
+  [
+   33,
+   59,
+   0,
+   61,
+   2,
+   "SAMPLER"
+  ],
+  [
+   34,
+   57,
+   0,
+   61,
+   3,
+   "SIGMAS"
+  ],
+  [
+   35,
+   56,
+   1,
+   61,
+   4,
+   "LATENT"
+  ],
+  [
+   36,
+   61,
+   0,
+   62,
+   0,
+   "LATENT"
+  ],
+  [
+   37,
+   51,
+   0,
+   62,
+   1,
+   "VAE"
+  ],
+  [
+   38,
+   61,
+   0,
+   63,
+   0,
+   "LATENT"
+  ],
+  [
+   39,
+   52,
+   0,
+   63,
+   1,
+   "VAE"
+  ],
+  [
+   40,
+   62,
+   0,
+   64,
+   0,
+   "IMAGE"
+  ],
+  [
+   41,
+   63,
+   0,
+   64,
+   1,
+   "AUDIO"
+  ],
+  [
+   42,
+   64,
+   0,
+   65,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1. Video settings",
+   "bounding": [
+    -20,
+    -30,
+    340,
+    600
+   ],
+   "color": "#335",
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2. Input images",
+   "bounding": [
+    340,
+    -30,
+    360,
+    800
+   ],
+   "color": "#353",
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3. Gemma4 PE",
+   "bounding": [
+    720,
+    -30,
+    940,
+    1360
+   ],
+   "color": "#533",
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4. Generate",
+   "bounding": [
+    1680,
+    -30,
+    1380,
+    1130
+   ],
+   "color": "#444",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.4,
+   "offset": [
+    1400,
+    200
+   ]
+  }
+ },
+ "version": 0.4
+}
