@@ -31,3 +31,7 @@ Caret → menu item matching `^Delete` → `confirmationSheetConfirm`. Deleting 
 ## Image + text posts: click the textarea before typing
 
 With an image attached, `keyboard.insertText` right after `setInputFiles` can silently drop most of the body — one post went out carrying only the trailing URL. Click `div[data-testid="tweetTextarea_0"]` first, then `insertText`, then read back `innerText.length` and refuse to publish if it looks truncated. Caret menus (`Pin to your profile` / `Unpin from profile`) work via `page.evaluate` clicking `button[data-testid="caret"]`; `page.$` does not exist in this harness.
+
+## Over-limit drafts: the Post button stays disabled and forced clicks do nothing
+
+A Chinese tweet of 277 characters is ~500 weight (CJK counts 2), well past the 280 limit. In that state `button[data-testid="tweetButton"]` is `disabled`, and setting `b.disabled=false` then clicking is silently reverted by React — the page just stays on `x.com/compose/post`. Always compute the weight first (CJK/emoji = 2, ASCII = 1) and keep replies under 270.
