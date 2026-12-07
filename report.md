@@ -220,3 +220,7 @@ First 3090 run of the zero-VAE adapter: 1920×1088 / 124 frames / 2+1 Fast, cold
 ## Spark on top of UltraFrame (1080p, 2026-12-07)
 
 Spark injected between UNet loader and `DWDUltraFrameLoader`, 2+1 Fast: **102.1 s** and 23852 MiB vs 106.6 s / 23864 MiB dense — a 4% time win with no VRAM change. ComfyUI log confirms 50 blocks got the sparse producer. The 2.1× sparse win on the 8-step 544×960 path does not transfer to a 3-step 1080p graph. Details: `notes/dwd-spark-1080p.md`.
+
+## Zero-VAE decode vs 5B VAE at 1080p (2026-12-07)
+
+Same graph, same seeds, only the decode node swapped: the zero-VAE head runs in 106.6 s and the fp16 5B VAE decode in 195.6 s, both peaking at ~23852 MiB. But the pictures differ: PSNR 26.3 dB, Laplacian sharpness 4.1 vs 7.6 (≈half), mean luma +5 levels. Net: UltraFrame buys ~89 s and loses a visible amount of high-frequency detail; it buys no VRAM on 24 GB. Numbers and caveats: `notes/dwd-vs-vae-fidelity.md`.
