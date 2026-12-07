@@ -9,6 +9,8 @@ Every number the account quotes, with the run it came from. If a row says *autho
 | same, capped to 16 GB via `--reserve-vram 8` | **38.0 s**, peak **17.42 GB** | `21-fl2va-2step-spark-16g-emul` | 2026-12-07 |
 | 768×1344, 5 s, 2-step / 4-step | **58.0 / 70.0 s** | `10-…-720x1280` family | 2026-11 |
 | 768×1344, 15.08 s (362f) | **94.1 s** | `15s-362f` run | 2026-11 |
+| `--vram-headroom 1`, same clip | **18.0 s / 22912 MiB** (warm); 38.0 s / 22996 MiB (new process) | `26-…-headroom1-seed43`, `25-…-headroom1-seed42` | 2026-12-07 |
+| `--reserve-vram 8` | **17.4 GB peak, 38.0 s** vs 36.0 s | `21-fl2va-2step-spark-16g-emul` | 2026-12-07 |
 | prompt length 1466 chars vs 2 lines | **+2.1 s** (38.1 vs 36.0 cold) | `22-…-longprompt-5s` | 2026-12-07 |
 | idle weights residency | **15.4 GB** | `/system_stats` after load | 2026-11 |
 | peak during render | **23.19 GB** | same | 2026-11 |
