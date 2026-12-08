@@ -1,0 +1,45 @@
+# tela 3090 实测帖（草稿，未发布）
+
+数据来源：`notes/tela-3090.md`（时间线）、`notes/tela-modes-lora-provenance.md`（能力矩阵）、3090 上 `/home/hunter/tela/*.log`。所有数字均为本机 3090 实跑；第三方数字另标来源。
+
+## 版 A：主帖（带图/视频，建议 ≤260 权重）
+```
+3090 24 GB 上把 H3 拆成两条路跑了一遍。
+
+同提示词、同 seed、544×960×124f、2 步：
+
+· ComfyUI + int8 + Spark：40–41.5 s，峰值 23.4 GB
+· tela + int8 + 2 步 DWD adapter：42 s（内部 29.0 s），峰值 23.2 GB
+· tela + int4 W4A8 裸跑：36 s（内部 27.0 s），峰值 15.8 GB
+
+int8 那档要 text_evictions=1 才塞得下；省下的 7.6 GB 不是白给的——见下条。
+```
+
+## 版 B：机制帖（说明为什么 tela 没赢那么多）
+```
+tela 官方说 4090 上比 ComfyUI 快 2.4–3.2×，我在 3090 上量到的是 40–41.5 s 对 36–42 s，差距远小于宣传。
+
+原因不在引擎，在栈：
+· tela int8 那条我挂的是 pi-H3 2 步 DWD adapter，decode 用 SolH3DWDHead（0.23 s）
+· tela int4 那条只能裸跑，decode 走完整 int8 VAE（6.67 s）
+· ComfyUI 那条 decode 也不便宜
+
+所以「tela 更快」在我这里只体现在 15.8 GB 这一档——省显存是真实的，省时间是场景相关的。
+```
+
+## 版 C：开放式提问（拉互动）
+```
+一个我没法自己回答的问题：H3 在 3090 上到底该选哪档？
+
+· int4 11.8 GB，无 adapter，36 s
+· w6a8 16.0 GB，理论能挂 adapter，没试
+· int8 21.0 GB，能挂 adapter，42 s
+
+25 GB 显存的卡塞得下 int8 但会挤掉文本编码器，w6a8 正好在中间。有人试过这档吗，能不能 fold adapter？
+```
+
+## 发布前检查
+- [ ] 权重逐条数（CJK=2），≤280 否则按钮 disabled
+- [ ] 画面用户已看过，明确同意发
+- [ ] 数字与 log 一致（PSNR 15.93 dB 只作「有内容」证据，不写进质量结论）
+- [ ] 与已发互斥帖 2129942433429606647 不重复
