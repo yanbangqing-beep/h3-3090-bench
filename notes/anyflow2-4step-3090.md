@@ -47,3 +47,15 @@
 ## 11:56 发布：Wushu LoRA fold 实测（822 权重）
 - https://x.com/qing392372/status/2130149535175635280 ，配图 `output/h3-tela/stills/wushu-lora-vs-base-f12.jpg`（左无 LoRA / 右 fold）
 - 自回仓库笔记：https://x.com/qing392372/status/2130149597909602432
+
+## 11:58–12:00 六连推（H3 小 LoRA 盘点）与两条回复
+- 串首：https://x.com/qing392372/status/2130149862721130902
+  1 https://x.com/qing392372/status/2130149897555050840 （Prompt-Rewriter，Qwen3-VL-8B，无 Ref2VA）
+  2 https://x.com/qing392372/status/2130149931616743718 （Style-Transfer，触发词 Styl3_transf3r）
+  3 https://x.com/qing392372/status/2130149965301231873 （360 Orbit，rank16 / 208 模块 / 固定 caption）
+  4 https://x.com/qing392372/status/2130150000319774998 （Pika Flex Turbo 2/4/8 步）
+  5 https://x.com/qing392372/status/2130150034431713654 （Wushu v7，唯一自测项）
+- 回 @fanju_ai（int4 编码器 / 换 VAE 省 20 s）：tela 里 decode 只占 3.2 s，没有 20 s 可省，DiT 30.1 才是大头
+  https://x.com/qing392372/status/2130150258219131378
+- 回 @aigcgu（1080p 多少秒 / 和满配差在哪）：1080p 124 帧 163.6 s = 31.7 s/秒；满配差在量化（21.13 dB）
+  https://x.com/qing392372/status/2130150288900112487
