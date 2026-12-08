@@ -170,6 +170,7 @@ single-binary C++/CUDA engine, so "no Python node graph" is the only structural 
 | Engine | Weights | Steps | Step adapter | Wall | Engine-internal | VRAM peak |
 |---|---|---|---|---|---|---|
 | ComfyUI 0.46 + Spark | int8 20.97 GB | 2 | pi-H3 DWD 2-step | 40–41.5 s | — | 23.4 GB |
+| ComfyUI 0.46 + Spark | **w6a8 15.98 GB** | 2 | pi-H3 DWD 2-step | **34.3 s** | 21.98 dB vs int8 | 23.5 GB |
 | tela | int8 20.97 GB | 2 | pi-H3 DWD 2-step (`:fold`) | 42 s | 29.0 s (DiT 14.5, encode 4.9, decode 0.2) | 23.2 GB |
 | tela | int4/W4A8 11.77 GB | 2 | **none** — cannot be folded | 36 s | 27.0 s (DiT 16.0, encode 4.2, decode 6.7) | **15.8 GB** |
 
