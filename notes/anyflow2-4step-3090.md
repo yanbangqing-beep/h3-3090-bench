@@ -43,3 +43,7 @@
   https://x.com/qing392372/status/2130144109801115666
 - 关注 11 个同赛道账号（hancai_hm / niutonian / moorluk921 / aroslionfire / ou_zhen599 / onlymake_ai / video_rebirth / l_ljq94913 / mschinamodel / HackCooking / divahere_ngl），均为已互动或已回复对象，等回关。
 - 教训：X 的「关注」按钮在页面上会匹配到多个（推荐卡片），必须用 `button[data-testid$="-follow"] >> nth=0` 才是头部按钮；点完用 `button[data-testid$="-unfollow"]` 的内文（Following / 正在关注）确认。
+
+## 11:56 发布：Wushu LoRA fold 实测（822 权重）
+- https://x.com/qing392372/status/2130149535175635280 ，配图 `output/h3-tela/stills/wushu-lora-vs-base-f12.jpg`（左无 LoRA / 右 fold）
+- 自回仓库笔记：https://x.com/qing392372/status/2130149597909602432
