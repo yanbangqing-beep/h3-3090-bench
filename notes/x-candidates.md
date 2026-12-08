@@ -19,3 +19,28 @@
 - **3090 隔离 GEMM**：W4A4 在 3090 上 337.5+ TOPS（4090 为 1004 TOPS）。
 - **第三方 5090 实测**（alfw.ai）：DiT 采样 26.5–27.4 s（5 次），server 模式带缓存全程 **31.17 s**；新 prompt 36.41 s（文本编码 4.7 s）；一次性模式 warm 40.28 s / cold 43.03 s。
 - 注：`x_search` 这一轮仍是 degraded（返回「X was unreachable」，由网页检索代答），以上均来自 GitHub/HF/新闻页，不是 X 帖原文。
+
+## 2026-12-08 少步数/加速方案盘点（H3 生态，外部资料，未自测）
+同一件事现在有五家在抢：把 H3 的 32/50 步压到 4–8 步。差别在「能不能进 ComfyUI」和「要不要动基座」。
+
+| 方案 | 步数 | 形态/大小 | 能否进 ComfyUI | 来源 |
+| --- | --- | --- | --- | --- |
+| pi-H3 1.5 DWD adapter | 2 / 4 | DiT 权重重写 adapter，只能 :fold 到未量化基座 | 能（本地在跑） | 本地实测 |
+| larryvrh MiniMax-H3-Turbo-Lora | 4–8（推荐 6–8） | LoRA，v4 step600 EMA，strength 1.0，scheduler simple | 能 | https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora |
+| AnyFlow 2.0（NVIDIA dc-ai） | 4 | 5 个 BF16 LoRA，.pt，Apache 2.0 | **不能**（无 ComfyUI 节点/无 safetensors），要 py3.11 + cu128 + 多卡 torchrun | https://huggingface.co/dc-ai/AnyFlow2-LoRA-Collections |
+| HyperFlow（Video Rebirth） | 8 | PEFT LoRA rank256/alpha256，316 模块，**2.8 GB**，双时间条件 (t,r) | 走 diffusers Modular Pipeline | https://github.com/Video-Rebirth/hyperflow |
+| MiniMax-H3-PTD-LoRAs | 4 / 8 | 社区 LoRA，自称保运动/多样性、抗模糊 | 能（plug-and-play） | https://discuss.huggingface.co/t/community-release-minimax-h3-ptd-loras-4-step-8-step-video-generation-accelerators/190841.md |
+| TaoMate-H3-FL2VA（Taolive） | 3 | 3 步 LoRA + 流式 KV cache，480p/768p/1080p 连续长生成 | 否（自家 runtime） | https://huggingface.co/TaoLiveAIGC/TaoMate-H3-FL2VA |
+
+质量口径（都是厂商自报，别当实测）：AnyFlow 4 步 VBench 85.45 vs 32 步 teacher 84.95 vs PDMD 85.72；音频同步 JavisScore 0.1980 vs teacher 0.1871。
+
+**其它值得注意的专用 LoRA**
+- `LiconStudio/Minimax-H3-VBVR`：149 MB rank-16，I2V 用，专治多物体复制/穿插/动作顺序错乱；元数据基座写 `minimax_h3_fl2va_bf16`，要挂在 FL2VA 基座上。6 组同 seed 对照带首帧与提示词：https://huggingface.co/LiconStudio/Minimax-H3-VBVR
+- `fal/MiniMax-H3-Realism-People-LoRA`：人像/皮肤/手持感，触发词 `r34l1sm`，1.0 强度（0.6–0.8 轻量），只动共享 attention，T2V/I2V/R2V 通用；19 组同 prompt 同 seed 对照：https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA
+- `lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA`：Qwen3.6-27B 上的提示词改写 LoRA，短文 → H3 结构化音视频描述（T2VA 已发，FL2VA/Ref2VA 在路上）：https://huggingface.co/lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA
+
+**选题库（可直接发）**
+1. 「五家少步数方案对照」——只有一列是「能进 ComfyUI」，这个事实本身就是信息。
+2. 「AnyFlow 2.0：指标最好看，但你现在装不上」——VBench 反超 teacher 却无 ComfyUI 节点，multi-GPU torchrun。
+3. 「Licon VBVR 治的是哪种崩」——多物体复制/穿插/动作顺序，带 6 组同 seed 对照。
+4. 「提示词改写 LoRA 值不值」——可以拿我本地 case50/46 的改写做对照。
