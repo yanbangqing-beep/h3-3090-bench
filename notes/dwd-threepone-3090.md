@@ -27,6 +27,39 @@ DWD vs 5B VAE, same latents:
 | 3+1 Cinema (4 steps) | 29.08 / 29.01 / 29.18 dB | 7.4 | 4.17/7.94, 4.05/7.48, 3.13/5.98 | +5.5 / +6.1 / +6.0 |
 | 3+1 Cinema, second seed pair | 29.48 / 29.46 / 29.67 dB | 7.1 | 3.95/6.97, 3.78/6.27, 2.99/5.46 | +5.7 / +6.2 / +6.1 |
 
+Every run behind these numbers (wall = `/prompt` → `/history` round trip, VRAM sampled at 0.5 s):
+
+| # | mode | decoder | seeds | wall | peak |
+|---|---|---|---|---|---|
+| A | 3+1 | head | 1007/1008 | 114.1 s (first after idle) | 23855 MiB |
+| B | 3+1 | 5B VAE | 1007/1008 | 84.0 s | 21845 MiB |
+| A2 | 3+1 | head | 1007/1008 | 6.0 s (cache hit) | 20082 MiB |
+| B2 | 3+1 | 5B VAE | 1007/1008 | 81.0 s | 21810 MiB |
+| A3 | 3+1 | head | 2001/2002 | 87.0 s | 23890 MiB |
+| B3 | 3+1 | 5B VAE | 2001/2002 | 86.5 s | 22258 MiB |
+| A4 | 1+1 | head | 3001/3002 | 93.1 s | 23858 MiB |
+| B4 | 1+1 | 5B VAE | 3001/3002 | 87.0 s | 21748 MiB |
+| A5 | 2+1 | head | 4001/4002 | 126.1 s (first after switch) | 23860 MiB |
+| B5 | 2+1 | 5B VAE | 4001/4002 | 87.5 s | 21810 MiB |
+| A6 | 2+1 | head | 5001/5002 | 78.0 s | 23890 MiB |
+| B6 | 2+1 | 5B VAE | 5001/5002 | 84.6 s | 22292 MiB |
+| B7 | 2+1 | 5B VAE | 6001/6002 | 156.1 s | 23892 MiB |
+
+## Environment
+
+| item | value |
+|---|---|
+| OS / kernel | Ubuntu 24.04.5, 7.0.0-44-generic |
+| GPU / driver | RTX 3090 24576 MiB, 620.73.04 |
+| ComfyUI | v0.46.0 (`a277b5b`) |
+| DWD node pack | v1.1.3 (`c47ed7c`) |
+| Python / torch | 3.12.3 / 2.12.1+cu130 (CUDA 13.0, cuDNN 9.2) |
+| diffusion | `minimax_h3_ref2va_pruned_int8_convrot.safetensors` (20,970,379,616 B) |
+| text encoder | `qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors` (15,687,142,551 B) |
+| video / audio VAE | `minimax_h3_video_vae_fp16.safetensors` (5,207,808,496 B) / `minimax_h3_audio_vae_fp32.safetensors` (605,254,808 B) |
+| upscaler / adapter | `h3_upscaler_lms_v0.1.safetensors` (690,593,048 B) / `DWD_Ultraframe.safetensors` (2,736,748,824 B) |
+| prompt | stock workflow 05 text, unmodified (rain-soaked detective, "Tell me the truth…") |
+
 2+1 and 3+1 land in the same place: ~29.2–29.5 dB, sharpness ratio 0.52–0.54, brightness +6. The 0.70 final step changes the picture but not the relationship to the VAE.
 
 1+1 is the only mode that clearly regresses: 27.3 dB and a sharpness ratio of 0.33–0.37.
