@@ -44,3 +44,8 @@
 2. 「AnyFlow 2.0：指标最好看，但你现在装不上」——VBench 反超 teacher 却无 ComfyUI 节点，multi-GPU torchrun。
 3. 「Licon VBVR 治的是哪种崩」——多物体复制/穿插/动作顺序，带 6 组同 seed 对照。
 4. 「提示词改写 LoRA 值不值」——可以拿我本地 case50/46 的改写做对照。
+
+## 2026-12-08 已互动
+- 主帖（w6a8 中间档实测，配图同帧对照）：https://x.com/qing392372/status/2130121906624119211 ，仓库链接回帖 2130122046592233801。
+- 回 @mschinamodel 的 tela 帖（2130115325257760795，他给 5070 Ti 129→45.51 s、4090D 31.62 s）：https://x.com/qing392372/status/2130122446233583740 —— 给 3090 的反例：ComfyUI int8 40–41.5 s、tela int8+adapter 42 s、tela int4 36 s，加速比到不了 2.8x。
+- 观察：tela 相关讨论正在升温（@YuuriAmemiya 已改用 tela 为主、@superfang119 在回答 DWD adapter 来源、@HackCooking 发 tela 短视频）。@superfang119 那条「DWD 权重来自 pi-H3」的回复串是最可能的互动点。
