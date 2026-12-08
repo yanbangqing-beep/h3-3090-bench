@@ -37,6 +37,13 @@
 
 原厂全量：`MiniMaxAI/MiniMax-H3` ref2va transformer 13 分片 ≈ 66 GB + 视频 VAE 10.4 GB；Comfy-Org 另有 `ref2va_bf16` 66.3 GB、`pruned_bf16` 40.2 GB、**`pruned_w6a8` 15.98 GB**、`pruned_fp8_scaled` 20.96 GB。
 
-3090 上的档位排序（按显存）：int4 11.0 GB（无 adapter）< **w6a8 16.0 GB（未试用，理论可挂 adapter）** < int8 21.0 GB（当前，可挂 2 步 adapter）。
+3090 上的档位排序（按显存）：int4 11.0 GB（无 adapter）< w6a8 16.0 GB（未试用）< int8 21.0 GB（当前，可挂 2 步 adapter）。
+
+**修正一个我先前说错的判断**：我说过「w6a8 在中间，理论能挂 adapter」。分引擎看要拆开：
+
+- **tela**：fold 明确要求 *INT8/BF16 base*。w6a8 同样是预量化权重，按 `self_contained` 那一套逻辑，tela 上大概率会被同样拒绝——中间档救不了 tela 的 adapter 问题。
+- **ComfyUI**：DWD adapter 是图里的 `Load LakonLab Adapter` 节点在 Python 侧打补丁，不是 tela 的 fold 机制。所以 ComfyUI 上 int8+adapter 能跑，w6a8+adapter **有可能也能跑**（未验证），这才是中间档真正可能的落点。
+
+要验证只需两步：下 15.98 GB 的 `pruned_w6a8`，把 ComfyUI 图里的 UNETLoader 换掉、adapter 节点不动，跑 544×960×124f 2 步。
 
 `sfumato-ai/tela` 仓库 API 返回 401（私有）；二进制来自 GitHub release。
