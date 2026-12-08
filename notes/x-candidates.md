@@ -61,3 +61,5 @@
 - tela 仓库是 `sfumato-ai/tela`（Bare-metal C++20/CUDA engine），实际作者是 **Francesco Saverio Zuppichini（GitHub `@FrancescoSaverioZuppichini`，X `@FraZuppichini`）**，PR #154（AnyFlow 2.0 4-step）、#117（FastH3 Omni）都由他提交；权重仓也是 `sfumato-ai/MiniMax-H3-INT4`。
 - **@superfang119（方知微，3,190 关注者，3,279 帖）是第三方实测者**：bio 写「MiniMax H3 工业制片 & 本地全栈应用主理人，用 96GB 卡替你跑透百组极限压测」；他的帖子里说「反馈后作者 12 小时重写底层翻盘」，并致谢 `@FraZuppichini` —— 明确把自己放在使用者/测评者位置。
 - 我此前把他称为「tela 作者」是错的，已在笔记与本条内更正；回复里的措辞本身没有问题（没有写「你们做的 tela」），但内部笔记口径要改。
+- 2026-12-08 10:28 回 @fanju_ai 的两条新评论（2130125093028462746「影响的是提示词遵循度，已不用 nvfp4，视频解码器也能换更快的」+ 2130125214575177908「可以省几十秒」）：https://x.com/qing392372/status/2130127302163833342 —— 承认我全部 ComfyUI 数字都是 nvfp4 编码器跑的（换 int4 会慢、遵循度更好，这是我未对照的变量），并反问更快的视频解码器是哪个。
+- 待办：**编码器精度对照实验**（ComfyUI nvfp4 TE vs int4 TE，同 seed）——能同时回答 @fanju_ai 与 @aigcgu，是最有价值的下一篇素材。
