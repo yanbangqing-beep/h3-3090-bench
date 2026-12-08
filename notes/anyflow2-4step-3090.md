@@ -35,3 +35,11 @@
   自回模板链接：https://x.com/qing392372/status/2130143565627990509
 - 读数：发帖前 6 关注 / 120 关注中；单条回复浏览个位数，说明「回复大号」在 6 粉阶段曝光有限，雷达/清单类原创帖是对的方向。
 - 教训：Mac 上 `scp ubuntu-home:...` 可用（见 `notes/x-ui-gotchas.md`），传图不必再走 base64 中转。
+
+## 11:35–11:37 雷达 #2 与关注动作
+- 雷达 #2（打鬥向）：https://x.com/qing392372/status/2130144182433964478
+  1. reshot 用 depth/pose/canny 复刻参考动作 2. Wushu Action LoRA 触发词 wushu_action 3. HyperFlow 8 步 4×H200 175→60 s
+- 回复 @l_ljq94913 的战斗 skill 长文（12K 浏览）补充模型侧数字：LoRA 在 tela `:fold` 进 int8 基座 48 帧 18.6 s，`:branch` 14.4 s / +148 MiB。
+  https://x.com/qing392372/status/2130144109801115666
+- 关注 11 个同赛道账号（hancai_hm / niutonian / moorluk921 / aroslionfire / ou_zhen599 / onlymake_ai / video_rebirth / l_ljq94913 / mschinamodel / HackCooking / divahere_ngl），均为已互动或已回复对象，等回关。
+- 教训：X 的「关注」按钮在页面上会匹配到多个（推荐卡片），必须用 `button[data-testid$="-follow"] >> nth=0` 才是头部按钮；点完用 `button[data-testid$="-unfollow"]` 的内文（Following / 正在关注）确认。
