@@ -63,3 +63,7 @@
 - 我此前把他称为「tela 作者」是错的，已在笔记与本条内更正；回复里的措辞本身没有问题（没有写「你们做的 tela」），但内部笔记口径要改。
 - 2026-12-08 10:28 回 @fanju_ai 的两条新评论（2130125093028462746「影响的是提示词遵循度，已不用 nvfp4，视频解码器也能换更快的」+ 2130125214575177908「可以省几十秒」）：https://x.com/qing392372/status/2130127302163833342 —— 承认我全部 ComfyUI 数字都是 nvfp4 编码器跑的（换 int4 会慢、遵循度更好，这是我未对照的变量），并反问更快的视频解码器是哪个。
 - 待办：**编码器精度对照实验**（ComfyUI nvfp4 TE vs int4 TE，同 seed）——能同时回答 @fanju_ai 与 @aigcgu，是最有价值的下一篇素材。
+- 2026-12-08 10:30 编码器可用性核查（答复 @fanju_ai 的「用 int4 编码器」建议）：https://x.com/qing392372/status/2130127793933410458
+  - Comfy-Org/MiniMax-H3 的 `text_encoders/` 只有三档：`qwen3vl_32b_minimax_h3_bf16` 51,506,295,256 B、`..._int8_convrot` 27,141,342,152 B、`..._nvfp4_awq` 15,687,142,551 B。
+  - int4 那档 14,725,124,160 B 只在 `sfumato-ai/MiniMax-H3-INT4/text_encoders/`，是 tela 的 W4A8 布局，ComfyUI 读不了（同 qkv 布局问题）。
+  - 结论：24 GB 卡上 ComfyUI 侧想换掉 nvfp4 只能上 int8_convrot，而它 27.1 GB 单独就超整卡 → **ComfyUI 侧不存在干净的「编码器精度 A/B」，int4 编码器是 tela 专属路径**，跨引擎比较必然混入引擎差异。此前的「待做对照实验」据此关闭为「受制品约束，不可做干净对照」。
