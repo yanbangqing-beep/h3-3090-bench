@@ -20,14 +20,13 @@ FG = (240, 240, 242)
 MUTED = (150, 152, 158)
 ACCENT = (235, 120, 90)
 
+# 中文字形统一用 Hiragino Sans GB，数字也走它，避免中英混排时字重不一致。
 CJK = "/System/Library/Fonts/Hiragino Sans GB.ttc"
-LATIN = "/System/Library/Fonts/HelveticaNeue.ttc"
 
 
 def font(size, bold=False):
-    path = LATIN if bold else CJK
     try:
-        return ImageFont.truetype(path, size, index=1 if bold else 0)
+        return ImageFont.truetype(CJK, size, index=1 if bold else 0)
     except Exception:
         return ImageFont.load_default(size=size)
 
