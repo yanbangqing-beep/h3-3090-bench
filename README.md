@@ -5,6 +5,20 @@ pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
 
 Everything here was produced on the same machine with the same prompt and seed.
 
+## At a glance
+
+| Case | Wall clock | VRAM peak |
+|---|---|---|
+| 5 s 544×960, 2-step + sparse | **18.0 s** warm / 36.0 s cold | 23.3 GB |
+| 5 s 768×1344, 2-step | **58.0 s** | 23.2 GB |
+| 10 s 544×960, 2-step | 54.9 s | 23.3 GB |
+| 15 s 544×960, 2-step | 94.1 s | 23.3 GB |
+| 5 s ~16 GB card (soft cap) | 38.0 s | 17.4 GB |
+
+Three things that are easy to get wrong elsewhere: sparse attention is 2.1× at 8 steps
+and saves **time, not memory**; the 2-step adapter and a 4-bit checkpoint are mutually
+exclusive; and a 16 GB soft cap costs 6% wall clock, not a rejected run.
+
 **Two timings, not one.** "Restart ComfyUI" does not clear the OS file cache, so the same
 run costs very different wall-clock time depending on whether the weights are already in
 memory:
@@ -215,3 +229,9 @@ Measured 2026-12-07; cross-engine section 2026-12-08. Hardware and numbers only 
 - [tela-3090.md](notes/tela-3090.md) — the tela timeline: install, the 4.88 GB stall, the truncated-text-encoder trap, and the adapter/4-bit incompatibility.
 - [tela-modes-lora-provenance.md](notes/tela-modes-lora-provenance.md) — capability matrix, LoRA fold vs branch results, and where each weight file actually came from (checked by exact byte size).
 - [helio-h3-ultra.md](notes/helio-h3-ultra.md) — the Helio sub-3-bit H3 release, its real VRAM caps, and the 7.80 GB emulation trick.
+
+## License
+
+Scripts, workflow JSON and the generator in `tools/` are MIT, see [LICENSE](LICENSE).
+Measured tables, notes and the cards under this repo are CC BY 4.0 — reuse with a link
+back here.
