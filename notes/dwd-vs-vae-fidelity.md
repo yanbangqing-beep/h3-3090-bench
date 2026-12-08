@@ -1,5 +1,7 @@
 # UltraFrame decode vs the 5B video VAE: sharper or softer?
 
+> **Partially superseded 2026-12-08** — see `notes/dwd-threepone-3090.md`. Re-running the 2+1 pair today gives 29.3 dB, not 26.3 dB, and the 89 s gap reproduces only when the VAE decode falls into its slow tiled path. The sharpness ratio (~0.53) and the ~6-level lift do hold.
+
 Date: 2026-12-07 17:10 CST
 Question: does the zero-VAE decode cost picture quality, and what does it cost in wall time / VRAM at 1080p on a 3090?
 
