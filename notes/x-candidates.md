@@ -51,3 +51,4 @@
 - 观察：tela 相关讨论正在升温（@YuuriAmemiya 已改用 tela 为主、@superfang119 在回答 DWD adapter 来源、@HackCooking 发 tela 短视频）。@superfang119 那条「DWD 权重来自 pi-H3」的回复串是最可能的互动点。
 - 回 @superfang119（tela 作者）的 DWD 回复串 2130102103972745542：https://x.com/qing392372/status/2130122738287226929 —— 3090 复现其 ComfyUI 40.5 s vs tela 39.8 s 的口径（我们 40–41.5 s / 42 s），并补 w6a8 中间档 34.3 s + tela 拒绝 w6a8 的 shape 证据。
 - 回 @aigcgu 的提问（2129944994010304671，问「和满配满跑差在哪、短视频站看得出来吗」）：https://x.com/qing392372/status/2130123071042338833 —— 说明 bf16 满配没跑（62 GB 塞不进 24 GB），只给解码层（26.3 dB / 高频 4.1 vs 7.6）与量化层（w6a8 21.98 dB、int4 15.93 dB）的可比数据，并把「看不看得出」交给他自己按站内码率压一遍。
+- 回 @fanju_ai（2129939912464163306，他给的建议「想要遵循度高用 int4 编码器」）：https://x.com/qing392372/status/2130123264303444404 —— 承认省时间有限（tela int4 36 s vs ComfyUI int8 40–41.5 s），指出两边编码器不同（tela qwen3vl int4 14.7 GB vs ComfyUI nvfp4），把遵循度差异归因到编码器精度的假设抛回去让他确认。
