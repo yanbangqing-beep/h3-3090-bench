@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Run a ComfyUI UI-format workflow through the HTTP API, on the home 3090 box.
+"""Run a ComfyUI UI-format workflow through the HTTP API.
 
 Generic converter: reads /object_info, maps widgets_values positionally to the
 widget-type inputs (required then optional, in declaration order), resolves
 links to [node_id, slot], skips MarkdownNote-style nodes, then submits and
-polls while sampling VRAM.
+polls while sampling VRAM. Point BASE at your server (default 127.0.0.1:8188).
 
 Usage:
   python3 run-dwd.py WORKFLOW.json --label a \
@@ -18,6 +18,7 @@ import subprocess
 import sys
 import threading
 import time
+import urllib.error
 import urllib.request
 
 BASE = "http://127.0.0.1:8188"

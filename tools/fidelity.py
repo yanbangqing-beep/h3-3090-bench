@@ -4,7 +4,8 @@
   python3 fidelity.py A.mp4 B.mp4 [--frames 10,60,110]
 
 A and B are the same latents decoded two ways (or two codecs). Frames are pulled
-with ffmpeg (needs /home/hunter/bin on PATH) into a temp dir, then measured on luma.
+with ffmpeg into a temp dir, then measured on luma. Set FFMPEG=/path/to/ffmpeg if
+it is not on PATH.
 """
 import argparse
 import json
@@ -15,7 +16,7 @@ import tempfile
 import numpy as np
 from PIL import Image
 
-FFMPEG = "/home/hunter/bin/ffmpeg"
+FFMPEG = os.environ.get("FFMPEG", "ffmpeg")
 
 
 def grab(video, index, outdir, tag):
