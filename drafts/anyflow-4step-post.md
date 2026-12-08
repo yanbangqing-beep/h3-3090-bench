@@ -1,4 +1,4 @@
-# 草稿 E：tela v0.5.8 的 AnyFlow 2.0 四步（已实测，待发）
+# 草稿 E：tela v0.5.8 的 AnyFlow 2.0 四步（已实测，已作为回复发到 @hancai_hm 公告帖）
 
 ## 事实（已核）
 - tela v0.5.8 (abi v5) 于 2026-12-08T01:06Z 发布；PR #154 `feat(h3): add NVIDIA AnyFlow 2.0 4-step continuous-horizon basis distiller`（作者 @FrancescoSaverioZuppichini）。

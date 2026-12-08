@@ -19,3 +19,9 @@
 
 产物：`/tmp/anyflow4-ref2va(-warm).mp4`、`/tmp/euler2-ref2va.mp4`，
 对比帧 `output/h3-tela/stills/cmp-anyflow4-vs-euler2-f36.jpg`（左 4 步 / 右 2 步）。
+
+## 发布（2026-12-08 11:27 +08）
+- 目标：Han Cai @hancai_hm 的 AnyFlow 2.0 公告帖 https://x.com/hancai_hm/status/2128923120967016528 （2026-12-04）。
+- 文字回复（权重 265）：https://x.com/qing392372/status/2130142108434788598
+  「Ran the H3 Ref2VA 4-step adapter on one 3090 (24 GB) in tela 0.5.8, 544x960x124f, same int8 base: 4 steps 54.6 s / 2 steps 39.2 s, peak 22.3 GB both. Per-step cost unchanged, so on 24 GB it buys quality, not time.」
+- 配图自回（对比帧，左 4 步 / 右 2 步，第 36/124 帧）：https://x.com/qing392372/status/2130142236633420080
