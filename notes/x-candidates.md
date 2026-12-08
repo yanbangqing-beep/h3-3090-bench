@@ -49,3 +49,4 @@
 - 主帖（w6a8 中间档实测，配图同帧对照）：https://x.com/qing392372/status/2130121906624119211 ，仓库链接回帖 2130122046592233801。
 - 回 @mschinamodel 的 tela 帖（2130115325257760795，他给 5070 Ti 129→45.51 s、4090D 31.62 s）：https://x.com/qing392372/status/2130122446233583740 —— 给 3090 的反例：ComfyUI int8 40–41.5 s、tela int8+adapter 42 s、tela int4 36 s，加速比到不了 2.8x。
 - 观察：tela 相关讨论正在升温（@YuuriAmemiya 已改用 tela 为主、@superfang119 在回答 DWD adapter 来源、@HackCooking 发 tela 短视频）。@superfang119 那条「DWD 权重来自 pi-H3」的回复串是最可能的互动点。
+- 回 @superfang119（tela 作者）的 DWD 回复串 2130102103972745542：https://x.com/qing392372/status/2130122738287226929 —— 3090 复现其 ComfyUI 40.5 s vs tela 39.8 s 的口径（我们 40–41.5 s / 42 s），并补 w6a8 中间档 34.3 s + tela 拒绝 w6a8 的 shape 证据。
