@@ -41,3 +41,13 @@
 - Wushu v7，带 12 步成片视频：https://x.com/qing392372/status/2130165788078113190
   配数据卡自回：https://x.com/qing392372/status/2130165888418476242
 - 带视频发布时上传校验：`button[data-testid="tweetButton"]` 的 `aria-disabled` 在视频未转码完成前是 `true`（有时是 `null`），不能拿它当唯一判据，按固定等待 8 秒再点也能成功。
+
+## 13:07 中文六连推 + 两条中文回复
+- 串首（H3 小 LoRA 按 24GB 可用性排）：https://x.com/qing392372/status/2130167456228630964
+  1 https://x.com/qing392372/status/2130167490361635011 （Prompt-Rewriter）
+  2 https://x.com/qing392372/status/2130167525430243586 （风格迁移 Style-Transfer）
+  3 https://x.com/qing392372/status/2130167558552932820 （360 Orbit）
+  4 https://x.com/qing392372/status/2130167591117230449 （Pika Flex Turbo 三档）
+  5 https://x.com/qing392372/status/2130167623400784006 （Wushu v7，唯一自测）
+- 回 @superfang119 的低显存索引（24GB 档补数）：https://x.com/qing392372/status/2130167825990144042
+- 回 @Pudding20210820 的 AnyFlow 四步（3090 实测 54.6 秒）：https://x.com/qing392372/status/2130167858722398231
