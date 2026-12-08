@@ -157,6 +157,38 @@ its label says 4 steps but the run used 2, and the timing was a cache hit. Use
 - Text encoder + UNet + two VAEs on 24 GB leaves no room for a second model while
   rendering.
 
+## Cross-engine: tela v0.5.1 on the same machine (2026-12-08)
+
+Same prompt, same seed (1007), 544x960, 124 frames, 2 sampling steps. tela is a
+single-binary C++/CUDA engine, so "no Python node graph" is the only structural difference.
+
+| Engine | Weights | Steps | Step adapter | Wall | Engine-internal | VRAM peak |
+|---|---|---|---|---|---|---|
+| ComfyUI 0.46 + Spark | int8 20.97 GB | 2 | pi-H3 DWD 2-step | 40–41.5 s | — | 23.4 GB |
+| tela | int8 20.97 GB | 2 | pi-H3 DWD 2-step (`:fold`) | 42 s | 29.0 s (DiT 14.5, encode 4.9, decode 0.2) | 23.2 GB |
+| tela | int4/W4A8 11.77 GB | 2 | **none** — cannot be folded | 36 s | 27.0 s (DiT 16.0, encode 4.2, decode 6.7) | **15.8 GB** |
+
+Two things fall out of this table:
+
+1. **The 2-step adapter and the 4-bit checkpoint are mutually exclusive.** pi-H3's DWD
+   adapters rewrite DiT weights, so they only fold into an unquantized INT8/BF16 base.
+   On the pre-quantized W4A4 file `self_contained=true` leaves nothing to fold:
+   `--dwd-adapter` answers *":fold LoRAs cannot be applied to a pre-quantized W4A4
+   checkpoint"*, and `:branch` answers *"requires ':fold' on an INT8/BF16 base"*.
+   Choosing 11.8 GB therefore means giving up 2-step sampling.
+2. **The memory win is real, the speed win is context-dependent.** int4 saves 7.6 GB
+   but pays a full INT8 VAE decode (6.7 s vs 0.2 s with the DWD head). Net wall clock is
+   36 s vs 42 s — not the 2.4–3.2x the engine's 4090 chart suggests.
+
+Other tela numbers worth having: FL2VA with int8 + 2-step adapter 33.1 s;
+1080p (1920x1088, 124 frames) 163.6 s, i.e. 31.7 s per output second;
+`--lora ...:fold` on int8 18.6 s / `:branch` on W4A4 14.4 s for a 48-frame clip;
+image mode fails on this install (`blocks.0.attn.qkv_proj.weight has shape [21504, 2688],
+expected [21504, 5376]`).
+
+Details and the full capability matrix: [notes/tela-3090.md](notes/tela-3090.md),
+[notes/tela-modes-lora-provenance.md](notes/tela-modes-lora-provenance.md).
+
 ## Files
 
 - `results.jsonl` — every run, one JSON object per line, fields explained above
@@ -169,9 +201,11 @@ Load the workflow JSON, check the model filenames against your install, restart 
 then submit once. Times are wall-clock from submit to the last frame written, including
 model load; a warm run is much faster and not comparable.
 
-Measured 2026-12-07. Hardware and numbers only — no cherry-picking of seeds; seed 42 throughout.
+Measured 2026-12-07; cross-engine section 2026-12-08. Hardware and numbers only — no cherry-picking of seeds; seed 42 throughout.
 
 ## Notes
 
 - [claims-and-evidence.md](notes/claims-and-evidence.md) — every number quoted here and on X, mapped to the run label it came from. Rows marked *author* are someone else's measurement, not ours.
+- [tela-3090.md](notes/tela-3090.md) — the tela timeline: install, the 4.88 GB stall, the truncated-text-encoder trap, and the adapter/4-bit incompatibility.
+- [tela-modes-lora-provenance.md](notes/tela-modes-lora-provenance.md) — capability matrix, LoRA fold vs branch results, and where each weight file actually came from (checked by exact byte size).
 - [helio-h3-ultra.md](notes/helio-h3-ultra.md) — the Helio sub-3-bit H3 release, its real VRAM caps, and the 7.80 GB emulation trick.
