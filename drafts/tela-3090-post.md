@@ -1,4 +1,6 @@
-# tela 3090 实测帖（草稿，未发布）
+# tela 3090 实测帖
+
+**已发布 2026-12-08**：主帖 https://x.com/qing392372/status/2130121906624119211 （配图 `output/h3-tela/stills/cmp-full-36.png`，权重 267）；仓库链接回帖 https://x.com/qing392372/status/2130122046592233801 。A/B/D 版仍为备用草稿。
 
 数据来源：`notes/tela-3090.md`（时间线）、`notes/tela-modes-lora-provenance.md`（能力矩阵）、3090 上 `/home/hunter/tela/*.log`。所有数字均为本机 3090 实跑；第三方数字另标来源。
 
