@@ -51,3 +51,16 @@
   5 https://x.com/qing392372/status/2130167623400784006 （Wushu v7，唯一自测）
 - 回 @superfang119 的低显存索引（24GB 档补数）：https://x.com/qing392372/status/2130167825990144042
 - 回 @Pudding20210820 的 AnyFlow 四步（3090 实测 54.6 秒）：https://x.com/qing392372/status/2130167858722398231
+
+## 带视频发帖的可靠判据（2026-12-08 修正）
+不要用 `aria-disabled` 或固定等 8 秒。正确做法是轮询对话框内文出现 `: Ready` 且按钮 `aria-disabled !== 'true'`：
+```js
+let ready=false;
+for (let i=0;i<15;i++){ await page.waitForTimeout(2000);
+  ready = await page.evaluate(()=>{const d=document.querySelector('div[role="dialog"]');
+    const b=d&&d.querySelector('button[data-testid="tweetButton"]');
+    return !!b && b.getAttribute('aria-disabled')!=='true' && /Ready/.test(d.innerText);});
+  if(ready) break; }
+```
+上传中对话框会显示 `<文件名>: Processing`，转码完成变 `<文件名>: Ready`。失败案例：只等 9 秒、20 秒都会在 Processing 上点不动。
+另一坑：`input[data-testid="fileInput"]` 会命中 2 个隐藏 input，必须 `>> nth=0`。
