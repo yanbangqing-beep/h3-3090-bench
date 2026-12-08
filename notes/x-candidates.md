@@ -9,3 +9,13 @@
 5. **@superfang119 tela 宣传**（2129421209641332756、2128693062339903584）：12 GB 卡 40–86 秒、显存砍半、6 GB 可流式。→ 与我们实测（3090 上 MINIMINI 没省显存）有张力，等 tela A/B 出数再对照。
 
 发帖口径：第三方数字必须标「他说的」，自己的数才当实测；同一个尺寸/步数/时长才做对比。
+
+## 2026-12-08 外部来源扫到（未经我实测，引用时标来源）
+- **`sfumato-ai/ComfyUI-Tela`**：`Load MiniMax-H3 W4A4 (Tela)` 节点，用 ctypes 直调 `libtela_w4a4`，不编译、不锁 libtorch ABI，**11.9 GB vs int8 21.0 GB（−43%）**，可直接塞进现有 H3 / Ref2VA / Spark-H3 / piFlow 工作流。→ 对「想在自己的 ComfyUI 里跑小显存」是现成解。https://huggingface.co/sfumato-ai/MiniMax-H3-INT4
+- **W4A8 与 W4A4 共用同一个 11.77 GB 文件**：`--quant dit=w4a8` 只是切执行路径（INT4 权重 × INT8 激活），显存同样 ~11.9 GB，卖点是细节保真。所以我本地那份 int4 文件本来就支持两种执行。
+- **`dit/minimax-h3-fl2va-int4.safetensors` 11.78 GB 存在**（per-modality 音视频校准，`H_bal = H_v/tr(H_v) + 0.15 * H_a/tr(H_a)`，`av15_c4` 对角缩放 ≤4×，晚段音频 SwiGLU 盲区 blocks.41..49.mlp.fc2 被补上）。我本地 FL2VA 只有 int8 19.5 GB 版。
+- **量化保真代价（官方自测，4090）**：W4A8 Ref2VA 对 21 GB INT8 oracle 平均 **21.13 dB PSNR / 0.7214 SSIM**；NVFP4 出图 15.55 dB / 0.7351 SSIM。
+- **TeaCache 音频安全版**：`--step-cache tea --step-cache-thresh 0.30`，护住 24% warmup + 20% cooldown、对 video/audio 双 gate，零额外显存，15.1 s FL2VA 语音镜头上 **1.62×（W4A8，27.85 dB）到 1.96×（W4A4）**。
+- **3090 隔离 GEMM**：W4A4 在 3090 上 337.5+ TOPS（4090 为 1004 TOPS）。
+- **第三方 5090 实测**（alfw.ai）：DiT 采样 26.5–27.4 s（5 次），server 模式带缓存全程 **31.17 s**；新 prompt 36.41 s（文本编码 4.7 s）；一次性模式 warm 40.28 s / cold 43.03 s。
+- 注：`x_search` 这一轮仍是 degraded（返回「X was unreachable」，由网页检索代答），以上均来自 GitHub/HF/新闻页，不是 X 帖原文。
