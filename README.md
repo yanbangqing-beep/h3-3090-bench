@@ -30,6 +30,29 @@ Every table below reports the **run time as measured**, and where it matters the
 says which. If you compare against a number from a fresh machine, expect the cold-start
 figure. See *The cache trap* below for the other way timings lie.
 
+## Controlled experiments (2026-12-09)
+
+Same reference image, same seed (1209), 544×960, 4 steps. One variable per run, and every
+pair compared frame by frame, so the numbers below are differences between two outputs
+of this model, not general claims about video models.
+
+| One variable changed | What happened |
+|---|---|
+| motion adverb (`slowly` → `quickly`) | mean frame-to-frame difference 8.45 → 17.90 (**2.1×**) |
+| 4 steps → 2 steps | PSNR 14.2 dB, SSIM 0.39 — same order as changing the seed (12.6 dB / 0.32) |
+| 3 s → 6 s | PSNR 12.3 dB from frame 0 on: a 3-second run does **not** preview a longer one |
+| audio words only (`ambient` → `drums`) | picture re-sampled to 10.6 dB; loudness pinned at −14.0 dB in every variant |
+| first frame supplied | frame 0 at 29.0 dB / SSIM 0.978, drifting to 16.5 dB by frame 72 (unrelated-clip baseline 8.6 dB) |
+
+Practical reading: steps, duration and audio description are **re-draws, not refinements**.
+Changing any of them gives you a different clip, so a cheap short/low-step run can only
+tell you whether a prompt produces anything at all — it cannot preview the expensive run.
+First-frame conditioning is the one hard constraint, and it only pins frame 0.
+
+The local API also refuses `first_frame` together with `reference_images`
+(`Choose either first/last frames or reference images.`), so "which one wins" has no
+measurable answer on this path.
+
 ## Start here
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
