@@ -102,3 +102,9 @@
 - 同轮文字回复：@LoveUolanda 的 tela 帖（42 s / DiT 14.5 / encode 4.9 / decode 0.23 / 峰值 23.2 GB）https://x.com/qing392372/status/2130595590387986512 ；@VibeEverything 的 HappyWan vs Seedance（8 秒 1080p 4 步 87 秒、峰值 23.9 GB）。
 - 发完 3 分钟查 `/analytics`：`Once more data is collected`，视频回复暂无曝光数据，下一轮再看。
 - 待验证：视频回复是否把「曝光 1–3」拉到两位数以上；若成立，后续每条都配 3–10 秒成片而不是卡片。
+
+## 2026-12-09 17:3x 第 160 轮：视频回复拿不到数
+- 5 分钟后打开视频回复的 `/analytics`：先是 `Nothing to see here - yet`，再刷新变 `Something went wrong`（与引用转发的表现一致）。**带视频的帖在未开 Premium 的账号上看不到曝光数据**，只能用「有没有人点赞/回复」间接判断。
+- 本轮 3 条回复：@superfang119 的总索引帖（提出把 3090 配置补进「能跑通的配置」一类，附 8 秒 1080p 87 秒 / 23.9 GB / 常驻 18 秒，并主动提出整理成一页给他）、@Ataikak 的长视频尝试（8 秒单镜串联方案）、@coder_hali 的 0 成本本地短剧（6 镜约 9 分钟生成，成本在挑片与重跑）。
+- 关注 10、following 176，均未变。
+- 教训：没有数据面板时，「视频回复更好」只能是假设；下一轮改用可观测指标——对方帖子下我们回复的点赞数，以及主页 profile visits（主页 analytics 也受 Premium 限制，暂不可得）。
