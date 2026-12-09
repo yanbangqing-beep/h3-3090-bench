@@ -79,3 +79,13 @@
   - @HanshengCh 的 pi-H3 1.5 发布帖（572 赞）：3090 ref-2step 8 秒 544×960 为 44–52 秒、4 步约翻倍、多图 400、W4A4 挂不了 DWD adapter → https://x.com/qing392372/status/2130587754769646063
 - 定向互关实验（当日第 1 批 12 人）：sandmrk、Hisense0827、goan999999、Onyx_ai_pro、rickye55、xikhar、ahab_developer、LoveUolanda、Yqy_22、Superxppxpp、wadezone、qinghaiwu9527。选人标准＝在 H3 技术帖里发过言、粉丝 100–5000、非机构广告号。**24 小时后统计回关率**，回关 <20% 就换池子（改用「点赞+回复后 6 小时再跟」的顺序）。
 - 置顶失败：想换成「四条规矩」卡片帖，caret 菜单点 `Pin to your profile` 三次（evaluate 点击 + 真实鼠标点击）均返回成功但主页仍是 12 月 7 日的旧置顶；先 `Unpin from profile` 也一样。**结论：当前账号切换置顶在 UI 上不生效**，记为已知限制，不再花时间重试。
+
+## 第 155 轮：模型雷达（Steppe-H3 超分）+ 第二批互关
+- 新发现（值得做内容的方向）：**Steppe-H3-Video**，2026-12-08 随 ComfyUI-Steppe 1.4.0 发布，259M 潜空间超分，跑在 H3 视频 VAE 潜空间，一次 2× 分辨率 + 2× 帧率，四步、无二次采样；官方 5090 上 2×+2× 为 3.3 秒（1.4.1），接法 `H3 采样 → 分离 AV → Steppe 上采 → 原 VAE 解码`，音轨要绕开上采，长片开 `h3_tiling`。来源 https://comfyui-wiki.com/en/news/2026-12-08-steppe-h3-video 、https://github.com/tensorforger/comfyui-steppe 。
+- 发帖（带新卡片 `output/x-cards/steppe-h3.png`）：https://x.com/qing392372/status/2130588854331519333 ，标题「H3 多了个潜空间超分」，四行数据；帖里写明「3090 上采待实测」，不编本地数字。
+- 回复 2 条：
+  - @JayDubStudios88 的 8 GB 低显存工作流：3090 上 1920×1088×124 帧峰值 23.9 GB，8 GB 必须降分辨率或开窗口，代价是接缝 → https://x.com/qing392372/status/2130589265000341777
+  - @coder_hali 的「本地 0 费用短剧」：按 6 镜 8 秒 1080p 算 9 分钟生成、20–30 分钟挑片，电费不到一毛 → https://x.com/qing392372/status/2130589353663517108
+- 第二批互关 10 人（JayDubStudios88 / coder_hali / mapte_fireball / CorreiaE34 / schanchanchan13 / justalearnerhaa / R3X_K / hancai_hm / niutonian / aroslionfire），关注 156 → 166。两批合计 22 人，回关结果明天统一看。
+- 关注仍 8（连续两天 8），说明**回关还没发生**：关注别人本身不产生关注，只能靠对方看到回复或主页后回关。
+- 待办：真的在 3090 上跑一次 Steppe 上采（ComfyUI 目录不在 `~/ComfyUI`，下次先 `find` 定位），拿到本地秒数后补一条回复给 @CorreiaE34 的 Steppe 帖。
