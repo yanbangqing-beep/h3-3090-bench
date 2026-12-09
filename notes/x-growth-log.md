@@ -40,3 +40,9 @@
 - 发中文帖前先量：`sum(2 if '\u2e80'<=c<='\u9fff' or '\uff00'<=c<='\uffef' else 1 for c in text) <= 280`。140 汉字是安全线。
 - 正确做法：等 `button[data-testid="tweetButton"].disabled === false` 再点，不要强改 disabled。
 - 本轮帖子：https://x.com/qing392372/status/2130574016041959914 （「四条规矩逐条实测」卡片 `output/x-cards/rule-four.png`）。
+
+## 第 150 轮：引用转发（QT）试水 + 单帖曝光确认
+- 单帖曝光实测（发帖 15 分钟）：seed 对照视频帖 Impressions 1 / Engagement 0 / 视频独立观看 0；卡片帖 1 分钟无数据。**原创帖在当前粉丝量（11）下近似零分发，重复确认。**
+- 新动作：引用转发大号 @hiwise_aigc 的多人构图帖（302 赞），配 `output/x-cards/ref-pick.png`（三次迁移对照）→ https://x.com/qing392372/status/2130574872803729589 。QT 的价值在于借原帖的观看向我们的引用列表导流，观察 24 h 内是否带来主页访问。
+- 引用流程（ego）：打开原帖 → 点 `button[data-testid="retweet"]` → 菜单里点文本含「引用/Quote」的项 → 在打开的编辑器里 `setInputFiles('input[data-testid="fileInput"] >> nth=0', ...)` 加图 → `keyboard.insertText` → 等 `button[data-testid="tweetButton"]` 不再 disabled 再点。
+- 回复 @tao3155（HappyWan 45 秒 / 1080p 1.2 元每秒）：给本地电费对照（87 秒一镜、整机 350 W、不到一分钱），强调本地代价是挑片人工。
