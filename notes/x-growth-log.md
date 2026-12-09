@@ -96,3 +96,9 @@
 - 22 个新关注换来 2 个回关（约 9%）。回关主要来自对方看到「被关注 + 被引用式回复」，纯关注不回关的居多。
 - 本轮回复 3 条：@onlymake_ai（纸偶资产→每镜首帧、325 秒）、@xiaomovps（复刻镜头教程，补「参考人数会泄漏、特写盖角色」）、@superfang119/@lumeroute（上一轮）。都带具体秒数与失败条件。
 - 结论：关注数仍是最大瓶颈；把「回复里给可核对的数」当唯一抓手，原创帖只做存档。
+
+## 2026-12-09 17:3x 第 159 轮：第一次用视频回复
+- 赌注：视频回复的曝光通常比纯文字高一个量级。本轮在 791 赞的 @x_cassielcai 长视频节点帖下，用 10.35 秒两镜拼接片（`output/motion-transfer/shen-kitchen-10s.mp4`，3.1 MB，带音轨）回复：https://x.com/qing392372/status/2130595442430001335
+- 同轮文字回复：@LoveUolanda 的 tela 帖（42 s / DiT 14.5 / encode 4.9 / decode 0.23 / 峰值 23.2 GB）https://x.com/qing392372/status/2130595590387986512 ；@VibeEverything 的 HappyWan vs Seedance（8 秒 1080p 4 步 87 秒、峰值 23.9 GB）。
+- 发完 3 分钟查 `/analytics`：`Once more data is collected`，视频回复暂无曝光数据，下一轮再看。
+- 待验证：视频回复是否把「曝光 1–3」拉到两位数以上；若成立，后续每条都配 3–10 秒成片而不是卡片。
