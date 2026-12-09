@@ -186,3 +186,9 @@
 - 参照基线补测：换 seed（1209→1210）PSNR Y 12.6 dB、SSIM 0.32 —— 与降步数同量级，结论「降步数=换一条片子」有了标尺。
 - 独立帖（中文、带对照视频）：https://x.com/qing392372/status/2130605001592684971 已删除重建 —— 原帖是英文，违反「X 内容一律中文」的明确要求；中文版已重发到 Generative AI 社群。
 - 教训：社群帖也不能用英文；`chatgpt_image`/视频帖一律中文文案，专有名词（MiniMax H3、PSNR、SSIM）保留原文。
+
+## 2026-12-09 18:4x 第 175 轮：首帧锁定实测
+- 实验：关键帧当 first_frame，逐帧比 PSNR —— 第 0 帧 29.04 dB / SSIM 0.978，12 帧 23.72，24 帧 21.46，48 帧 18.01，72 帧 16.51，无关画面基线 8.64。结论「锁的是第一帧，后面同场景细节重画」。
+- 帖：https://x.com/qing392372/status/2130614145338753462 （中文 + 左右对照图 `tmp/prompt-speed/frame0-vs-kf.png`）。
+- 关注：@nsfnsfwerwr、@dkaapdlq（昨天给我们评论过的两个账号），都回读确认按钮变 Following；following 207→209。followers 15→16。
+- 记录 `notes/h3-firstframe-lock.md`，提交 `67a09bb`。
