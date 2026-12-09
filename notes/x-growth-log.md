@@ -121,3 +121,9 @@
 - 预热回复 2 条：@MarkBaii「普通人出片顺序」（补 ①定妆图→②首帧→③8 秒单镜 87 秒→④末帧接首帧→⑤统一配音，跳过①每镜换脸）、@the15frame「47 个 GitHub 项目」帖（补 `github.com/yanbangqing-beep/h3-3090-bench`，附三组数字，仓库已核实 200 可达）。
 - 社群帖状态：Generative AI 群内发布 2 分钟 **2 views**（同页其他帖 28–48、置顶 2546），仍偏低，但比个人页 0–3 好一档。
 - 战术定稿：日常 = 30–40 个定向关注（中文 AIGC 作者）+ 5–8 条带数字回复；社群帖每周 2–3 条；原创帖只做资产沉淀。
+
+## 2026-12-09 17:5x 第 163 轮：followers 12 → 13
+- 第 2 批定向关注 12 人（coolbug2016/Stanllll6o/sunnyhi99/ke_yi85889/lbang_2580/JoannaisBlessed/mowangweb/gordon758/BaiZhongzh20198/catboy1006/AllenZhanai/iluciddreaming），脚本全返回 `followed`，但主页 following 仍显示 191（未随刷新变化，可能是计数延迟或被限速），followers 12 → 13。
+- 社群帖 10 分钟后 8 views（同页其他 31–49）：有一点分发，但远未到「一条帖带关注」的量级。
+- 预热回复 2 条：@sunnyhi99 的 ArcReel（全自动工作台省编排、不省重跑：8 秒单镜 1080p 4 步 87 秒、峰值 23.9 GB、6 镜约 9 分钟）、@mowangweb 引用的长视频成本帖（本地整机 350 W、电费不到一分钱，贵在挑片 20–30 分钟/集、废镜重跑 87 秒）。
+- 观察到的风险：连续两批关注后 following 计数不动，可能是 X 对新账号的关注频率限速。下一批改为隔几小时再关注，并在每次关注前先读 `following` 计数。
