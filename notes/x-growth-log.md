@@ -108,3 +108,9 @@
 - 本轮 3 条回复：@superfang119 的总索引帖（提出把 3090 配置补进「能跑通的配置」一类，附 8 秒 1080p 87 秒 / 23.9 GB / 常驻 18 秒，并主动提出整理成一页给他）、@Ataikak 的长视频尝试（8 秒单镜串联方案）、@coder_hali 的 0 成本本地短剧（6 镜约 9 分钟生成，成本在挑片与重跑）。
 - 关注 10、following 176，均未变。
 - 教训：没有数据面板时，「视频回复更好」只能是假设；下一轮改用可观测指标——对方帖子下我们回复的点赞数，以及主页 profile visits（主页 analytics 也受 Premium 限制，暂不可得）。
+
+## 2026-12-09 17:4x 第 161 轮：第一次进社群发帖（新分发通道）
+- 发现 X 社群页的帖子带**可读的曝光数**（`[aria-label]` 里的 `N views`），这是目前唯一不用 Premium 就能看到的曝光指标；同页别人的帖 27–2545 views。
+- 加入 **Generative AI**（`/i/communities/1601841656147345410`，257.1K 成员），发首帖：H3 潜空间上采实测 + 对照图，https://x.com/qing392372/status/2130598155792294154
+- 社群发帖流程（新 UI）：社群页 → 点侧栏 `[aria-label="Post"]`（`a[data-testid="SideNav_NewTweet_Button"]`）→ 弹窗顶部显示社群名（本例 `Generative AI`，说明帖子归属该社群）→ `div[role="dialog"] input[type="file"]` 传图 → `div[role="dialog"] div[data-testid="tweetTextarea_0"]` 输入 → `div[role="dialog"] button[data-testid="tweetButton"]` 提交。社群页本身没有内联输入框（`contenteditable` 数为 0），`/i/communities/search?q=` 返回空列表，入口只能从 `/i/communities/suggested` 滚屏拿 href。
+- 待观察：社群帖的 views 是否为 0/个位数，以及成员是否点进主页。若有效，下一站是 Vibe Shot Club（3.3K, AI）与熊老板的学习群（12.6K, 中文）。
