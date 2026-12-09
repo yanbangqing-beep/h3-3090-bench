@@ -57,12 +57,22 @@ def build(out, title, sub, rows, foot):
 
     y += 56
     f_label = font(30)
-    f_value = font(48, bold=True)
+    # 标签列固定宽度，数值列只能用它右边的空间，避免数值左溢压住标签。
+    label_col = 220
+    value_w = W - 2 * MARGIN - label_col
+    f_value = pick_row_font([v for _, v in rows], value_w)
     for label, value in rows:
+        lines = wrap(value, f_value, value_w)[:2]
         draw_text(d, (MARGIN, y + 14), label, f_label, MUTED)
-        vw = d.textlength(value, font=f_value)
-        draw_text(d, (W - MARGIN - vw, y), value, f_value, FG)
-        y += 92
+        line_h = int(f_value.size * 1.34)
+        if len(lines) == 1:
+            lw = d.textlength(lines[0], font=f_value)
+            draw_text(d, (W - MARGIN - lw, y), lines[0], f_value, FG)
+        else:
+            # 两行以上的数值改成左对齐成块，右对齐会把第二行甩成孤字。
+            for i, line in enumerate(lines):
+                draw_text(d, (MARGIN + label_col, y + i * line_h), line, f_value, FG)
+        y += max(92, line_h * len(lines) + 26)
         d.rectangle([MARGIN, y - 24, W - MARGIN, y - 23], fill=(38, 38, 42))
 
     if foot:
@@ -143,6 +153,15 @@ def wrap(text, f, max_w):
     if cur:
         lines.append(cur)
     return lines
+
+
+def pick_row_font(values, max_w, sizes=(48, 40, 34)):
+    """所有行共用一个数值字号：取能让每行都排进两行的最大字号。"""
+    for size in sizes:
+        f = font(size, bold=True)
+        if all(len(wrap(v, f, max_w)) <= 2 for v in values):
+            return f
+    return font(sizes[-1], bold=True)
 
 
 def main():
