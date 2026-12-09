@@ -114,3 +114,10 @@
 - 加入 **Generative AI**（`/i/communities/1601841656147345410`，257.1K 成员），发首帖：H3 潜空间上采实测 + 对照图，https://x.com/qing392372/status/2130598155792294154
 - 社群发帖流程（新 UI）：社群页 → 点侧栏 `[aria-label="Post"]`（`a[data-testid="SideNav_NewTweet_Button"]`）→ 弹窗顶部显示社群名（本例 `Generative AI`，说明帖子归属该社群）→ `div[role="dialog"] input[type="file"]` 传图 → `div[role="dialog"] div[data-testid="tweetTextarea_0"]` 输入 → `div[role="dialog"] button[data-testid="tweetButton"]` 提交。社群页本身没有内联输入框（`contenteditable` 数为 0），`/i/communities/search?q=` 返回空列表，入口只能从 `/i/communities/suggested` 滚屏拿 href。
 - 待观察：社群帖的 views 是否为 0/个位数，以及成员是否点进主页。若有效，下一站是 Vibe Shot Club（3.3K, AI）与熊老板的学习群（12.6K, 中文）。
+
+## 2026-12-09 17:4x 第 162 轮：定向关注回关率 ≈ 12%
+- 从 4 组中文检索（`"H3" lang:zh`、`"视频" "comfyui" lang:zh`、`AIGC 短剧 lang:zh`、`"工作流" AIGC lang:zh`）收集作者，去重后关注 17 个新账号（following 176→191）。
+- 3 分钟内 followers **10 → 12**（+2），回关率约 12%——远高于原创帖（0）与社群帖（0）。这是目前唯一稳定增长通道。
+- 预热回复 2 条：@MarkBaii「普通人出片顺序」（补 ①定妆图→②首帧→③8 秒单镜 87 秒→④末帧接首帧→⑤统一配音，跳过①每镜换脸）、@the15frame「47 个 GitHub 项目」帖（补 `github.com/yanbangqing-beep/h3-3090-bench`，附三组数字，仓库已核实 200 可达）。
+- 社群帖状态：Generative AI 群内发布 2 分钟 **2 views**（同页其他帖 28–48、置顶 2546），仍偏低，但比个人页 0–3 好一档。
+- 战术定稿：日常 = 30–40 个定向关注（中文 AIGC 作者）+ 5–8 条带数字回复；社群帖每周 2–3 条；原创帖只做资产沉淀。
