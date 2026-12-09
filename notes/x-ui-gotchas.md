@@ -54,3 +54,8 @@ Earlier rounds treated the remote as shell-only and shipped 1080p crops through 
 - 在帖子详情页点 caret → `Pin to your profile`，菜单项文本出现、点击返回成功，但主页 `article` 首条仍是旧置顶，且原帖菜单里依然显示 `Unpin from profile`（说明 pin 状态没变）。
 - 用 `page.mouse.click` 真实坐标点（caret 701,65；菜单项 565,165）同样无效；先 Unpin 旧置顶再 Pin 新帖，主页仍显示旧置顶。
 - 影响：换置顶这个动作目前不可用。别再重复尝试，需要时改为在简介或新帖里引用旧帖链接。
+
+## Cloudflare 安全验证页（2026-12-09 18:50）
+- 症状：任何 x.com 路径都 302 到 `/account/access`，页面只有文字「正在进行安全验证」，截图全白、无复选框可点。
+- reload 6 次、换根路径、等 30 秒都不过；Ray ID 每次不同。触发点大概是短时间大量页面加载 + 关注/发帖。
+- 处置：不要连续重试（可能加重风控），隔 10–20 分钟再试，或让用户在 ego 浏览器里手动过验证。
