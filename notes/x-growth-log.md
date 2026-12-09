@@ -46,3 +46,8 @@
 - 新动作：引用转发大号 @hiwise_aigc 的多人构图帖（302 赞），配 `output/x-cards/ref-pick.png`（三次迁移对照）→ https://x.com/qing392372/status/2130574872803729589 。QT 的价值在于借原帖的观看向我们的引用列表导流，观察 24 h 内是否带来主页访问。
 - 引用流程（ego）：打开原帖 → 点 `button[data-testid="retweet"]` → 菜单里点文本含「引用/Quote」的项 → 在打开的编辑器里 `setInputFiles('input[data-testid="fileInput"] >> nth=0', ...)` 加图 → `keyboard.insertText` → 等 `button[data-testid="tweetButton"]` 不再 disabled 再点。
 - 回复 @tao3155（HappyWan 45 秒 / 1080p 1.2 元每秒）：给本地电费对照（87 秒一镜、整机 350 W、不到一分钱），强调本地代价是挑片人工。
+
+## 第 151 轮
+- 回复：@wojackoz（OOM 先看峰值是否贴 24 GB，再查内存——换入换出吃 RAM）、@lesliedqbb（帧数 5.17 倍换 8.18 倍耗时，别拉长片）。
+- 新增卡片：`output/x-cards/h3-3090-cheatsheet.png`（3090 参数速查，四行数据），帖 https://x.com/qing392372/status/2130575707260743886 。
+- QT 帖（第 150 轮）等待 24 h 数据，指标看主页访问与引用列表曝光。
