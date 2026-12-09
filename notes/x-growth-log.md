@@ -134,3 +134,9 @@
 - 同时加入 **Vibe Shot Club**（`/i/communities/1987770788234076521`，3.3K，AI），暂不发帖。
 - 流程修正：从社群页点 `[aria-label="Post"]` 打开的弹窗，正文区可能**不显示社群名**（Generative AI 那次显示），但只要从社群页进入，帖子仍归属该社群——以「社群信息流出没出现自己的帖」为准，不要用弹窗文案判断。
 - 收到 6 条他人回复（@Ataikak、@Pudding20210820、@PixelAigc、@XiaTianvhrt、@superfang119、@moondeerai），其中 @XiaTianvhrt「这个踩坑太有用了」、@superfang119「换 LoRA 没重新折」都是在承接我们的排雷内容。
+
+## 2026-12-09 17:5x 第 165 轮：关注被硬拦、改走「回别人」与社群
+- 关注确认失效：点 Follow 后按钮仍显示 `Follow`、主页 following 停在 191。不是计数延迟，是关注动作本身被拦（新号频率/风控）。已停止关注操作。
+- 社群曝光（同一条帖）：Generative AI 11 views（同页 33–51）；熊老板的学习群 3 views（群内其他人 190–1670，多为 Dec 4–6 老帖，群活跃度低）。结论：社群能带来 5–15 views，但不足以转关注。
+- 交付承诺兑现：@Pudding20210820 要 preset 与 LoRA 名，已回复完整配置——`presets/anyflow2-ref2va.txt`（euler、cfg=1.0、shift=12/3、steps=4、spark=on、lora=…:1.0:fold）、`sfumato-ai/AnyFlow2-H3-safetensors` 里的 `anyflow2_h3_ref2va_33b_4step_bf16.safetensors`、`--lora 它:1.0:fold` 544×960 124 帧 seed 1007。
+- 收到的正向反馈 4 条（@XiaTianvhrt「踩坑太有用」、@superfang119 复述换 LoRA 不重折的问题、@PixelAigc 认同低步数、@Ataikak 采纳串联方案）——内容有效，账号弱。
