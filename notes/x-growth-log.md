@@ -140,3 +140,10 @@
 - 社群曝光（同一条帖）：Generative AI 11 views（同页 33–51）；熊老板的学习群 3 views（群内其他人 190–1670，多为 Dec 4–6 老帖，群活跃度低）。结论：社群能带来 5–15 views，但不足以转关注。
 - 交付承诺兑现：@Pudding20210820 要 preset 与 LoRA 名，已回复完整配置——`presets/anyflow2-ref2va.txt`（euler、cfg=1.0、shift=12/3、steps=4、spark=on、lora=…:1.0:fold）、`sfumato-ai/AnyFlow2-H3-safetensors` 里的 `anyflow2_h3_ref2va_33b_4step_bf16.safetensors`、`--lora 它:1.0:fold` 544×960 124 帧 seed 1007。
 - 收到的正向反馈 4 条（@XiaTianvhrt「踩坑太有用」、@superfang119 复述换 LoRA 不重折的问题、@PixelAigc 认同低步数、@Ataikak 采纳串联方案）——内容有效，账号弱。
+
+## 2026-12-09 18:0x 第 166 轮：关注限速解除，following 191→206
+- 18:00 单点测试 @137248panyu：点 Follow 后按钮变 `Following` → **限速是临时的（约 10 分钟）**，不是永久封。教训：批量关注后先单点验证按钮状态，再决定是否继续。
+- 重试第 2 批 12 人（上一轮脚本误报 followed、实际未生效）：10 个确认 `Follow → Following`，2 个无按钮（@AllenZhanai、@iluciddreaming，可能资料受限）；following 191→202。
+- 第 3 批 13 人只成功 4 个（@real_zhou、@aimusheng、@ChantoziQ、@AIFinderLab），其余 9 个页面 4.2 秒内没渲染出按钮 → following 202→206。**脚本必须读按钮状态判断成功，不能假设点击即成功。**
+- followers 仍 13（关注后回关有延迟，下一轮再看）。
+- 同轮回复 2 条：@137248panyu 问 pi-H3 1.5 是否加速 LoRA（答：2 步蒸馏 adapter，4/2 步两套权重，混用静默退回原步数）、@medfac_opc 白模动作迁移（答：单人全身空背景，特写会盖角色图，提示词无效）。
