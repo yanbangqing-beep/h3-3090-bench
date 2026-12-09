@@ -49,3 +49,8 @@ A video in the composer covers the editor with an overlay: `page.click('div[data
 ## File channel 3090 → Mac exists: `scp ubuntu-home:...`
 
 Earlier rounds treated the remote as shell-only and shipped 1080p crops through base64 in tool output. Not needed: `~/.ssh/config` has `Host ubuntu-home` (`Port 22222`, ProxyCommand through the Seoul relay), so `scp -o BatchMode=yes ubuntu-home:'/media/hunter/文档/pi-H3/videos/x.mp4' ./x.mp4` works from the Mac shell. Third-party hosts were tried first and failed or annoyed: `0x0.st` → 503, `tmpfiles.org` API accepts the upload but its `/dl/` link returns an HTML viewer page, `litterbox.catbox.moe` → 500.
+
+## 置顶（pin）切换不生效（2026-12-09）
+- 在帖子详情页点 caret → `Pin to your profile`，菜单项文本出现、点击返回成功，但主页 `article` 首条仍是旧置顶，且原帖菜单里依然显示 `Unpin from profile`（说明 pin 状态没变）。
+- 用 `page.mouse.click` 真实坐标点（caret 701,65；菜单项 565,165）同样无效；先 Unpin 旧置顶再 Pin 新帖，主页仍显示旧置顶。
+- 影响：换置顶这个动作目前不可用。别再重复尝试，需要时改为在简介或新帖里引用旧帖链接。

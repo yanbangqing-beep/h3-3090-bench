@@ -68,3 +68,14 @@
   - @hiwise_aigc CodecOPSD-H3-Ref2VA（438 赞 / 32K 观看）：给 3090 两参考的基线 4 步 223 s、8 步 395 s，指出 8.4× 建立在 23 万 token 上，参考少的场景会缩水，提出对拍。
   - @x_cassielcai PrefixStream 无限接力（785 赞 / 42K）：接力继承的不只是画面，还有人数与构图（双人参考 2.6 s 后换人）。
   - @PixelAigc pi-H3 1.5（125 赞 / 11K）：4 步 vs 8 步三帧熵差 0.1% 量级，支持"2 步够用"。
+
+## 第 154 轮：关注数更正 + 定向互关实验
+- **关注数更正**：主页 cookies 实测 `8 Followers`（此前记录的 11 是误读，可能是他人悬停卡片的数字）。同日 `144 Following` → 本轮跟 12 人后 `156 Following`。以主页 `a[href$="/verified_followers"]` 的 innerText 为准，别读 `a[href*="/followers"]`（命中他人卡片）。
+- 关注数从 11 掉回 8 的可能原因：回关后对方取消关注，或早期读数来自别人的悬停卡片。**跟踪指标改为「每日 09:00 读一次主页 verified_followers」**，不再用中途读数做曲线。
+- 本轮回复 4 条（全部中文、带数字）：
+  - @LoveUolanda 的 Tela 支持帖（179 赞）：3090 上 int8 convrot + DWD fold 整条 42 秒、DiT 14.5、编码 4.9、VAE 解码 0.23、峰值 23.2 GB；同卡 ComfyUI 41.5 秒；两个坑（W4A4 挂不了 adapter、封 mp4 要系统 ffmpeg）。
+  - @Superxppxpp 的道具连续性帖：角色参考必须全身留空背景；参考里几个人结果就几个人，双人打斗参考 2.6 秒后多出第二个剑客，换 seed 只改多出来的是谁。
+  - @ahab_developer 的 AIGC 日报（聚合号）：投稿两条 H3 数据 → https://x.com/qing392372/status/2130586164482748783
+  - @HanshengCh 的 pi-H3 1.5 发布帖（572 赞）：3090 ref-2step 8 秒 544×960 为 44–52 秒、4 步约翻倍、多图 400、W4A4 挂不了 DWD adapter → https://x.com/qing392372/status/2130587754769646063
+- 定向互关实验（当日第 1 批 12 人）：sandmrk、Hisense0827、goan999999、Onyx_ai_pro、rickye55、xikhar、ahab_developer、LoveUolanda、Yqy_22、Superxppxpp、wadezone、qinghaiwu9527。选人标准＝在 H3 技术帖里发过言、粉丝 100–5000、非机构广告号。**24 小时后统计回关率**，回关 <20% 就换池子（改用「点赞+回复后 6 小时再跟」的顺序）。
+- 置顶失败：想换成「四条规矩」卡片帖，caret 菜单点 `Pin to your profile` 三次（evaluate 点击 + 真实鼠标点击）均返回成功但主页仍是 12 月 7 日的旧置顶；先 `Unpin from profile` 也一样。**结论：当前账号切换置顶在 UI 上不生效**，记为已知限制，不再花时间重试。
