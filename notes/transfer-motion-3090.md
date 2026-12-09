@@ -99,3 +99,14 @@
 - 单帧 `tmp/motion-test/s0.2.png` … `s5.0.png`
 
 - `tmp/motion-test2/cmp-solo.mp4`（1088×960，左「原片参考（单人）」右「生成结果」）
+
+## 两镜小短片（同日成片）
+
+`output/motion-transfer/shen-kitchen-10s.mp4`，544×960、24 fps、248 帧、10.35 s，带环境声。
+
+- 镜一：上述正例（迁移，5.17 s）
+- 镜二：`generate_video` 拿镜一末帧当首帧，prompt 让他端着杯子犯嘀咕、转身走出厨房，4 步、seed 3111，333 s，124 帧
+- 声音：镜一铺 `sfx_generate` 的厨房环境声（6 s，seed 49764），镜二用自带音轨
+- 观察：第二镜用末帧接续，人物外观（浅灰长袍、发冠）保持，厨房背景换成另一套布局，可接受
+
+已发 X：https://x.com/qing392372/status/2130562421869908250
