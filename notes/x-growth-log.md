@@ -34,3 +34,9 @@
 - 同一批数据做成"正例短片"（古代剑客 + 现代厨房）能不能被转发；当前曝光 3，样本太小。
 - 把短片作为回复附件贴到别人的求助帖下，是否比自己发帖更容易被看到。
 - 每天 2 条高质量回复的节奏能否维持，一周后关注曲线如何。
+
+## 第 149 轮：中文帖的加权字数上限（踩坑）
+- 非 Premium 账号上限是 **280 加权字符**：中日韩字符按 2 计。192 个汉字 ≈ 380 加权，按钮 aria/disabled=true，脚本强行 `b.disabled=false; b.click()` 也**不会提交**，草稿直接丢。
+- 发中文帖前先量：`sum(2 if '\u2e80'<=c<='\u9fff' or '\uff00'<=c<='\uffef' else 1 for c in text) <= 280`。140 汉字是安全线。
+- 正确做法：等 `button[data-testid="tweetButton"].disabled === false` 再点，不要强改 disabled。
+- 本轮帖子：https://x.com/qing392372/status/2130574016041959914 （「四条规矩逐条实测」卡片 `output/x-cards/rule-four.png`）。
