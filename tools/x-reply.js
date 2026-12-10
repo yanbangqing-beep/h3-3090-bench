@@ -19,6 +19,14 @@ async function verifyText() {
     .filter((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n)).length, needle);
 }
 
+async function ownReply(handle) {
+  await page.goto("https://x.com/" + handle + "/with_replies");
+  try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
+  await new Promise((r) => setTimeout(r, 2500));
+  return page.evaluate((n) => [...document.querySelectorAll('article[data-testid="tweet"]')]
+    .filter((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n)).length, needle);
+}
+
 async function ownParts() {
   await page.goto(cfg.rootTweet);
   try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
@@ -58,7 +66,8 @@ if (!cfg.send) {
     document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]').click();
   });
   await new Promise((r) => setTimeout(r, 7000));
-  const after = threaded ? await ownParts() : await verifyText();
+  let after = threaded ? await ownParts() : await verifyText();
+  if (after === before) after = await ownReply(cfg.handle || "qing392372");
   console.log("matches after = " + after + (after > before ? "  POSTED" : "  NOT POSTED"));
 }
 await task.finish({ keep: "all" });
