@@ -3,7 +3,7 @@ const fs = await import("node:fs/promises");
 const cfg = JSON.parse(await fs.readFile("/tmp/x-search.json", "utf8"));
 const task = await taskSpace("x search " + new Date().toISOString().slice(11, 19).replace(/:/g, ""));
 const page = task.page("p1");
-const url = "https://x.com/search?q=" + encodeURIComponent(cfg.q) + "&src=typed_query&f=live";
+const url = "https://x.com/search?q=" + encodeURIComponent(cfg.q) + "&src=typed_query&f=" + (cfg.top ? "top" : "live");
 await page.goto(url);
 try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 25000 }); } catch (e) { console.log("wait failed: " + e.message); }
 await new Promise((r) => setTimeout(r, 2500));
