@@ -172,6 +172,9 @@ spikes (`bench-tools/cuts.py`): six spikes at 48.7–76.7, the next cluster only
 | 3 environments | yes — brightness per 20 frames 62.9 → 63.3 → 52.0 → 43.4 → 35.8 → 45.0 → 97.7 |
 
 Shot counts, timestamps and other hard integers are approximations; rhythmic language is obeyed. Write the beat, not the count.
+A second run repeated the same prompt plus the community trick `each cut reveals a distinct pose already in place`
+(no motion started at or carried across a cut): **6 shots / 5 cuts** instead of 7/6 — still not 9, and the beat alignment held
+(4 of 5 cuts within 10–50 ms, median 40 ms). So the structural phrasing does not make shot counts obey either.
 One seed, one run, 5 s; onset detection is a 16.7 ms RMS-flux approximation, so the single 600 ms miss may be detection rather
 than the model. Details in `notes/h3-shot-count-vs-beat.md`.
 
