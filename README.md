@@ -42,6 +42,7 @@ of this model, not general claims about video models.
 | 4 steps → 2 steps | PSNR 14.2 dB (Y), SSIM 0.39 — same order as changing the seed (12.6 dB / 0.32) |
 | 3 s → 6 s | PSNR 12.3 dB from frame 0 on: a 3-second run does **not** preview a longer one |
 | audio words only (`ambient` → `drums`) | picture re-sampled to 10.6 dB; loudness pinned at −14.0 dB in every variant |
+| third-party 8-step LoRA (HyperFlow) | 544×960×124f: 8 steps 60.0 s, 4 steps 36.0 s, 2 steps 24.0 s — pi-H3's 2-step still wins at 18.0 s; `DWD Decode` fails without the LakonLab adapter patch |
 | first frame supplied | frame 0 at 29.0 dB / SSIM 0.978, drifting to 16.5 dB by frame 72 (unrelated-clip baseline 8.6 dB) |
 
 Practical reading: steps, duration and audio description are **re-draws, not refinements**.
