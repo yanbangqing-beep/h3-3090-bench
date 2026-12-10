@@ -1,0 +1,28 @@
+{
+  "id": "x-mm-h3-09",
+  "category": "community",
+  "title": {
+    "fallback": {
+      "zh": "同一句动作 vs 加场景细节（同 seed 对照）",
+      "en": "Same action, with and without scene detail (same seed)"
+    }
+  },
+  "prompt": {
+    "originalLanguage": "en",
+    "fallback": {
+      "zh": "A：A young man in a grey robe walks toward the camera.\n\nB：A young man in a grey robe walks toward the camera, hands loose at his sides, the hem of the robe swaying with each step; soft window light falls from the left, dust motes drift through the air; quiet room tone.\n\n其余输入完全一致：同一张角色参考图、seed 1209、4 步、544×960、3 秒。",
+      "en": "A: A young man in a grey robe walks toward the camera.\n\nB: A young man in a grey robe walks toward the camera, hands loose at his sides, the hem of the robe swaying with each step; soft window light falls from the left, dust motes drift through the air; quiet room tone.\n\nEverything else identical: same character reference image, seed 1209, 4 steps, 544×960, 3 s."
+    }
+  },
+  "src": "x-mm-h3-09.mp4",
+  "media": { "images": [], "videos": [] },
+  "source": {
+    "platform": "x",
+    "tweetUrl": "TBD-after-post",
+    "threadUrl": "",
+    "author": { "name": "青衫", "username": "qing392372" },
+    "archivedAt": "2026-12-10",
+    "promptStatus": "complete"
+  },
+  "readmeVideoUrl": ""
+}
