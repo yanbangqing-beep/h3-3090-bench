@@ -145,6 +145,19 @@ Same dialogue at **2 steps** keeps all five lines verbatim too (frame diff 2.16 
 
 So motion and dialogue survive; **control precision is what degrades**. And 2 vs 4 steps at the same seed diverge to PSNR 12.31 dB / first-frame SSIM 0.39 — different composition, so never mix step counts inside one sequence. Details in `notes/h3-two-step-losses.md`.
 
+## Is the audio actually synced? Measure it
+
+`tools/av_sync.py` correlates per-frame pixel change with per-frame audio RMS on the same 24 fps grid, and reports the lag that maximises the correlation (pure Python, no numpy):
+
+| clip | content | r (lag 0) | best |
+|---|---|---|---|
+| cliff city chase | fast camera and object motion | **+0.556** | +0.556 @ 0 |
+| timestamp test, version A | a person's actions | +0.240 | +0.414 @ −9 |
+| Joey & Chandler dialogue | static, talking heads | +0.100 | +0.171 @ −6 |
+| street photographer | slow camera, ambience | **+0.040** | +0.173 @ −12 |
+
+Sync is a property of the content, not of the model: fast physical action glues sound to motion, ambient scenes score near zero, and talking heads score low because a mouth moving barely changes pixels. Write the physical interactions if you want the sound to stick. Details in `notes/h3-av-sync-score.md`.
+
 ## Reading map
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
@@ -159,6 +172,7 @@ checkpoint saves 7.6 GB of VRAM but cannot take a step adapter, and pays it back
 - `notes/x-ui-gotchas.md` — driving x.com from a script: replies vs. new posts, why the
   tweet button "intercepts pointer events", and the two confirmation dialogs hiding in
   replacing a pinned post.
+- `notes/h3-av-sync-score.md` — motion/loudness correlation separates content types (0.556 action vs 0.040 ambient).
 - `notes/h3-two-step-losses.md` — 2 steps keeps motion (+4.7% on a chase) and every dialogue line, but cuts the adverb control range from 2.05× to 1.47× and yields a different take (PSNR 12.31 dB).
 - `notes/h3-dialogue-block-structure.md` — the `NAME: "line"` block is what makes H3 read a script verbatim (5/5 vs 0/5 when rewritten as prose).
 - `notes/h3-timestamps-pacing.md` — do 0.1 s timestamps move the motion peak? No: they compress it (+35% over the beat) while the peak stays where plain prose put it. Adds `tools/motion_profile.py`.
