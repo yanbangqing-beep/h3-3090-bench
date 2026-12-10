@@ -91,7 +91,7 @@ It resizes both clips to 544×960 RGB, so numbers are comparable across resoluti
 PSNR here is computed in RGB; `ffmpeg -filter_complex psnr` reports Y-only and reads
 1–2 dB higher on the same pair — the notes always say which one a number is.
 
-## Start here
+## Reading map
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
 Short version: int8 + 2-step adapter runs at the same speed as ComfyUI; the 11.8 GB int4
