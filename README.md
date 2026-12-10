@@ -68,6 +68,8 @@ of this model, not general claims about video models.
 | audio words only (`ambient` → `drums`) | picture re-sampled to 10.6 dB; loudness pinned at −14.0 dB in every variant |
 | third-party 8-step LoRA (HyperFlow) | 544×960×124f: 8 steps 60.0 s, 4 steps 36.0 s, 2 steps 24.0 s — pi-H3's 2-step still wins at 18.0 s; `DWD Decode` fails without the LakonLab adapter patch |
 | first frame supplied | frame 0 at 29.0 dB / SSIM 0.978, drifting to 16.5 dB by frame 72 (unrelated-clip baseline 8.6 dB) |
+| prompt detail added (robe hem, window light, dust, room tone) | frame-to-frame difference 8.52 → 4.95 (**−42%**), peak 19.13 → 8.83 (−54%); the two clips sit 12.13 dB apart, loudness still −14.0 dB both sides — detail dilutes the subject's motion |
+| same seed, second draw (1209 vs 1210, identical prompt) | baseline motion 8.52 → 6.95 (**−18%**) — compare prompt variants only within one seed |
 
 Practical reading: steps, duration and audio description are **re-draws, not refinements**.
 Changing any of them gives you a different clip, so a cheap short/low-step run can only
