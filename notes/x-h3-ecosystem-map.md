@@ -17,7 +17,7 @@
 | 项目 | 来源 | 说明 |
 |---|---|---|
 | h3-ncnn-vulkan（nihui） | @superfang119 12-10 | 非 N 卡、A 卡、Mac 可跑；Release 20261210，Win/Linux 12.8 MB 单文件 | 
-| ComfyUI-MiniMaxH3-PrefixStream（knoic） | @x_cassielcai 12-08 | 312★，2026-11-09 最后推送。「无限接力」：取上段尾部音视频 latent 作为下段前缀，用原生 Masked AV 遮罩保护已有内容；默认 39 帧上下文（≈1.625 s）；带素材箱、树状分支、Long Video Stitcher（重叠裁切、亮度匹配、交叉淡化） |
+| ComfyUI-MiniMaxH3-PrefixStream（knoic） | @x_cassielcai 12-08 | 312★，2026-11-09 最后推送，**12-10 19:15 已装在家里 ComfyUI**（见 `notes/prefixstream-install-log.md`）。「无限接力」：取上段尾部音视频 latent 作为下段前缀，用原生 Masked AV 遮罩保护已有内容；默认 39 帧上下文（≈1.625 s）；带素材箱、树状分支、Long Video Stitcher（重叠裁切、亮度匹配、交叉淡化） |
 
 **PrefixStream 为什么值得测**：它本质是 **prefix KV cache 复用**，所以既是「长视频」方案也是「提速」方案——续写段省掉前缀计算。我们的测法已经现成：接缝处的帧差跳变、音量跳变、以及 relay 前后的 `av_sync.py` 相关值。需要在家里 ComfyUI 的 `custom_nodes` 安装并重启，**会打断别人正在用的 ComfyUI，得先跟用户确认窗口**。
 
