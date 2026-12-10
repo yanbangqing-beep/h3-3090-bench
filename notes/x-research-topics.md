@@ -24,3 +24,10 @@
 - 原帖：https://x.com/superfang119/status/2130874171727229128
 - 已有交换：我们把 DWD 保真度实测给他（26.2/26.4/26.6 dB、拉普拉斯方差 4.2 vs 8.1、显存不变）。
 - 下一步：他在拆 12GB 预算的遥测，我们可以在他把账发全后补 24GB 侧的对照。
+
+## 渠道：Awesome MiniMax H3（2026-12-10 发现）
+- 仓库 `ZeroLu/awesome-minimax-h3`，在 `ruanyf/weekly` issue #11185 自荐；收录「完整原始 prompt + 结果视频 + X 原帖链接」的社区案例，按 6 类归档，README 由 `scripts/build-readme.sh` 从 `data/community-x-minimax-h3-cases.json` 生成。
+- 数据格式（每条）：`id / category / title.fallback.{zh,en} / prompt.originalLanguage + fallback / src(videos/generated/x.p4) / media / source{tweetUrl, author.name, author.username, archivedAt, promptStatus} / readmeVideoUrl`。
+- 提交方式：fork → 放视频到 `videos/generated/`（长边 ≤1280、H.264+AAC、faststart）→ 追加 JSON → 跑 `scripts/build-readme.sh` → PR。已 fork 到 `yanbangqing-beep/awesome-minimax-h3`，本地副本 `tmp/awesome-minimax-h3`。
+- 已备好案例包：`notes/x-case-awesome-h3.json`（id x-mm-h3-09，一句 vs 加细节同 seed 对照）+ `tmp/prompt-len/x-mm-h3-detail.mp4`（466,610 B，544×960，3.04 s）。**等明天的 X 帖发出后把 `tweetUrl` 填上再开 PR**——该库要求来源是公开原帖。
+- 顺手发现的缺口：我们的 note 从来不存提示词原文，都是「一句话描述」。要进这类库、或让别人复现，必须存逐字 prompt。
