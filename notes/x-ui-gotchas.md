@@ -81,3 +81,14 @@ Earlier rounds treated the remote as shell-only and shipped 1080p crops through 
 - 点主帖 `button[data-testid="reply"]` 会打开**弹窗**，发送按钮是 `button[data-testid="tweetButton"]`（`disabled=false` 才可点）；`tweetButtonInline` 是行内小框的按钮，此时常常一直 disabled。**只轮询 Inline 会误判成限流。**
 - 页面可能同时存在**两个** `div[data-testid="tweetTextarea_0"]`（另一个是残留的行内草稿），直接 click 会报 ambiguous；用 `page.evaluate` 取第一个 `focus()`，再 `page.keyboard.insertText(整段)`，最后点弹窗的 `tweetButton`。
 - 回复被限流的表现：编辑器有字、`tweetButton` 也 disabled，且页面没有任何提示文案。恢复时间实测约 1.5 小时（12:51 → 14:18）。
+
+## 回复额度的实际窗格（2026-12-10 全天样本）
+| 时间 | 动作 | 结果 |
+|---|---|---|
+| 11:23 / 11:45 / 12:06 / 12:29 / 12:48 / 12:51 | 回复 ×6 | 全部成功 |
+| 13:11 | 回复 | disabled |
+| 14:18 / 14:29 | 回复 ×2 | 成功（距上次被拒 67 分钟） |
+| 15:26 | 回复 | 成功 |
+| 15:36 | 回复（第 4 条，距 14:18 起 78 分钟内第 3 条） | **disabled 45 秒以上 → 再被限** |
+
+结论：**回复额度更像「约 1.5 小时滚动窗口 + 每窗口 2–3 条」**，不是按自然小时重置。被拒后不要连试，等 60–90 分钟。
