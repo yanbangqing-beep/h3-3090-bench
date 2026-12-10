@@ -127,3 +127,12 @@ for (const id of q.nodeIds) {                       // 必须两个都设，只�
   });
   ```
 - 同一处输入正文也可以用 `document.execCommand("insertText", false, text)` 在 `evaluate` 里完成，比 `keyboard.insertText` 少一步焦点管理；回读 `innerText.length` 校验即可。
+
+## 两个可见编辑器：会发错那一个（事故，2026-12-10 19:38）
+- 回复对话框里同时存在 2 个 `div[data-testid="tweetTextarea_0"]` 且 `offsetParent !== null` 都为真（一条是残留草稿）。
+  往 `areas[0]` 写、点 `tweetButton` 发送 → 发出去的是另一个编辑器里的内容，正文被截掉前半段（带数字那段丢了）。
+- 硬规则：
+  1. 只往**可见**列表里的那个写：`[...document.querySelectorAll('div[data-testid="tweetTextarea_0"]')].filter(a => a.offsetParent !== null)`；
+  2. 发前回读**头 12 字**（不是只看长度）：`vis[0].innerText.slice(0,12)`；
+  3. 发后到 `/with_replies` 回读正文头 24 字 + 段落数，确认没被截；
+  4. 已经发错就别删，直接在下面补一条数据回复（删帖会丢时间线曝光）。

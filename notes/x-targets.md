@@ -13,7 +13,7 @@ https://x.com/cc6pazpo/status/2130184688585093497
 > 榜单上这三条只差 0.6%，在 3090 上是另一回事：同尺寸 544×960×124 帧、同 seed，pi-H3 2 步常驻 18.0 秒，HyperFlow 8 步 60.0 秒，DMD turbo 8 步 74.1 秒。分差是画质，秒差是产线。
 > 另外 HyperFlow 别按 2 步跑：运动量 6.61 → 2.97（−55%），画面基本停住。
 
-### 2. @GlennHasABeard 的「动物半路回头」（13 赞）
+### 2. ~~@GlennHasABeard 的「动物半路回头」（13 赞）~~ 已发 19:38（第一段丢，19:39 补发数据）https://x.com/qing392372/status/2130990628951736643
 https://x.com/GlennHasABeard/status/2130673043244495013
 原帖：写成 `It never turns around and never stops`，H3 里的动物还是半路回头。
 **缺口**：我们测过否定句的实际效果。
