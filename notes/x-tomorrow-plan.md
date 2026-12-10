@@ -22,6 +22,7 @@
 | 10:35 | `notes/x-queue/03-1035.json` | 无限接力接不上（#19） | `prefix-relay-fail.png` |
 | 11:20 | `notes/x-queue/04-1120.json` | 官方对白写法（#22） | `dialogue-block-1210.png` |
 | 12:05 | `notes/x-queue/05-1205.json` | 成本差在步数不在显存（#26） | `steps-not-vram.png` |
+| 12:50 | `notes/x-queue/06-1250.json` | 拆 20 镜模板（#28，纯文本分析，不需要 GPU） | `montage-anatomy.png` |
 
 发法：`bash tools/x-send.sh notes/x-queue/00-0905.json`，输出里看到 `POSTED` 才算成。
 
