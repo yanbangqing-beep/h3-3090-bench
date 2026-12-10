@@ -84,6 +84,6 @@ Awesome MiniMax H3 库里的「Cliff City 追车」提示词，我一个字没�
 [0.00–3.20] So it's what you see up here Vibals and look for me Miles Brayston.
 [6.32–9.92] Got a beast release. Look at that.
 引号里那句确实念了，时间点也对得上；但前 3.2 秒是模型自己编的，连人名都编。
-顺带：有台词的片子音量 −14.5 dB，无台词全是 −14.0 dB——之前那个「音量是常数」要改成「无台词才是常数」。
+（修正：之前以为音量 −14.5 是有台词导致的，其实两版都有台词、音量只差 0.5 dB，属于跑次抖动；音量区间是 −14.0 ~ −14.5 dB，与台词无关。）
 不想要台词就显式写「不说话、只有环境声」。
 限制：单 seed、单次；转写用的是 Whisper 类模型，人名听错正常。
