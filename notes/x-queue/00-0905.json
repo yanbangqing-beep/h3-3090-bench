@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "今天测过的收进一张表：H3 提示词能控制什么（3090，544×960×124 帧，同 seed）。\n\n能控：对白逐字 6/6；时间码报 4 刀全中（漂 1.12 倍）；音色词让基频 125→182/115 Hz；5/6 刀落在音频 40 ms 内。\n\n不能控：镜数整数（要 9 给 7）；前两帧细节（差分 1.55 对 8.63）；风格 LoRA（+50% 时间，风格没变）。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/controllability.png",
+ "send": true,
+ "slot": "09:05",
+ "draft": 27
+}
