@@ -115,3 +115,15 @@ for (const id of q.nodeIds) {                       // 必须两个都设，只�
 ## 中文帖的字数上限（踩坑 2026-12-10）
 对话框底部若出现 `You have exceeded the character limit by N`，说明超限；**中文按 2 个权重、ASCII 按 1 个**，上限 280 → 中文正文只能约 140 字。带配图也照样算正文。
 发帖前先用脚本算权重：`sum(2 if ord(c)>0x2000 else 1 for c in text) <= 275`。
+
+## feed 里点按钮：`page.click` 会 ambiguous（2026-12-10 19:31）
+- 帖子详情页里有 7 个 `[data-testid="reply"]`（正文 + 一串回复），`page.click` 直接报 `ElementResolutionError: … matched 7 elements`。
+- 可靠写法：在 `page.evaluate` 里先按正文片段找到目标 `article`，再点它内部的按钮：
+  ```js
+  await page.evaluate(() => {
+    const arts = [...document.querySelectorAll('article')];
+    const target = arts.find(a => a.innerText.includes('句子片段')) || arts[0];
+    target.querySelector('[data-testid="reply"]').click();
+  });
+  ```
+- 同一处输入正文也可以用 `document.execCommand("insertText", false, text)` 在 `evaluate` 里完成，比 `keyboard.insertText` 少一步焦点管理；回读 `innerText.length` 校验即可。
