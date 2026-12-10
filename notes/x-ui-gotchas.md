@@ -69,3 +69,8 @@ Earlier rounds treated the remote as shell-only and shipped 1080p crops through 
   3. 关注分批 ≤5 人/批，批间 ≥30 分钟，且必须先互动过。
   4. 社群发帖算一次「发帖额度」，当天不超过 2 条。
   5. 出现 `/account/access` 立刻停手，不再重试，隔夜再看。
+
+## 发布按钮长时间 disabled（2026-12-10 11:00）
+- 现象：弹窗里正文已插入 344 字（`innerText.length` 344），但 `button[data-testid="tweetButton"]` 连续 32 秒保持 disabled，页面无 toast、无报错。
+- 对照：09:37 / 09:59 / 10:15 三条用同样脚本一次成功；这条是 1 小时内第 3 条公开发布。
+- 处理：不反复点、不重复提交，停手等 15–20 分钟再试一次；连续两次 disabled 就按当日发帖额度用尽处理，改到明天。
