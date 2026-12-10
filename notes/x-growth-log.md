@@ -208,3 +208,6 @@
 - 11:45 回复 @LoveUolanda 的角色帖（首帧锁定 29.0 dB → 72 帧 16.5 dB，建议 1–3 秒一段）→ https://x.com/qing392372/status/2130871553923731528 。
 - 11:46 尝试关注 @wanerfu、@JunjunAi123（都已互动过）：点完按钮**都还是 Follow**，未生效 → 关注也在限流，不重试。
 - 11:25 生成实验索引卡 `output/x-cards/experiments-index-1210.png`（1080×1350，97,942 B，md5 a6c35063…），README 表补 HyperFlow 行，提交 `e68ab7e`。
+- 12:06 回复 @fanju_ai 的 Tela+H3 换人/动作迁移帖（5090 74 s vs 3090 41 s/87 s 量级 + 白模单人全身条件）→ https://x.com/qing392372/status/2130876674489368621 。
+- 12:06 关注 @fanju_ai 仍显示 Follow，未生效（连续第 3 个失败），确认关注限流持续中。
+- 12:00 建 `notes/x-reply-bank.md`：12 组带实测数字的回复弹药，提交 `9875ca8`。
