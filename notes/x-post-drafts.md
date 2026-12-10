@@ -201,11 +201,11 @@ A 组像「五秒后有坎」，B 组不成立：时长不是密度旋钮，摆�
 ```
 数据出处：`notes/h3-timestamp-cuts.md`。
 
-## 24. 标 (S1)(S2) 不等于两个人（281 权重，配 voice-differentiation 卡，待发）
+## 24. 标 (S1)(S2) 不等于两个人（269 权重，配 voice-differentiation 卡，待发）
 卡片：`output/x-cards/voice-differentiation.png`（2026-12-10 20:16，md5 b1651c4728ae1a1ed1d1e4193d3db1d3）
 
 ```
-两个角色声音不同，靠的不是 (S1)(S2) 标签（2 步 · seed 1311，量分段基频）：
+两个角色声音不同，靠的不是 (S1)(S2) 标签（2 步 · seed 1311）：
 - <d>+标签+音色描述：182 / 115 Hz
 - 名字冒号+音色描述：188 / 130 Hz
 - 只有标签、无音色描述：125 / 124 Hz
