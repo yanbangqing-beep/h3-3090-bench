@@ -162,6 +162,11 @@ for (const id of q.nodeIds) {                       // 必须两个都设，只�
 - 时间线/线程页要 `page.waitForSelector('article[data-testid="tweet"]')` 再读，否则读到空数组。
 - 推文里 `a[href*="/status/"]` 可能带 `/analytics` 尾巴，拼 URL 前先剥掉。
 
+## 两个配置文件路径别弄混
+
+- `tools/x-status.js` 读 **`/tmp/x-task.json`**；`tools/x-follow.js` 读 **`/tmp/x-follow.json`**（单账号 `{"handle": "..."}`，不接受数组）。
+- 写了错的路径不会报错，脚本会去访问 `https://x.com/undefined` 并返回 `stats: {}`、`url: https://x.com/undefined` —— 看到这个就是配置文件没被读到。
+
 ## 回复/发帖的「成功」核对该认哪一页
 
 - 父帖页（`/status/ID`）在回复发出后经常 3–10 秒内还渲染不出新回复，直接读会得到 0 命中 → 假阴性（今晚 20:53 与 21:23 各一次）。
