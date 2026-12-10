@@ -31,3 +31,38 @@ systemctl --user restart pi-h3-comfyui.service
 - 续写段的采样时间对比（验证「不提速」还是「其实省了一点」）；
 - 接缝处帧差跳变与音量跳变（`tools/av_sync.py` + `ffmpeg signalstats`）；
 - 纯色背景区域的局部方差按段递增情况（斑纹是否累积）。
+
+## 实测：接上了，但前缀没被吃进去（pi-H3 2 步图）
+
+自建 17 节点最小接力图（`bench-tools/run-prefix-relay.py`，提交 `/prompt` 给本机 8188）：
+段 A = 正常采样 + `SaveMiniMaxH3AVLatentCache`；段 B = `LoadMiniMaxH3AVLatentCache` + `PrefixCacheApplier`
+（`model=SparkAttentionSM86`, `conditioning=ImageToVideo`, `target_latent=同节点 latent`，
+`cache_mode=Native Masked AV`, `continuation_frames=39`）+ `MiniMaxTrimPrefix(39)`。
+跑法 544×960 / 124 帧 / 2 步 / seed 1301 / 同一提示词。
+
+| 量 | 段 A | 段 B |
+|---|---|---|
+| 墙钟 | 38.05 s（冷启含加载） | 18.04 s（热） |
+| 输出 | 124 帧 / 2,851,158 B | 85 帧（=124−39）/ 2,895,002 B |
+| 帧差均值 | 19.25（p95 24.29） | 14.65（p95 29.19，前 5 帧 32.16 递减到 11.6） |
+| 亮度均值 | 85.3 | **143.5（+68%）** |
+| 高频（拉普拉斯方差，每 10 帧） | 325→222→98→50→23→16→12→10→9→11→17→28→44 | **414 / 677 / 697 / 719 / 721 / 711 / 714 / 695 / 670** |
+
+判定三件事：
+
+1. **接缝不平**：`seam_diff`（A 末帧 → B 首帧）41.56，是 A 段内帧差 18.85 的 **2.2 倍**；音量接缝 −2.29 dB。
+2. **前缀没生效**：B[0] 与 A 第 39 帧（正是喂进去的重叠帧）差 76.5，
+   反而与 A 末帧差 41.6 更小；B 全程亮度 130–135 而 A 第 39 帧只有 87。
+   如果前缀真被吃进去，续写首帧应该最接近 A[39]，实测是**最远**的那一档 → 等价于又抽了一条独立片段。
+3. **`video_context_denoise` 无效**：0.06 软遮罩跑出来与默认完全同指标（亮度 143.5、高频 414/677/697…逐位相同）→ 这个旋钮在当前路径没有作用，或者参数没接进去。
+
+对照：同图不接前缀（`plainB`, seed 1302, 124 帧, 18.03 s）亮度 111.6、高频 292→66→152 →
+**同图不同 seed 的片段本身就会在亮度/纹理上漂**，所以段间差异不能全记在接力头上；
+但「B[0] 离 A[39] 比离 A 末帧更远」这条不受 seed 影响，是接线层面的问题。
+
+结论：**这块插件在 pi-H3 2 步图上不成立**——官方验证的是 `fl2va` + turbo LoRA 4–8 步那条线，
+且作者自己说不启 DiT KV 缓存。想继续就跟认它「消误差」的价值（要看 fl2va 图），别指望提速；
+本机现有 2 步图的接缝还差得远，不做成片。
+
+复现：`bench-tools/run-prefix-relay.py segA|segB|plainB --seed 1301 [--ctx-denoise 0.06]`，
+量测：`bench-tools/seam-metrics.py A.mp4 B.mp4`、`bench-tools/hf-bins.py *.mp4`（都只用 venv 里的 `imageio_ffmpeg`，机器无系统 ffmpeg）。
