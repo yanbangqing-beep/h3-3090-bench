@@ -98,3 +98,20 @@ Earlier rounds treated the remote as shell-only and shipped 1080p crops through 
 - 15:36 被拒 → 16:06 仍被拒 → **16:28 恢复**（约 52 分钟）；当天第 10 条发出（https://x.com/qing392372/status/2130942792025493845）。
 - 结论：撞额度后**别在 30 分钟内重试**，按 **50–60 分钟**等；一天 10 条左右是上限，第 11 条起基本过不去。
 - 被拒的表现固定：编辑器里有字、`button[data-testid="tweetButton"]` 一直 `disabled`、页面没有任何提示。
+
+## 带配图发帖的可靠路径（2026-12-10 18:24 定稿）
+`page.locator` / `page.setInputFiles('input[data-testid="fileInput"]')` / `filechooser` 三条路都不通（前者不存在，后两者分别报 ambiguous 和 20 秒超时）。能用的只有 CDP：
+
+```js
+const doc = await page.cdp('DOM.getDocument', { depth: 2 });
+const q = await page.cdp('DOM.querySelectorAll', { nodeId: doc.root.nodeId, selector: 'input[data-testid="fileInput"]' });
+for (const id of q.nodeIds) {                       // 必须两个都设，只有一个生效
+  await page.cdp('DOM.setFileInputFiles', { files: [absPath], nodeId: id });
+  await new Promise(r => setTimeout(r, 2500));
+}
+```
+判定附图成功：对话框里出现 `Edit / Tag people / Add description` 且 `img[src^="blob:"]` 存在。**不要**用中文「Ready」判据——中文界面里根本没有这个词。
+
+## 中文帖的字数上限（踩坑 2026-12-10）
+对话框底部若出现 `You have exceeded the character limit by N`，说明超限；**中文按 2 个权重、ASCII 按 1 个**，上限 280 → 中文正文只能约 140 字。带配图也照样算正文。
+发帖前先用脚本算权重：`sum(2 if ord(c)>0x2000 else 1 for c in text) <= 275`。
