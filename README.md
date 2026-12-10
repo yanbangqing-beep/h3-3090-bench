@@ -107,6 +107,20 @@ The prompt library [awesome-minimax-h3](https://github.com/ZeroLu/awesome-minima
 
 Three things this says: camera language is the strongest motion lever (same scene, +18% mean and +45% peak from rewriting only the camera moves); loudness wobbles in a 0.5 dB band regardless of dialogue or camera strength; and **explicitly forbidding speech does not remove the voice** — to get a clean track you have to swap the reference audio or replace the track afterwards.
 
+## Timestamps: pacing tool, not a clock
+
+Community advice says to write every shot with 0.1 s timestamps. Same content, same seed, 10 s at 544×960, 4 steps — one version with `0.0-1.5s … 5.0-7.0s slash …`, the other with the same five beats in plain prose:
+
+| second | with timestamps | plain prose |
+|---|---|---|
+| 5 | **12.29** | 6.52 |
+| 6 | **16.25 / peak 25.36** | 14.67 / peak 23.15 |
+| whole clip | **7.87** | 6.66 |
+
+Both versions peak at second 6, so timestamps did not move the beat — the model already paces by event order. What they did do is **pack it**: seconds 5–6 sum to 28.5 vs 21.2 (+35%). Write a time window when you want one move compressed and harder; write plain order when you just want the sequence. Per-second numbers come from `tools/motion_profile.py`, full write-up in `notes/h3-timestamps-pacing.md`.
+
+Also visible in the same pair: more beats over more seconds *lowers* mean motion (3 s one-liner 8.52 vs this 10 s version 6.66) — a long take dilutes motion per frame, so keep shots short if you need density.
+
 ## Reading map
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
@@ -121,6 +135,7 @@ checkpoint saves 7.6 GB of VRAM but cannot take a step adapter, and pays it back
 - `notes/x-ui-gotchas.md` — driving x.com from a script: replies vs. new posts, why the
   tweet button "intercepts pointer events", and the two confirmation dialogs hiding in
   replacing a pinned post.
+- `notes/h3-timestamps-pacing.md` — do 0.1 s timestamps move the motion peak? No: they compress it (+35% over the beat) while the peak stays where plain prose put it. Adds `tools/motion_profile.py`.
 - `notes/claims-and-evidence.md` — every number quoted from this account, with the run
   label it came from. Author-reported figures are marked as such.
 
