@@ -70,7 +70,9 @@ Earlier rounds treated the remote as shell-only and shipped 1080p crops through 
   4. 社群发帖算一次「发帖额度」，当天不超过 2 条。
   5. 出现 `/account/access` 立刻停手，不再重试，隔夜再看。
 
-## 发布按钮长时间 disabled（2026-12-10 11:00）
-- 现象：弹窗里正文已插入 344 字（`innerText.length` 344），但 `button[data-testid="tweetButton"]` 连续 32 秒保持 disabled，页面无 toast、无报错。
-- 对照：09:37 / 09:59 / 10:15 三条用同样脚本一次成功；这条是 1 小时内第 3 条公开发布。
-- 处理：不反复点、不重复提交，停手等 15–20 分钟再试一次；连续两次 disabled 就按当日发帖额度用尽处理，改到明天。
+## 新帖按钮 disabled：是发帖限流，不是字数限制（2026-12-10 11:00–11:25）
+- 现象：弹窗正文已插入（`innerText.length` 229 与 344 两种都试过），`button[data-testid="tweetButton"]` 连续 40 秒保持 disabled，无 toast。
+- 反证：同一时段**回复**按钮第一轮轮询就是 `disabled=false`，一条 142 字回复秒发成功（https://x.com/qing392372/status/2130865834709123477 ）。
+- 结论：被限的是**顶层新帖**，不是 composer、不是字数。当日已发 3 条新帖（09:37 / 09:59 / 11:19），第 4 条开始卡。
+- 处理：新帖 disabled → 当天不再发新帖，改用回复；第二天再发。不要反复重试（每次重试都是一次新 composer 提交）。
+- 另一个真坑：`keyboard.type` 只在对话框真正获得焦点时才写入，用 `evaluate` 里的 `focus()/click()` 之后接 `keyboard.type` 可能整段丢失，结果只发出去后面 `insertText` 的那段。**正文一律用一次 `keyboard.insertText` 写整段**，发送前回读 `innerText` 首句校验。

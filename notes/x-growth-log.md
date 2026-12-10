@@ -203,3 +203,5 @@
 - 2 步 vs 4 步对副词控制的差异：4 步 8.80→18.06（2.05×），2 步 9.16→13.42（1.47×），记录 `notes/h3-step-prompt-adherence.md`，提交 `3d13739`。
 - 10:15 回复 @wanerfu 的开源动效工具帖（补 H3 3090 仓库 + 步数蒸馏代价）→ https://x.com/qing392372/status/2130848771017736629 。回复框里有两个 `tweetButton`（一个 disabled、一个可用），必须按 disabled 过滤后再点。
 - README 的「Controlled experiments」表已改用 compare.py 口径（8.80→18.06 = 2.05×，并补 2 步 1.47× 一行），提交 `c792769`。
+- 11:19 新帖发成但内容被截断（`keyboard.type` 段丢失，只发出去「坑：…DWD…」），已删除重发；11:22/11:24 两次重发均因**顶层发帖限流**卡在 disabled，回复不受限（142 字回复秒成）。详见 `notes/x-ui-gotchas.md`。
+- 11:23 回复 @JunjunAi123 的手臂框架舞帖（白模迁移两个硬条件）→ https://x.com/qing392372/status/2130865834709123477 。
