@@ -1,26 +1,28 @@
 # 2026-12-11 发布计划
 
-## 顺序与节奏（按 2026-12-10 摸到的额度：新帖 3 条/天、回复共 ~9 次）
+## 已知约束（12-10 实测）
+- 新帖触达≈0（近 6 条 0 回复 0 转推 0–1 赞）；关注来自回复。**新帖 2–3 条封顶，其余额度给回复。**
+- 回复额度：一次窗口约 6–10 条，被限后 50–70 分钟恢复（13:11→14:18、15:36→16:28）。
+- 正文权重上限 275（中文算 2），发前用 `sum(2 if ord(c)>0x2000 else 1 for c in text) <= 275` 自检。
+- 卡片 1080×1350，用 `tools/card.py`；正文与卡上文字**全中文**。
+
+## 顺序
 | 时间 | 内容 | 配图 | 稿 |
 |---|---|---|---|
-| 09:35 | HyperFlow 8 步 LoRA 实测（229 字，**已定稿勿改**） | 无（纯文字） | drafts #8 |
-| 10:20 | **台词开关：角色名：台词 → 5/5 逐字；改叙述 → 0/5** | `dialogue-block-1210.png` | drafts #16 |
-| 11:00 | 三条加速路线对比：pi-H3 2 步 18.0 s / HyperFlow 8 步 60.0 s / DMD 8 步 74.1 s | `three-accelerators-1210.png` | drafts #9 |
-| 11:10 | **时间码不搬高峰只压实**（反直觉，配 timestamps-pacing 卡） | `timestamps-pacing-1210.png` | drafts #15 |
-| 12:00 备选 | 外来提示词复现系列开篇：同场景四版，只改镜头语言 +18%/+45%，「写不说话」无效 | `library-four-1210.png` | drafts #14 |
-| 备选（额度还有就发） | 加细节压动作：8.52→4.95（−42%）、6.95→5.02（−28%），细节版两 seed 只差 1.3% | `prompt-detail-1210.png` | drafts #12 |
+| 09:35 | HyperFlow 8 步实测（229 字，定稿勿改） | 无 | drafts #8 |
+| 10:20 | 三条加速路线：2 步 18.0 s / HyperFlow 60.0 / DMD 74.1，榜单差 0.6% | `accelerators-5clips.png` | drafts #18（268 权重） |
+| 11:10 | 无限接力接不上：接缝 2.2 倍、前缀没吃进去、旋钮无效 | `prefix-relay-fail.png` | drafts #19（262 权重） |
+| 备选 | 时间码只压实不搬（+18%，峰值没挪） | `timestamps-pacing-1210.png` | drafts #17（264 权重） |
+| 备选 | 外来提示词复现开篇：只改镜头语言 +18%/+45% | `library-four-1210.png` | drafts #14 |
 
-## 比例调整（15:27 自查后）
-近 6 条新帖 0 回复 0 转推 0–1 赞；回复带来 1 个新关注 + 多个赞。**新帖只发 2 条**（09:35 HyperFlow、10:20 三路线对比），11:10 那条改成外来提示词复现开篇（更有钩子），剩下额度全给回复。
+## 回复（间隔 ≥10 分钟）
+1. 先补发 @alimehdi242 的 8GB 对比（12-10 没发出去）。
+2. 目标池 `notes/x-targets.md`（5 条带草稿，第 1 条 @cc6pazpo 榜单帖最值）。
+3. 优先级 @superfang119 > @JunjunAi123 > @ArosliON；只回带数字的帖。
+4. 30 分钟内可回的新帖优先——12-10 那次 8 分钟回 @JunjunAi123 是唯一即时互动。
 
-## 回复（每条间隔 ≥10 分钟，先回互动过的账号）
-- **目标池已备好：`notes/x-targets.md`**（5 条，带草稿，按价值排序；第 1 条 @cc6pazpo 榜单帖最值得）。第一件事是补发昨天没发出去的 @alimehdi242 8GB 对比。
-- 弹药库：`notes/x-reply-bank.md` 13 组。
-- 优先级：@superfang119（在写 24GB 横评、会引用我们）> @JunjunAi123 > @ArosliON > 其他。
-- 只回带数字的帖，低价值跳过——额度有限（今天 6 条回复后就被限）。
-
-## 操作禁令（今天踩过的坑）
-- 正文**一次 `insertText` 写整段**；发送前回读 `innerText` 前 24 字校验。
-- 弹窗回复的按钮是 `tweetButton`，不是 `tweetButtonInline`。
-- `tweetButton` disabled 超过 40 秒 = 今天额度用完，不重试、不删帖重发。
-- 发帖前先 `git status -sb` 看有没有未推的提交。
+## 操作禁令
+- 正文一次 `insertText` 写整段，发送前回读 `innerText` 前 24 字。
+- 弹窗发送按钮 `button[data-testid="tweetButton"]`；`tweetButtonInline` 会一直 disabled。
+- `tweetButton` disabled 超 40 秒 = 额度用完，不重试、不删帖重发。
+- 发帖前 `git status -sb` 确认没有未提交改动。
