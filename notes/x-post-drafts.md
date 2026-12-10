@@ -217,20 +217,19 @@ A 组像「五秒后有坎」，B 组不成立：时长不是密度旋钮，摆�
 数据出处：`notes/h3-voice-differentiation.md`。
 
 
-## 25. 第三方动漫 LoRA 挂 2 步适配器：画面变了风格没变（403 权重，配 third-party-lora 卡，待发）
+## 25. 第三方动漫 LoRA 挂 2 步适配器：画面变了风格没变（352 权重，配 third-party-lora 卡，待发）
 卡片：`output/x-cards/third-party-lora.png`（2026-12-10 20:48，md5 508fd61d936452437bede4f10cdfd9f4）
 
 ```
-今天试了第三个 party 的 H3 LoRA（I2V 动漫运动，74 MB），挂在 2 步蒸馏适配器后面。
+第三方 H3 LoRA（I2V 动漫运动，74 MB）挂在 2 步蒸馏适配器后面，同 prompt 同 seed、544×960×124 帧：
 
-同 prompt 同 seed（544×960×124 帧）：
 2 步 24.1 → 36.7 秒，帧差 32
 4 步 36.0 → 54.1 秒，帧差 50
 
-画面确实变了（片内相邻帧差才 16.7），但饱和度持平、独立色数还少 20%——是换了构图，不是换了画风。
+画面确实变了（片内相邻帧差才 16.7），但饱和度持平、色数少 20%——是换构图，不是换画风。
 
-它是图生视频 LoRA，我拿纯文生喂，首帧不是动漫，它没东西可抓。
+它是图生视频 LoRA，我喂纯文生，首帧不是动漫，它没东西可抓。
 
-结论：风格在关键帧阶段解决，别指望蒸馏适配器上叠风格 LoRA。
+风格放关键帧阶段解决，别叠在蒸馏适配器上。
 ```
-数据出处：`notes/h3-third-party-lora.md`；复现 `bench-tools/run-t2va.py /tmp/anime.txt --seed 1501 --steps 2 --lora h3-anime-motion-1400.safetensors:1.0`。
+数据出处：`notes/h3-third-party-lora.md`。
