@@ -146,3 +146,18 @@ for (const id of q.nodeIds) {                       // 必须两个都设，只�
   2. 次日以 ≥60 秒间隔续写：`https://x.com/<self>/status/<上一条>` → 回复 → 等 6–8 秒 → 回 profile 确认出现再继续；
   3. 期间不要在 10 分钟内再发新帖或别的回复，给窗口留白。
 - 线程稿：`notes/x-thread-h3-3090.md`（11 段，已发 1–2）。
+
+## 2026-12-10 20:20 更正：「点了没反应」多数是核对方式错了
+
+- 19:39 我判定续写第 3 条「静默失败」并停手。20:19 用只读脚本数线程根节点下的 `article` 才发现**第 3 条其实发出去了**（`2130992254877843613`）。当时我是在编辑框关掉后凭页面变化猜的。
+- 正确核对：打开线程**根推文** URL，数 `article[data-testid="tweet"]` 的条数；发前发后各数一次，条数 +1 才算成功。回复所在的子推文页只显示局部，数不准。
+- 20:22–20:29 用这个办法连续补 9 条（第 4–12 条），每条都 `POSTED`，间隔 45 秒，没有触发任何限流。**上次的「限流」结论作废。**
+- 置顶：推文 `⋯` 菜单 → `Pin to your profile`；回读 profile 出现 `Pinned` 标签即成功（12:30 之前那条旧置顶被替换）。
+
+## 脚本化的 API 坑（ego-browser nodejs）
+
+- `page.$` / `page.locator` / `setInputFiles` 都不存在：点元素用 `page.click(selector, { label })`，回车输入用 `page.cdp("Input.insertText", { text })`，上传图片仍用 `DOM.setFileInputFiles`。
+- TaskSpace 名一旦用过就归用户所有，同名再开会报 `belongs to the user`；每次跑脚本用带时间戳的新名字（`x run HHMMSS`）。
+- `task.finish({ keep: true })` 会报错，要写 `{ keep: "all" }` 或标签数组。
+- 时间线/线程页要 `page.waitForSelector('article[data-testid="tweet"]')` 再读，否则读到空数组。
+- 推文里 `a[href*="/status/"]` 可能带 `/analytics` 尾巴，拼 URL 前先剥掉。
