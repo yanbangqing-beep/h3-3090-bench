@@ -94,6 +94,19 @@ It resizes both clips to 544×960 RGB, so numbers are comparable across resoluti
 PSNR here is computed in RGB; `ffmpeg -filter_complex psnr` reports Y-only and reads
 1–2 dB higher on the same pair — the notes always say which one a number is.
 
+## Reproducing community prompts
+
+The prompt library [awesome-minimax-h3](https://github.com/ZeroLu/awesome-minimax-h3) collects community cases with their original prompts. I re-ran two of them here verbatim (only `@` handles and hashtags removed), then ran one controlled variant of the second, all at 544×960, 10 s, 4 steps, seed 1209, T2VA:
+
+| prompt | frame-to-frame diff | audio mean | speech-band RMS (300–3400 Hz) | transcription |
+|---|---|---|---|---|
+| `x-mm-h3-03` cliff-city speeder chase | **21.69 / peak 53.18** | −14.0 dB | — | instrumental |
+| `x-mm-h3-02` street photographer | 15.90 / 40.09 | −14.5 dB | −19.99 dB | speaks the quoted line, then invents dialogue |
+| `x-mm-h3-02` with only the camera language rewritten | **18.79 / 57.94** | −14.0 dB | −18.70 dB | invents even more dialogue |
+| `x-mm-h3-02` with `Nobody speaks and there is no dialogue…` | 15.77 / 37.63 | −15.7 dB | −20.04 dB | still transcribes into full English sentences |
+
+Three things this says: camera language is the strongest motion lever (same scene, +18% mean and +45% peak from rewriting only the camera moves); loudness wobbles in a 0.5 dB band regardless of dialogue or camera strength; and **explicitly forbidding speech does not remove the voice** — to get a clean track you have to swap the reference audio or replace the track afterwards.
+
 ## Reading map
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
