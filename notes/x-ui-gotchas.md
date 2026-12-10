@@ -76,3 +76,8 @@ Earlier rounds treated the remote as shell-only and shipped 1080p crops through 
 - 结论：被限的是**顶层新帖**，不是 composer、不是字数。当日已发 3 条新帖（09:37 / 09:59 / 11:19），第 4 条开始卡。
 - 处理：新帖 disabled → 当天不再发新帖，改用回复；第二天再发。不要反复重试（每次重试都是一次新 composer 提交）。
 - 另一个真坑：`keyboard.type` 只在对话框真正获得焦点时才写入，用 `evaluate` 里的 `focus()/click()` 之后接 `keyboard.type` 可能整段丢失，结果只发出去后面 `insertText` 的那段。**正文一律用一次 `keyboard.insertText` 写整段**，发送前回读 `innerText` 首句校验。
+
+## 回复弹窗的按钮与两个编辑框（2026-12-10）
+- 点主帖 `button[data-testid="reply"]` 会打开**弹窗**，发送按钮是 `button[data-testid="tweetButton"]`（`disabled=false` 才可点）；`tweetButtonInline` 是行内小框的按钮，此时常常一直 disabled。**只轮询 Inline 会误判成限流。**
+- 页面可能同时存在**两个** `div[data-testid="tweetTextarea_0"]`（另一个是残留的行内草稿），直接 click 会报 ambiguous；用 `page.evaluate` 取第一个 `focus()`，再 `page.keyboard.insertText(整段)`，最后点弹窗的 `tweetButton`。
+- 回复被限流的表现：编辑器有字、`tweetButton` 也 disabled，且页面没有任何提示文案。恢复时间实测约 1.5 小时（12:51 → 14:18）。

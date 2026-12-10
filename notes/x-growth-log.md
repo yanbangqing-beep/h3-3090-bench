@@ -224,3 +224,9 @@
 - 结论：写操作总额 ≈ 每小时 3–4 次、每天 ~9 次。以后按「先花在新帖，再花在高价值回复」排序，低价值回复直接跳过。
 - 13:40 新帖第 4 次探测仍 disabled（距 11:19 成功已 2 小时 20 分）→ 判定为**当日配额**，今天不再探测；明天 09:30 后第一件事是发 HyperFlow。
 - 13:14 README 加 "Start here: reproduce a number in three steps"（workflow → run-hyperflow.py --steps/--lora → compare.py），并把旧的 Start here 改名 Reading map，commit `2d8132b`、`6880f14`；用 raw.githubusercontent 校验线上渲染正常。
+
+## 2026-12-10 14:18 通知页复查 + 回复恢复
+- 通知（read-only 一次导航）：@superfang119 明确说「这张 3090 实测参数卡收下了…24GB 消费卡横评合集时我一并标注来源引用」；@ArosliON 说「你那条按 [Shot 1] 开头切镜的写法，我在 48 秒六镜里直接用了」并补「时间码精确到 0.1 秒，模型对时长服从更稳」；@fanju_ai 回复了换人流程（GPT 做人物特写 + 3 视图、有专用加强 LoRA，并说现在口径是「0.x 步 / 多少秒」而不是分辨率帧数）；@JayDubStudios88 道谢。likes：sungwoo cho、AI Dance Paradise、AIGC左君（2 条）、ArosliON、tau-home.com，tau-home.com 还转推了 DWD 那条回复。
+- **回复额度恢复**：12:51 之后 disabled，14:18 恢复，约 1.5 小时窗口。
+- 发出回复 https://x.com/qing392372/status/2130909903229444097 ：接 @superfang119 的遥测拆账（129.19 → 99.80 秒，解码省 14.85、采样多省 12.74），并报我方 3090 头数对照（3+1 头 87.0 s、2+1 头 78.0 s，同量级）。
+- UI 坑（新增）：**弹窗式回复的发送按钮是 `button[data-testid="tweetButton"]`，不是 `tweetButtonInline`**；页面同时存在两个 `tweetTextarea_0`（一个是上一次没清掉的 inline 草稿），点击会 ambiguous，改用 `evaluate` 聚焦第一个再 `keyboard.insertText` 才稳。只轮询 Inline 按钮会误判成「又被限流」。
