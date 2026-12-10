@@ -205,3 +205,6 @@
 - README 的「Controlled experiments」表已改用 compare.py 口径（8.80→18.06 = 2.05×，并补 2 步 1.47× 一行），提交 `c792769`。
 - 11:19 新帖发成但内容被截断（`keyboard.type` 段丢失，只发出去「坑：…DWD…」），已删除重发；11:22/11:24 两次重发均因**顶层发帖限流**卡在 disabled，回复不受限（142 字回复秒成）。详见 `notes/x-ui-gotchas.md`。
 - 11:23 回复 @JunjunAi123 的手臂框架舞帖（白模迁移两个硬条件）→ https://x.com/qing392372/status/2130865834709123477 。
+- 11:45 回复 @LoveUolanda 的角色帖（首帧锁定 29.0 dB → 72 帧 16.5 dB，建议 1–3 秒一段）→ https://x.com/qing392372/status/2130871553923731528 。
+- 11:46 尝试关注 @wanerfu、@JunjunAi123（都已互动过）：点完按钮**都还是 Follow**，未生效 → 关注也在限流，不重试。
+- 11:25 生成实验索引卡 `output/x-cards/experiments-index-1210.png`（1080×1350，97,942 B，md5 a6c35063…），README 表补 HyperFlow 行，提交 `e68ab7e`。
