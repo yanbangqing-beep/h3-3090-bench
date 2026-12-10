@@ -45,3 +45,12 @@ H3 的第三条加速路线：Video Rebirth 的 HyperFlow 8 步 LoRA，我在 30
 坑：换掉 pi-H3 的 LoRA 后 DWD 解码器会报 No DWD pixels，必须换回普通 VAE 解码。
 
 配图：output/x-cards/experiments-index-1210.png（可选）
+
+## 9. 明天第二条：三条加速路线对比（配 experiments-index 卡或新卡）
+H3 现在有三条加速路线，我在 3090 上把它们放在同尺寸同 seed 下比了：
+pi-H3 2 步 18.0 s；HyperFlow 8/4/2 步 = 60/36/24 s；DMD turbo 8/4/2 步 = 74/36/24 s。
+两条第三方 LoRA 按 2 步跑会掉运动：DMD 8.48→7.51（−11%），HyperFlow 6.61→2.97（−55%，基本停住）。
+结论：2 步仍是 pi-H3 的场子，第三方 LoRA 要按它自己的步数用。
+
+## 10. 明天第三条：仓库补同步（可选，作为「可复现」背书）
+之前发帖挂的仓库链接落后 66 个提交，今天已同步：README 实验表、compare.py、三条加速路线实测都在里面。
