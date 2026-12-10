@@ -251,12 +251,12 @@ A 组像「五秒后有坎」，B 组不成立：时长不是密度旋钮，摆�
 ```
 
 
-## 27. H3 提示词能控制什么、不能控制什么（286 权重，配 controllability 卡，待发）
+## 27. H3 提示词能控制什么、不能控制什么（270 权重，配 controllability 卡，待发）
 卡片：`output/x-cards/controllability.png`（2026-12-10 21:20，md5 7076532d05cb2e8f79f59d7e1e6d98ca）
 数据出处：`notes/h3-timestamp-cuts.md`、`h3-official-guide-vs-measured.md`、`h3-voice-differentiation.md`、`h3-shot-count-vs-beat.md`、`h3-third-party-lora.md`、`h3-first-frames.md`
 
 ```
-今天测过的收进一张表：H3 提示词能控制什么（3090，544×960×124 帧，同 seed）。
+今天测过的收进一张表：H3 提示词能控制什么（3090，同 seed）。
 
 能控：对白逐字 6/6；时间码报 4 刀全中（漂 1.12 倍）；音色词让基频 125→182/115 Hz；5/6 刀落在音频 40 ms 内。
 
