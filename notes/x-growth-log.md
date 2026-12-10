@@ -201,3 +201,5 @@
 - 读数：followers 21（隔夜 +5）、following 208。
 - 新增 `tools/compare.py`（提交 `f3971e1`，README 加使用说明 `1da746b`）：RGB 版 PSNR 比 ffmpeg 的 PSNR Y 低 1–2 dB，文档已标注。
 - 2 步 vs 4 步对副词控制的差异：4 步 8.80→18.06（2.05×），2 步 9.16→13.42（1.47×），记录 `notes/h3-step-prompt-adherence.md`，提交 `3d13739`。
+- 10:15 回复 @wanerfu 的开源动效工具帖（补 H3 3090 仓库 + 步数蒸馏代价）→ https://x.com/qing392372/status/2130848771017736629 。回复框里有两个 `tweetButton`（一个 disabled、一个可用），必须按 disabled 过滤后再点。
+- README 的「Controlled experiments」表已改用 compare.py 口径（8.80→18.06 = 2.05×，并补 2 步 1.47× 一行），提交 `c792769`。
