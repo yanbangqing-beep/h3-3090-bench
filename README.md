@@ -38,8 +38,8 @@ of this model, not general claims about video models.
 
 | One variable changed | What happened |
 |---|---|
-| motion adverb (`slowly` → `quickly`) | mean frame-to-frame difference 8.45 → 17.90 (**2.1×**) |
-| 4 steps → 2 steps | PSNR 14.2 dB, SSIM 0.39 — same order as changing the seed (12.6 dB / 0.32) |
+| motion adverb (`slowly` → `quickly`) | frame-to-frame difference 8.80 → 18.06 (**2.05×**); at 2 steps only 9.16 → 13.42 (**1.47×**) — the distilled step count flattens prompt control |
+| 4 steps → 2 steps | PSNR 14.2 dB (Y), SSIM 0.39 — same order as changing the seed (12.6 dB / 0.32) |
 | 3 s → 6 s | PSNR 12.3 dB from frame 0 on: a 3-second run does **not** preview a longer one |
 | audio words only (`ambient` → `drums`) | picture re-sampled to 10.6 dB; loudness pinned at −14.0 dB in every variant |
 | first frame supplied | frame 0 at 29.0 dB / SSIM 0.978, drifting to 16.5 dB by frame 72 (unrelated-clip baseline 8.6 dB) |
