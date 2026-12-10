@@ -51,9 +51,10 @@ def main():
     ap.add_argument("--seed", type=int)
     ap.add_argument("--steps", type=int, default=8)
     ap.add_argument("--prefix", default="hyperflow")
+    ap.add_argument("--lora", default=LORA, help="LoRA filename in models/loras")
     a = ap.parse_args()
     prompt = pathlib.Path(a.prompt_file).read_text().strip() if a.prompt_file else None
-    g = build(prompt, a.seed, a.steps, prefix=a.prefix)
+    g = build(prompt, a.seed, a.steps, lora=a.lora, prefix=a.prefix)
     t0 = time.time()
     r = post(a.url, g)
     pid = r["prompt_id"]
