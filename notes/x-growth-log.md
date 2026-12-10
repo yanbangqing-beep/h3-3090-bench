@@ -230,3 +230,5 @@
 - **回复额度恢复**：12:51 之后 disabled，14:18 恢复，约 1.5 小时窗口。
 - 发出回复 https://x.com/qing392372/status/2130909903229444097 ：接 @superfang119 的遥测拆账（129.19 → 99.80 秒，解码省 14.85、采样多省 12.74），并报我方 3090 头数对照（3+1 头 87.0 s、2+1 头 78.0 s，同量级）。
 - UI 坑（新增）：**弹窗式回复的发送按钮是 `button[data-testid="tweetButton"]`，不是 `tweetButtonInline`**；页面同时存在两个 `tweetTextarea_0`（一个是上一次没清掉的 inline 草稿），点击会 ambiguous，改用 `evaluate` 聚焦第一个再 `keyboard.insertText` 才稳。只轮询 Inline 按钮会误判成「又被限流」。
+- 14:29 第二条回复 https://x.com/qing392372/status/2130912664826282344 ：回应 @fanju_ai 的 3 视图换人方案，补我们的硬条件（单人/全身/空背景，否则角色图被整帧覆盖）与口径换算（544×960×124 帧 4 步 ≈36 秒、峰值 22.3 GB）。
+- 14:24 读数：followers **21**、following **212**（与昨日持平，今天 8 条回复带来的赞还没转成关注）。
