@@ -192,3 +192,12 @@
 - 帖：https://x.com/qing392372/status/2130614145338753462 （中文 + 左右对照图 `tmp/prompt-speed/frame0-vs-kf.png`）。
 - 关注：@nsfnsfwerwr、@dkaapdlq（昨天给我们评论过的两个账号），都回读确认按钮变 Following；following 207→209。followers 15→16。
 - 记录 `notes/h3-firstframe-lock.md`，提交 `67a09bb`。
+
+## 2026-12-10 09:3x–09:5x 解锁后低频恢复
+- 09:36 复查 x.com 已恢复（隔夜自动解除人机验证）；频率纪律写入 `notes/x-ui-gotchas.md`（提交 `5780130`）：每小时 ≤1 帖或 2 回复、一次任务 ≤2 次导航、不循环重试。
+- 09:37 发「改音效词会重抽画面」→ https://x.com/qing392372/status/2130839390171598883 （配四组对照卡）。
+- 09:59 发「3 秒不能预览 6 秒」→ https://x.com/qing392372/status/2130844883761991929 （配左右对照视频）。
+- 发视频帖时必须等 `button[data-testid="tweetButton"]` 的 `disabled` 变 false 再点，固定 sleep 26 秒不够（第一次点击时按钮仍 disabled，帖没发出去）。
+- 读数：followers 21（隔夜 +5）、following 208。
+- 新增 `tools/compare.py`（提交 `f3971e1`，README 加使用说明 `1da746b`）：RGB 版 PSNR 比 ffmpeg 的 PSNR Y 低 1–2 dB，文档已标注。
+- 2 步 vs 4 步对副词控制的差异：4 步 8.80→18.06（2.05×），2 步 9.16→13.42（1.47×），记录 `notes/h3-step-prompt-adherence.md`，提交 `3d13739`。
