@@ -142,3 +142,14 @@ HyperFlow 墙钟是 2 步的 3.3 倍，榜单分只差 0.6%。也别按 2 步跑
 124 帧 2 步。你们接长片是一段跑满还是切段拼？
 ```
 数据出处：`notes/prefixstream-install-log.md` 末节；复现 `bench-tools/run-prefix-relay.py segA|segB|plainB --seed 1301`。
+
+## 20. 写 9 个镜头给 7 个，但切点真踩上了拍（待发，配 shot-count-beat 卡）
+卡片：`output/x-cards/shot-count-beat.png`
+
+```
+提示词写死「9 个镜头、8 次硬切、0.55 秒一刀」，模型给了 7 镜 6 切，间隔 0.34–0.83 秒，不齐。
+
+但切点真踩在拍上：6 个切点里 5 个落在音频起音 10–100 ms 内，中位 40 ms。
+
+数量约束只能控大概，节奏要写成节拍。5 秒 3 环境 124 帧 4 步，你们卡点靠提示词还是后期对轨？
+```

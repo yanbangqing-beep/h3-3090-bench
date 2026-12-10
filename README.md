@@ -158,6 +158,23 @@ So motion and dialogue survive; **control precision is what degrades**. And 2 vs
 
 Sync is a property of the content, not of the model: fast physical action glues sound to motion, ambient scenes score near zero, and talking heads score low because a mouth moving barely changes pixels. Write the physical interactions if you want the sound to stick. Details in `notes/h3-av-sync-score.md`.
 
+## Shot counts are advice; beats are control
+
+A 5-second burst-cut montage asked for *exactly 9 shots, 8 hard cuts, one cut every 0.55 s* (community template
+`x-mm-h3-07`, cut down to our 124-frame size; 544×960, 4 steps, seed 1401, text only). Cut detection is frame-diff
+spikes (`bench-tools/cuts.py`): six spikes at 48.7–76.7, the next cluster only 22.6–27.2, so the threshold is not in doubt.
+
+| asked | delivered |
+|---|---|
+| 9 shots / 8 hard cuts | **7 shots / 6 hard cuts** at 1.08, 1.67, 2.29, 3.08, 3.42, 4.25 s |
+| one cut per ≈0.55 s | 0.59 / 0.62 / 0.79 / **0.34** / 0.83 s |
+| cuts land on the music | **5 of 6 within 10–100 ms of an audio onset, median 40 ms** |
+| 3 environments | yes — brightness per 20 frames 62.9 → 63.3 → 52.0 → 43.4 → 35.8 → 45.0 → 97.7 |
+
+Shot counts, timestamps and other hard integers are approximations; rhythmic language is obeyed. Write the beat, not the count.
+One seed, one run, 5 s; onset detection is a 16.7 ms RMS-flux approximation, so the single 600 ms miss may be detection rather
+than the model. Details in `notes/h3-shot-count-vs-beat.md`.
+
 ## Reading map
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
