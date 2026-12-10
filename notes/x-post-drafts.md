@@ -37,3 +37,11 @@
 同样 544×960×124 帧：8 步 60.0 s、4 步 36.0 s、2 步 24.0 s（约 6 s/步 + 12 s 固定）。
 同样 2 步，pi-H3 是 18.0 s，HyperFlow 24.0 s——pi-H3 仍是最快的 2 步路线。
 坑：pi-H3 的 DWD 解码器要求 LakonLab 补丁，换 LoRA 会直接报 "No DWD pixels for this latent"，得换回普通 VAE 解码。
+
+## 8. 明天第一条：HyperFlow（正文 229 字，已定稿，勿再改）
+H3 的第三条加速路线：Video Rebirth 的 HyperFlow 8 步 LoRA，我在 3090 上跑了。
+544×960、124 帧、同 seed：8 步 60.0 s、4 步 36.0 s、2 步 24.0 s，约 6 s/步 + 12 s 固定开销。
+同样 2 步，pi-H3 只要 18.0 s，仍是最快的 2 步路线。
+坑：换掉 pi-H3 的 LoRA 后 DWD 解码器会报 No DWD pixels，必须换回普通 VAE 解码。
+
+配图：output/x-cards/experiments-index-1210.png（可选）
