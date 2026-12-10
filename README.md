@@ -5,6 +5,30 @@ pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
 
 Everything here was produced on the same machine with the same prompt and seed.
 
+## Start here: reproduce a number in three steps
+
+1. Load `workflow-544x960-124f-2step-spark.json` into ComfyUI (API format, 17 nodes,
+   uses the pi-H3 2-step adapter and the Spark sparse-attention node).
+2. Submit it from the command line, which prints the wall clock and the output file:
+
+   ```
+   python3 tools/run-hyperflow.py --url http://127.0.0.1:8188 --steps 2 --prefix my2step --seed 1209
+   ```
+
+   The script is named after the first third-party LoRA it was written for, but it takes
+   `--lora` and `--steps`, so it runs any H3 LoRA: pass
+   `--lora minimax_h3_dmd_ref2va_8step_turbo_pruned.safetensors --steps 8` for the DMD
+   turbo route. It rewires the decode to a plain `VAEDecode` because a third-party LoRA
+   has no DWD head.
+3. Compare two outputs frame by frame (motion energy, loudness, per-frame PSNR, SSIM):
+
+   ```
+   python3 tools/compare.py a.mp4 b.mp4 --motion --json
+   ```
+
+   PSNR here is measured in RGB and reads 1–2 dB lower than `ffmpeg`'s PSNR on Y. Do not
+   mix the two columns in one table.
+
 ## At a glance
 
 | Case | Wall clock | VRAM peak |
