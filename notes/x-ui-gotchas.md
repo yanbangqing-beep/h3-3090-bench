@@ -161,3 +161,18 @@ for (const id of q.nodeIds) {                       // 必须两个都设，只�
 - `task.finish({ keep: true })` 会报错，要写 `{ keep: "all" }` 或标签数组。
 - 时间线/线程页要 `page.waitForSelector('article[data-testid="tweet"]')` 再读，否则读到空数组。
 - 推文里 `a[href*="/status/"]` 可能带 `/analytics` 尾巴，拼 URL 前先剥掉。
+
+## 置顶（pin）在自动化下永远是 no-op —— 2026-12-10 21:19 定案
+
+**现象**：点击推文 `...` 菜单里的「Pin to your profile」/「Unpin from profile」，菜单关闭、无 toast、无报错，但**状态不变**。用四种方式都复现：
+
+1. `element.click()`（evaluate 内合成 click）
+2. CDP `Input.dispatchMouseEvent`（mousePressed/mouseReleased，带 mouseMoved）
+3. 完整 pointer 序列（pointerover/enter/down + mousedown + pointerup/mouseup/click，`PointerEvent`/`MouseEvent` 都发）
+4. 移动端 UA（`mobile.x.com` 直接重定向回桌面版）
+
+**判真伪的唯一方法**：重新打开该推文的 `...` 菜单，看第一屏是否有「Unpin from profile」。有＝仍置顶，没有＝已取消。**不要用主页时间线里的「Pinned」标签判断**，SPA 缓存会让它保持旧值 10 分钟以上。
+
+**教训**：2026-12-07 和 12-10 20:29 两次记录「已置顶成功」都是假阳性（当时只看了 toast/未复核菜单）。目前账号置顶仍是 12-07 的 3090 总表，12 条线程没有置顶。**要换置顶只能在 X 客户端手动操作。**
+
+**影响**：主页首屏展示的是 12-07 那张总表（内容仍然有效），线程靠回复和搜索引流，不依赖置顶。
