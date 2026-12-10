@@ -1,0 +1,51 @@
+// 发一条独立推文（可带一张图），发完在 profile 上核对。
+// 控制文件 /tmp/x-post.json：{"handle":"qing392372","text":"...","image":"/abs/card.png"|null,"send":false}
+const fs = await import("node:fs/promises");
+const cfg = JSON.parse(await fs.readFile("/tmp/x-post.json", "utf8"));
+const weight = [...cfg.text].reduce((n, c) => n + (c.codePointAt(0) > 0x2000 ? 2 : 1), 0);
+console.log("weight=" + weight + (weight > 275 ? "  OVER LIMIT" : "  ok"));
+if (weight > 275) { console.log("abort: too long"); process.exit(0); }
+const needle = cfg.text.replace(/\s+/g, "").slice(0, 12);
+
+const task = await taskSpace("x post " + new Date().toISOString().slice(11, 19).replace(/:/g, ""));
+const page = task.page("p1");
+const countOnProfile = async () => {
+  await page.goto(`https://x.com/${cfg.handle}`);
+  try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
+  await new Promise((r) => setTimeout(r, 2000));
+  return page.evaluate((n) => [...document.querySelectorAll('article[data-testid="tweet"]')]
+    .filter((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n)).length, needle);
+};
+
+if (!cfg.send) { console.log("DRY RUN\n" + cfg.text + (cfg.image ? "\nimage: " + cfg.image : "")); }
+else {
+  const before = await countOnProfile();
+  console.log("matches before = " + before);
+  if (before > 0) { console.log("already posted"); await task.finish({ keep: "all" }); process.exit(0); }
+
+  await page.goto("https://x.com/compose/post");
+  try { await page.waitForSelector('div[data-testid="tweetTextarea_0"]', { timeout: 25000 }); } catch (e) {}
+  await page.click('div[data-testid="tweetTextarea_0"]', { label: "focus composer" });
+  await new Promise((r) => setTimeout(r, 600));
+  await page.cdp("Input.insertText", { text: cfg.text });
+  await new Promise((r) => setTimeout(r, 900));
+
+  if (cfg.image) {
+    const doc = await page.cdp("DOM.getDocument", { depth: 2 });
+    const q = await page.cdp("DOM.querySelectorAll", { nodeId: doc.root.nodeId, selector: 'input[data-testid="fileInput"]' });
+    for (const nodeId of q.nodeIds) { try { await page.cdp("DOM.setFileInputFiles", { files: [cfg.image], nodeId }); } catch (e) {} }
+    await new Promise((r) => setTimeout(r, 8000));
+  }
+
+  const st = await page.evaluate(() => {
+    const b = document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]');
+    return b ? b.disabled : null;
+  });
+  console.log("button " + st);
+  if (st !== false) { console.log("button not ready"); await task.finish({ keep: "all" }); process.exit(0); }
+  await page.evaluate(() => document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]').click());
+  await new Promise((r) => setTimeout(r, 9000));
+  const after = await countOnProfile();
+  console.log("matches after = " + after + (after > 0 ? "  POSTED" : "  NOT POSTED"));
+}
+await task.finish({ keep: "all" });

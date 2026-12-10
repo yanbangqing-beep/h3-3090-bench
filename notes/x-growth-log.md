@@ -281,3 +281,10 @@
 - 今晚合计：线程 12 条 + 2 条回复。**结论修正：没有自重回复限流，45 秒间隔连发 9 条正常。**
 - 搜索工具补记：`xearch_search` 的公开索引查不到当天新帖（今日 3 条全被过滤），要抓实时得用 `tools/x-search.js` 走浏览器 Latest。
 
+
+## 2026-12-10 20:53 回复 @XiaotiaoWang（8GB 显存跑 H3）
+- 对象：https://x.com/XiaotiaoWang/status/2131003881736036559（12:31 发，「8GB 显存 + 16GB 内存就能在自己电脑上跑 MiniMax H3」，引出 FlashML-org/FreeVideo）
+- 我方回复：https://x.com/qing392372/status/2131009486907494468（230 权重）
+- 角度：不否定对方，给自家实测的显存峰值（544×960×124 帧 15.8 GB、1080p 22.3 GB），追问 offload 后的峰值和「5 秒片多少秒出」，把「能跑」和「够用」分开。
+- 核对：`hits=1`（工具判定 POSTED 有 bug：rootTweet == parentTweet 时按页面条数比，已改成按文字命中比，`tools/x-reply.js` 修好）。
+- 今天回复累计 16 条。

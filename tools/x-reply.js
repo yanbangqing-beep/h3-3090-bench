@@ -29,7 +29,8 @@ async function ownParts() {
 if (!cfg.send) {
   console.log("DRY RUN\n" + cfg.text);
 } else {
-  const before = cfg.rootTweet ? await ownParts() : await verifyText();
+  const threaded = cfg.rootTweet && cfg.rootTweet !== cfg.parentTweet;
+  const before = threaded ? await ownParts() : await verifyText();
   console.log("matches before = " + before);
 
   await page.goto(cfg.parentTweet);
@@ -57,7 +58,7 @@ if (!cfg.send) {
     document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]').click();
   });
   await new Promise((r) => setTimeout(r, 7000));
-  const after = cfg.rootTweet ? await ownParts() : await verifyText();
+  const after = threaded ? await ownParts() : await verifyText();
   console.log("matches after = " + after + (after > before ? "  POSTED" : "  NOT POSTED"));
 }
 await task.finish({ keep: "all" });
