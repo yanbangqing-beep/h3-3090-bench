@@ -162,6 +162,12 @@ for (const id of q.nodeIds) {                       // 必须两个都设，只�
 - 时间线/线程页要 `page.waitForSelector('article[data-testid="tweet"]')` 再读，否则读到空数组。
 - 推文里 `a[href*="/status/"]` 可能带 `/analytics` 尾巴，拼 URL 前先剥掉。
 
+## 回复/发帖的「成功」核对该认哪一页
+
+- 父帖页（`/status/ID`）在回复发出后经常 3–10 秒内还渲染不出新回复，直接读会得到 0 命中 → 假阴性（今晚 20:53 与 21:23 各一次）。
+- **可靠核对顺序**：先父帖页文字命中 → 没命中就查自己 `/<handle>/with_replies` 首页文字命中。两者都 0 才是真失败。
+- 线程续写仍按线程根节点下的 `article` 条数核对（那页会加载全部子孙）。
+
 ## 置顶（pin）在自动化下永远是 no-op —— 2026-12-10 21:19 定案
 
 **现象**：点击推文 `...` 菜单里的「Pin to your profile」/「Unpin from profile」，菜单关闭、无 toast、无报错，但**状态不变**。用四种方式都复现：
