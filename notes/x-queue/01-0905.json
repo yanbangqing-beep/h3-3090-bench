@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "写「9 个镜头」给 7 个，报时间码却切得出刀数。\n\n五镜四切，At 0.800 / 1.600 / 2.400 / 3.200：\n实测 0.83 / 1.75 / 2.67 / 3.58，4 刀给 4 刀。\n换成 0.5 / 1.5 / 2.5 / 3.5：0.50 / 1.58 / 2.71 / 3.92。\n\n首刀准，往后越漂，两组都 1.12 倍。要卡点就按 1.12 逆推写早。你切点怎么写？",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/timestamp-cuts.png",
+ "send": true,
+ "slot": "09:05",
+ "draft": 23
+}

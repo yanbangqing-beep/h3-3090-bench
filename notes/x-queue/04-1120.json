@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "官方对白写法 <d>[English] …</d> + (S1) 在我这台 3090 上直接生效。\n\n同 seed 4 组，转写：\n- 名字冒号：逐字\n- <d> 写法：一字不差，标签没念出来\n- 两人各一句：顺序对，0.5–2.5 / 2.5–4.5 秒\n- 中文一句：转写差一字（同音）\n\n切点也认：写 2.500 秒，实测 2.46 / 2.50。\n\n你对白写哪种？",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/dialogue-block-1210.png",
+ "send": true,
+ "slot": "11:20",
+ "draft": 22
+}
