@@ -121,6 +121,18 @@ Both versions peak at second 6, so timestamps did not move the beat — the mode
 
 Also visible in the same pair: more beats over more seconds *lowers* mean motion (3 s one-liner 8.52 vs this 10 s version 6.66) — a long take dilutes motion per frame, so keep shots short if you need density.
 
+## Dialogue: the speaker label is the switch
+
+`x-mm-h3-08` from the community library is five lines of dialogue on a couch. Verbatim, 5/5 lines come back exactly, split into five segments at 0.00 / 1.68 / 4.18 / 6.34 / 8.24 s. Rewrite the *same sentences* as flowing prose — no `JOEY:` / `CHANDLER:` labels, no `DIALOGUE:` block — and 0/5 lines survive: pronouns flip (`you`→`him`), `let's`→`How do I`, and the clip collapses to two segments.
+
+| | `NAME: "line"` block | same words as prose |
+|---|---|---|
+| lines verbatim | **5 / 5** | 0 / 5 |
+| segments | 5 | 2 |
+| frame-to-frame diff | 2.63 / peak 7.01 | 2.16 / peak 5.14 |
+
+This also explains two earlier results: the street-photographer prompt quoted one line inline with no speaker → it spoke that line and invented the rest; and `Nobody speaks and there is no dialogue…` failed to mute the voice, because it never said who speaks what. Write `NAME: "..."` lines to lock a script; to silence the track you have to drop the quoted lines *and* use a mute reference audio. Full write-up in `notes/h3-dialogue-block-structure.md`.
+
 ## Reading map
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
@@ -135,6 +147,7 @@ checkpoint saves 7.6 GB of VRAM but cannot take a step adapter, and pays it back
 - `notes/x-ui-gotchas.md` — driving x.com from a script: replies vs. new posts, why the
   tweet button "intercepts pointer events", and the two confirmation dialogs hiding in
   replacing a pinned post.
+- `notes/h3-dialogue-block-structure.md` — the `NAME: "line"` block is what makes H3 read a script verbatim (5/5 vs 0/5 when rewritten as prose).
 - `notes/h3-timestamps-pacing.md` — do 0.1 s timestamps move the motion peak? No: they compress it (+35% over the beat) while the peak stays where plain prose put it. Adds `tools/motion_profile.py`.
 - `notes/claims-and-evidence.md` — every number quoted from this account, with the run
   label it came from. Author-reported figures are marked as such.
