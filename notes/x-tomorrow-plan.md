@@ -4,7 +4,8 @@
 | 时间 | 内容 | 配图 | 稿 |
 |---|---|---|---|
 | 09:35 | HyperFlow 8 步 LoRA 实测（229 字，**已定稿勿改**） | 无（纯文字） | drafts #8 |
-| 10:20 | 三条加速路线对比：pi-H3 2 步 18.0 s / HyperFlow 8 步 60.0 s / DMD 8 步 74.1 s | `three-accelerators-1210.png` | drafts #9 |
+| 10:20 | **台词开关：角色名：台词 → 5/5 逐字；改叙述 → 0/5** | `dialogue-block-1210.png` | drafts #16 |
+| 11:00 | 三条加速路线对比：pi-H3 2 步 18.0 s / HyperFlow 8 步 60.0 s / DMD 8 步 74.1 s | `three-accelerators-1210.png` | drafts #9 |
 | 11:10 | **时间码不搬高峰只压实**（反直觉，配 timestamps-pacing 卡） | `timestamps-pacing-1210.png` | drafts #15 |
 | 12:00 备选 | 外来提示词复现系列开篇：同场景四版，只改镜头语言 +18%/+45%，「写不说话」无效 | `library-four-1210.png` | drafts #14 |
 | 备选（额度还有就发） | 加细节压动作：8.52→4.95（−42%）、6.95→5.02（−28%），细节版两 seed 只差 1.3% | `prompt-detail-1210.png` | drafts #12 |
