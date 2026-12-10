@@ -133,6 +133,18 @@ Also visible in the same pair: more beats over more seconds *lowers* mean motion
 
 Same dialogue at **2 steps** keeps all five lines verbatim too (frame diff 2.16 vs 2.63, audio −25.6 vs −20.0 dB) — dialogue does not need 4 steps, so talking-heads shots cost half the time. This also explains two earlier results: the street-photographer prompt quoted one line inline with no speaker → it spoke that line and invented the rest; and `Nobody speaks and there is no dialogue…` failed to mute the voice, because it never said who speaks what. Write `NAME: "..."` lines to lock a script; to silence the track you have to drop the quoted lines *and* use a mute reference audio. Full write-up in `notes/h3-dialogue-block-structure.md`.
 
+## What 2 steps actually costs
+
+`pi-H3` at 2 steps is not a degraded copy of 4 steps — it is a different take at half the wall time, and the loss is narrower than folklore says. Same prompt, same seed, 544×960×124:
+
+| prompt type | 4 steps | 2 steps | change |
+|---|---|---|---|
+| camera-driven (cliff city chase) | 21.69 / peak 53.18 | **22.70 / 55.44** | **+4.7% motion** |
+| dialogue (Joey & Chandler) | 2.63, lines 5/5 | 2.16, lines **5/5** | −18% motion, script intact |
+| pacing adverbs (slowly→quickly) | 8.80→18.06 (**2.05×**) | 9.16→13.42 (**1.47×**) | **−28% control range** |
+
+So motion and dialogue survive; **control precision is what degrades**. And 2 vs 4 steps at the same seed diverge to PSNR 12.31 dB / first-frame SSIM 0.39 — different composition, so never mix step counts inside one sequence. Details in `notes/h3-two-step-losses.md`.
+
 ## Reading map
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
@@ -147,6 +159,7 @@ checkpoint saves 7.6 GB of VRAM but cannot take a step adapter, and pays it back
 - `notes/x-ui-gotchas.md` — driving x.com from a script: replies vs. new posts, why the
   tweet button "intercepts pointer events", and the two confirmation dialogs hiding in
   replacing a pinned post.
+- `notes/h3-two-step-losses.md` — 2 steps keeps motion (+4.7% on a chase) and every dialogue line, but cuts the adverb control range from 2.05× to 1.47× and yields a different take (PSNR 12.31 dB).
 - `notes/h3-dialogue-block-structure.md` — the `NAME: "line"` block is what makes H3 read a script verbatim (5/5 vs 0/5 when rewritten as prose).
 - `notes/h3-timestamps-pacing.md` — do 0.1 s timestamps move the motion peak? No: they compress it (+35% over the beat) while the peak stays where plain prose put it. Adds `tools/motion_profile.py`.
 - `notes/claims-and-evidence.md` — every number quoted from this account, with the run
