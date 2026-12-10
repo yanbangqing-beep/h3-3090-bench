@@ -53,6 +53,19 @@ The local API also refuses `first_frame` together with `reference_images`
 (`Choose either first/last frames or reference images.`), so "which one wins" has no
 measurable answer on this path.
 
+## Reproducing the numbers
+
+`tools/compare.py` runs the same measurements the tables above come from:
+
+```bash
+/usr/bin/python3 tools/compare.py a.mp4 b.mp4            # motion, loudness, per-frame PSNR, SSIM
+/usr/bin/python3 tools/compare.py a.mp4 --motion         # motion + loudness only
+```
+
+It resizes both clips to 544×960 RGB, so numbers are comparable across resolutions.
+PSNR here is computed in RGB; `ffmpeg -filter_complex psnr` reports Y-only and reads
+1–2 dB higher on the same pair — the notes always say which one a number is.
+
 ## Start here
 
 **New (2026-12-08):** a second engine on the same box — [tela vs ComfyUI](#cross-engine-tela-v051-on-the-same-machine-2026-12-08).
