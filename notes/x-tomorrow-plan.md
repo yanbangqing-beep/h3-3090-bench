@@ -18,7 +18,6 @@
 | 09:35 | HyperFlow 8 步实测（229 字，定稿勿改） | 无 | drafts #8 |
 | 10:20 | 三条加速路线：2 步 18.0 s / HyperFlow 60.0 / DMD 74.1，榜单差 0.6% | `accelerators-5clips.png` | drafts #18（268 权重） |
 | 11:10 | 无限接力接不上：接缝 2.2 倍、前缀没吃进去、旋钮无效 | `prefix-relay-fail.png` | drafts #19（262 权重） |
-| 备选 | 第三方动漫 LoRA 挂 2 步适配器：画面变了风格没变、+50% 墙钟 | `third-party-lora.png` | drafts #25（267 权重） |
 | 备选 | 多角色声音靠音色描述，不靠 (S1)(S2) 标签（125/124 对 182/115 Hz） | `voice-differentiation.png` | drafts #24（271 权重） |
 | 备选 | 报时间码给 4 刀、位置漂 1.12 倍（计数不可靠但时间码可靠） | `timestamp-cuts.png` | drafts #23（269 权重） |
 | 备选 | 官方对白写法 `<d>`+`(Sx)` 直接生效，与名字冒号等价 | 无（或 dialogue-block 卡） | drafts #22（275 权重） |

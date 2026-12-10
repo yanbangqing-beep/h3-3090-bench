@@ -3,7 +3,7 @@
 //   {"handle":"qing392372","threadTweet":"https://x.com/.../status/..."}
 const fs = await import("node:fs/promises");
 const cfg = JSON.parse(await fs.readFile("/tmp/x-task.json", "utf8"));
-const task = await taskSpace("x status read");
+const task = await taskSpace("x status " + new Date().toISOString().slice(11, 19).replace(/:/g, ""));
 const page = task.page("p1");
 await page.goto(`https://x.com/${cfg.handle}`);
 try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) { console.log("timeline wait failed: " + e.message); }
