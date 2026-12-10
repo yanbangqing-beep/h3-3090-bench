@@ -332,14 +332,14 @@ its label says 4 steps but the run used 2, and the timing was a cache hit. Use
 
 ## Same prompt at 3 / 5 / 10 seconds (2026-12-10)
 
-One parkour T2VA prompt, seed 1209, 2 steps, 544×960, only `length` changed (73 / 124 / 243
-frames). Frame-diff density falls 19% from 3.04 s to 5.17 s (16.06 → 12.99) and then only 4%
-more at 10.12 s (12.48), so the curve flattens after five seconds. The 3 s take is quiet at the
-start and hot at the end (first second 9.58, last 24.35) while the 10 s take is flat
-(13.24 / 12.65). Wall clock 24.0 / 26.0 / 48.1 s = 7.9 / 5.0 / 4.7 s per second of output: the
-same 8–9 s of fixed overhead dominates anything under three seconds, so a 5 s probe is both
-faster per output second and closer to the density of a long clip. Details in
-`notes/h3-duration-density.md` (`bench-tools/density.py`, card `output/x-cards/duration-density.png`).
+Two prompts, seed 1209, 2 steps, 544×960, only `length` changed (73 / 124 / 243 frames).
+Frame-diff density came out 16.06 / 12.99 / 12.48 for a parkour shot but 5.24 / **3.68** / 4.89 for
+a slow taiji/courtyard shot — the second set is non-monotone, so duration is not a density knob;
+the 20–30% swing sits at the same scale as changing seed. What did replicate in both sets is the
+cost structure: 3 s costs the same as 5 s (24.0/26.0 s and 36.1/28.0 s of wall clock) while 10 s
+costs about twice (48.1/50.1 s). Probe at 5 s, and change content — not duration — when a shot
+feels too static. `notes/h3-duration-density.md`, `bench-tools/density.py`, card
+`output/x-cards/duration-density.png`.
 
 ## Cross-engine: tela v0.5.1 on the same machine (2026-12-08)
 
