@@ -43,6 +43,16 @@
 - @techhalla：早期 5 条 H3 提示词合集，偏通用。
 - @ailker：fal 上的 H3 motion prompt 指南长文（`x.com/i/article/2093131035156357120`），可当二手参考。
 
+## 3c. 提示词重写器（模型，未跑）
+
+| 仓库 | 底座 | 说明 |
+|---|---|---|
+| lightx2v/MiniMax-H3-Prompt-Rewriter-Qwen3.8-27B-Ref2VA | Qwen3.8-27B | Ref2VA 专用，**带官方写作指南** `VIDEO_PROMPT_WRITING_GUIDE_ref_en.md`；58 GB，需 vLLM |
+| lightx2v/MiniMax-H3-Prompt-Rewriter-LoRA-8B | Qwen3-VL-8B-Instruct | T2VA/I2VA/L2VA/FL2VA 四种任务；LoRA 适配器，底座另下 17 GB |
+| indhic-ai 合并 GGUF / pytraveler 等 | 同上 | Q8 8.7 GB + mmproj 1.16 GB，可走 llama.cpp |
+
+本机没跑（下行 2.45 MB/s，2 小时起）。但指南已经拿来对照实测，见 `notes/h3-official-guide-vs-measured.md`：`<d>[语言]</d>` + `(Sx)` 在我方图上直接生效，与 `名字: 台词` 等价。
+
 ## 4. 发布节奏（本号在试的假设）
 
 - 新帖 2–3 条/天，都必须带图；回复 3–4 条/天，追 30 分钟窗口。
