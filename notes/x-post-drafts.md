@@ -119,7 +119,7 @@ Awesome MiniMax H3 库里的「Cliff City 追车」提示词，我一个字没�
 0 回复也可以直接发，但按规则要带卡。
 
 ## 18. 加速路线：榜单差 0.6%，墙钟差 3.3 倍（已压到 268）
-卡片：`output/x-cards/accelerators-5clips.png`
+卡片：`output/x-cards/accelerators-5clips.png`（2026-12-10 18:28 生成，md5 8c82adecc2787f5084acdaeb50f8188a，行=2步18.0/8步60.0/8步74.1/分差0.6%）
 
 ```
 3090 上五条路线，同尺寸 544×960×124 帧：pi-H3 2 步 18.0 秒，HyperFlow 8 步 60.0，DMD turbo 8 步 74.1。
