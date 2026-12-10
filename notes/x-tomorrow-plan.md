@@ -18,7 +18,7 @@
 | 09:35 | HyperFlow 8 步实测（229 字，定稿勿改） | 无 | drafts #8 |
 | 10:20 | 三条加速路线：2 步 18.0 s / HyperFlow 60.0 / DMD 74.1，榜单差 0.6% | `accelerators-5clips.png` | drafts #18（268 权重） |
 | 11:10 | 无限接力接不上：接缝 2.2 倍、前缀没吃进去、旋钮无效 | `prefix-relay-fail.png` | drafts #19（262 权重） |
-| 备选 | 同一条 prompt 跑 3/5/10 秒：密度五秒后趋平，3 秒贵在固定开销 | `duration-density.png` | drafts #21（272 权重） |
+| 备选 | 3 秒试片不省时间：时长不是密度旋钮（B 组推翻了 A 组），只有成本结构稳定 | `duration-density.png` | drafts #21（275 权重） |
 | 备选 | 写 9 镜给 7 镜，但切点踩拍 5/6（40 ms） | `shot-count-beat.png` | drafts #20（263 权重） |
 | 备选 | 时间码只压实不搬（+18%，峰值没挪） | `timestamps-pacing-1210.png` | drafts #17（264 权重） |
 | 备选 | 外来提示词复现开篇：只改镜头语言 +18%/+45% | `library-four-1210.png` | drafts #14 |
