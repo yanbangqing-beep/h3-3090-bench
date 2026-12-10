@@ -10,6 +10,15 @@ if (weight > 275) { console.log("abort: too long"); process.exit(0); }
 const task = await taskSpace("x run " + new Date().toISOString().slice(11, 19).replace(/:/g, ""));
 const page = task.page("p1");
 
+const needle = cfg.text.replace(/\s+/g, "").slice(0, 12);
+async function verifyText() {
+  await page.goto(cfg.parentTweet);
+  try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
+  await new Promise((r) => setTimeout(r, 2000));
+  return page.evaluate((n) => [...document.querySelectorAll('article[data-testid="tweet"]')]
+    .filter((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n)).length, needle);
+}
+
 async function ownParts() {
   await page.goto(cfg.rootTweet);
   try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
@@ -20,8 +29,8 @@ async function ownParts() {
 if (!cfg.send) {
   console.log("DRY RUN\n" + cfg.text);
 } else {
-  const before = await ownParts();
-  console.log("parts before = " + before);
+  const before = cfg.rootTweet ? await ownParts() : await verifyText();
+  console.log("matches before = " + before);
 
   await page.goto(cfg.parentTweet);
   try { await page.waitForSelector('div[data-testid="tweetTextarea_0"]', { timeout: 20000 }); } catch (e) {}
@@ -48,7 +57,7 @@ if (!cfg.send) {
     document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]').click();
   });
   await new Promise((r) => setTimeout(r, 7000));
-  const after = await ownParts();
-  console.log("parts after = " + after + (after > before ? "  POSTED" : "  NOT POSTED"));
+  const after = cfg.rootTweet ? await ownParts() : await verifyText();
+  console.log("matches after = " + after + (after > before ? "  POSTED" : "  NOT POSTED"));
 }
 await task.finish({ keep: "all" });
