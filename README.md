@@ -131,7 +131,7 @@ Also visible in the same pair: more beats over more seconds *lowers* mean motion
 | segments | 5 | 2 |
 | frame-to-frame diff | 2.63 / peak 7.01 | 2.16 / peak 5.14 |
 
-This also explains two earlier results: the street-photographer prompt quoted one line inline with no speaker → it spoke that line and invented the rest; and `Nobody speaks and there is no dialogue…` failed to mute the voice, because it never said who speaks what. Write `NAME: "..."` lines to lock a script; to silence the track you have to drop the quoted lines *and* use a mute reference audio. Full write-up in `notes/h3-dialogue-block-structure.md`.
+Same dialogue at **2 steps** keeps all five lines verbatim too (frame diff 2.16 vs 2.63, audio −25.6 vs −20.0 dB) — dialogue does not need 4 steps, so talking-heads shots cost half the time. This also explains two earlier results: the street-photographer prompt quoted one line inline with no speaker → it spoke that line and invented the rest; and `Nobody speaks and there is no dialogue…` failed to mute the voice, because it never said who speaks what. Write `NAME: "..."` lines to lock a script; to silence the track you have to drop the quoted lines *and* use a mute reference audio. Full write-up in `notes/h3-dialogue-block-structure.md`.
 
 ## Reading map
 
