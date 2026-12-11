@@ -451,3 +451,10 @@ https://x.com/qing392372/status/2131241871179464720 （194 权重，3090 上 6 �
 ### 队列新增
 - `notes/x-queue/15-1235-timestamps.json`（#39，271 权重，卡 timestamp-drift-1p12.png md5 4aa5d5165bd22244be260f3588e5a47a，12:35 发）
 - `notes/x-queue/16-0920-pika-flex.json`（#40，237 权重，卡 flex-quality-not-speed.png md5 3bd6e12fc1e59fa36064ea3bddb6ffa8，12-12 09:20 发）
+
+### 12:24 发出 #39 时间码 1.12 漂移（今日第 9 条原创）
+https://x.com/qing392372/status/2131243593536877009 （271 权重，卡片 timestamp-drift-1p12.png md5 4aa5d5165bd22244be260f3588e5a47a）
+- 这是「发现系列」第一篇：拆 @ailker 的时间码用法 + 我们自己的 1.12 实测。
+
+### 12:22 音频锚点首测（未发，样本不足）
+锚点 0/1/3 秒 → 880 Hz 峰 0.75/2.15/3.70 秒，滞后 0.7–1.1 秒且不按比例。详见 `notes/h3-audio-anchor.md`。

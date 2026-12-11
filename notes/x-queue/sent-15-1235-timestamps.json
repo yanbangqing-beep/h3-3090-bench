@@ -2,7 +2,8 @@
  "handle": "qing392372",
  "text": "X 上都在讲「用时间码指定每秒出现什么」（@ailker 那篇 H3 动效长文写得最细）。照官方写法在 3090 实测：时间码能定刀数，位置会漂。\n\n要求 0.80/1.60/2.40/3.20 秒，实测 0.83/1.75/2.67/3.62，比例收敛到 1.12；同稿拉到 10 秒，四个切点不变。\n要精确到某一帧：按 1.12 逆推，或用锚帧。",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/timestamp-drift-1p12.png",
- "send": true,
+ "send": false,
  "slot": "12:35",
- "draft": 39
+ "draft": 39,
+ "posted": "https://x.com/qing392372/status/2131243593536877009"
 }

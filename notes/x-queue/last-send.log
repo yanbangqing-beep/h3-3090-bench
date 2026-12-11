@@ -1,11 +1,11 @@
-2026-12-11 11:38:04.896 ego-browser[28735:47046142] TISFileInterrogator updateSystemInputSources false but old data invalid: currentCacheHeaderPtr nonNULL? 0, ->cacheFormatVersion 0, ->magicCookie 00000000, inputSourceTableCountSys 0
+2026-12-11 12:23:49.818 ego-browser[43926:47130900] TISFileInterrogator updateSystemInputSources false but old data invalid: currentCacheHeaderPtr nonNULL? 0, ->cacheFormatVersion 0, ->magicCookie 00000000, inputSourceTableCountSys 0
 Keyboard Layouts: duplicate keyboard layout identifier -17410.
 Keyboard Layouts: keyboard layout identifier -17410 has been replaced with -28673.
 Keyboard Layouts: duplicate keyboard layout identifier -30769.
 Keyboard Layouts: keyboard layout identifier -30769 has been replaced with -28674.
 Keyboard Layouts: duplicate keyboard layout identifier -14934.
 Keyboard Layouts: keyboard layout identifier -14934 has been replaced with -28675.
-weight=261  ok
+weight=271  ok
 matches before = 0
 button false
 matches after = 1  POSTED
