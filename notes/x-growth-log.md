@@ -430,3 +430,10 @@ https://x.com/qing392372/status/2131234823989526831 （216 权重，单次 vs �
 
 ### 教训：`tools/x-send.sh` 没有干跑
 它无条件调用 x-post.js，`send` 字段在队列文件里就是 true。今天我两次以为在试跑、实际都发出去了（#32、#36）。以后要干跑必须先把队列文件的 send 改成 false；或直接用 `tools/x-post.js` + 手工改 send。
+
+### 11:50 回 @superfang119（17 段原生多硬切）
+https://x.com/qing392372/status/2131235116261228768 （273 权重，问硬切靠时间码还是参考视频/MotionContext）
+
+### 11:58 发出 AddGuide 锚帧控切点（今日第 8 条原创）
+https://x.com/qing392372/status/2131237112561213668 （253 权重，卡片 guides-control-cuts.png md5 ed63f2b3c4e7effff4521e7ed4701a13）
+- 关键发现：`MiniMaxH3AddGuide` 把图锚到指定帧，切点精确落在 1.00–9.00 秒；不挂锚点则 7–10 刀随机。详见 `notes/h3-guide-anchors.md`。
