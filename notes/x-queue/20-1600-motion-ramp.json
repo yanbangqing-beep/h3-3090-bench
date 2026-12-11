@@ -1,8 +1,10 @@
 {
- "handle": "qing392372",
- "text": "H3 的运动强度是从慢到快爬坡的，不是匀速。\n\n5 秒片：前 0.5 秒 5.57，最后 0.5 秒 9.02，1.6 倍。\n15 秒片：5.61 到 8.69，1.5 倍。\n10 秒片挂首帧锚点：头 0.5 秒只有 0.53，几乎静止。\n\n所以拼段要剪掉开头：每段都从慢起步，拼起来就是一段一停。",
- "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/motion-ramp.png",
- "send": true,
- "slot": "16:00",
- "draft": 44
+  "handle": "qing392372",
+  "text": "H3 的运动强度是从慢到快爬坡的，不是匀速。\n\n5 秒片：前 0.5 秒 5.57，最后 0.5 秒 9.02，1.6 倍。\n15 秒片：5.61 到 8.69，1.5 倍。\n10 秒片挂首帧锚点：头 0.5 秒只有 0.53，几乎静止。\n\n所以拼段要剪掉开头：每段都从慢起步，拼起来就是一段一停。",
+  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/motion-ramp.png",
+  "send": false,
+  "slot": "16:00",
+  "draft": 44,
+  "date": "2026-12-12",
+  "hold_reason": "12-11 复盘：原创曝光仅 2-6/条，砍到 8 条/天，这条待复用"
 }

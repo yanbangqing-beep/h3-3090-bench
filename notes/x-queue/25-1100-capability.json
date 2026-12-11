@@ -1,0 +1,9 @@
+{
+ "handle": "qing392372",
+ "text": "同一台 3090，H3 不同时长的真实代价（544×960 竖屏）：\n\n5 秒 36 秒，10 秒 72 秒，15 秒 2 步 80 秒、4 步 126 秒。1920×1088 的 5 秒要 156 秒、占 23.1 G。\n\n想要 15 秒就别指望 1080p，单卡装不下。步数也别贪，2 步和 4 步差 46 秒。\n\n图里是全部组合，开跑前先对表。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/h3-capability.png",
+ "send": false,
+ "slot": "11:00",
+ "date": "2026-12-12",
+ "hold_reason": "12-11 19:24 曝光实测：单条原创 2 次曝光，原创压到 3 条，这条留作备用"
+}

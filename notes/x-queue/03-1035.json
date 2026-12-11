@@ -1,8 +1,10 @@
 {
- "handle": "qing392372",
- "text": "无限接力：社区方案接上了，我的图上接不上。\n\n接缝帧差 41.6，段内只有 18.9（2.2 倍）；续写首帧离喂进去的重叠帧比离前段末帧还远，亮度 87→130。\n\n软遮罩 0 与 0.06 输出逐位相同，旋钮无效；作者也写明不启 KV 缓存，不提速。\n\n124 帧 2 步。你们接长片是一段跑满还是切段拼？",
- "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/prefix-relay-fail.png",
- "send": true,
- "slot": "13:30",
- "draft": 19
+  "handle": "qing392372",
+  "text": "无限接力：社区方案接上了，我的图上接不上。\n\n接缝帧差 41.6，段内只有 18.9（2.2 倍）；续写首帧离喂进去的重叠帧比离前段末帧还远，亮度 87→130。\n\n软遮罩 0 与 0.06 输出逐位相同，旋钮无效；作者也写明不启 KV 缓存，不提速。\n\n124 帧 2 步。你们接长片是一段跑满还是切段拼？",
+  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/prefix-relay-fail.png",
+  "send": false,
+  "slot": "13:30",
+  "draft": 19,
+  "date": "2026-12-12",
+  "hold_reason": "12-11 复盘：原创曝光仅 2-6/条，砍到 8 条/天，这条待复用"
 }

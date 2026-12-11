@@ -1,0 +1,53 @@
+{
+  "at": "2026-12-11T10:08:04.888Z",
+  "items": [
+    {
+      "likes": "77K",
+      "text": "I can't stand AI art, so I made a plugin that removes it from your feed.",
+      "link": "/BouncerForFeed/status/2110659040573559048/analytics",
+      "likesNum": 77000
+    },
+    {
+      "likes": "143",
+      "text": "",
+      "link": "/ZacharyZhang/status/2131252639295754520",
+      "likesNum": 143
+    },
+    {
+      "likes": "134",
+      "text": "",
+      "link": "/aiwarts/status/2131074536649130054",
+      "likesNum": 134
+    },
+    {
+      "likes": "60",
+      "text": "把一张死板的 2D 卡牌变成能 360° 翻面、实时打光的 3D 全息闪卡，现在只需要一句提示词。 没搭本地 ComfyUI，也没引 Three.js： 直接让 Gemini Nano Banana ",
+      "link": "/Moblacksoil/status/2131203966725963832",
+      "likesNum": 60
+    },
+    {
+      "likes": "57",
+      "text": "很多公司嘴上喊着 AI Native，实际上做成的是 AI Negative。 PR Review 用 AI，方案评审用 AI，连日常非即时沟通全都是复制粘贴 AI 生成的回复——甚至连自己都没看懂写",
+      "link": "/deshiou0604/status/2131238101163155596",
+      "likesNum": 57
+    },
+    {
+      "likes": "41",
+      "text": "🎉兄弟们交作业了，0 OOM、峰值 7.7G！，8G 显存硬刚 MiniMax H3 多图参考，直接拉出 1080p 科幻短剧《量子芯》（4 镜 19.75s）🎬 专门治 5B VAE 爆显存和脸",
+      "link": "/hiwise_aigc/status/2131067989604909458",
+      "likesNum": 41
+    },
+    {
+      "likes": "34",
+      "text": "HappyWan、Seedance2.6轮番商场，现在一次45秒，很快就能一次1分钟！ AI视频模型越来越强，必须要了解的“商业级交付”指南！ 一切都是为了变现！",
+      "link": "/yyyole/status/2131239111331856505",
+      "likesNum": 34
+    },
+    {
+      "likes": "12",
+      "text": "都说 M4 直逼 Opus 5.5，我拿三件日常工作试了试：做宣传片、排 PPT、把行程讲成短视频。成片、提示词、耗时和积分都放在文里了。哪一步能放心交给它，哪一步还差强人意？请看实测👇",
+      "link": "/Miracleeliu/status/2131229969661755715",
+      "likesNum": 12
+    }
+  ]
+}

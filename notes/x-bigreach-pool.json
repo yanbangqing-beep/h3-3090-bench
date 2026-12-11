@@ -1,0 +1,33 @@
+{
+  "at": "2026-12-11T11:18:08.097Z",
+  "items": [
+    {
+      "likesNum": 2400,
+      "handle": "lingdujiemi",
+      "link": "https://x.com/lingdujiemi/status/2128839102015611288",
+      "chars": 158,
+      "head": "太疯狂了！仅需 3GB 显存，满血运行 MiniMax H3！不量化、不蒸馏，N卡、AMD、Intel 核显、Mac 全平台通吃，还能生成立体声 AI 视频！|h3-ncnn-vulkan| 零度解说 【H3-ncnn-vulkan 部署工"
+    },
+    {
+      "likesNum": 826,
+      "handle": "x_cassielcai",
+      "link": "https://x.com/x_cassielcai/status/2130142829896663449",
+      "chars": 160,
+      "head": "卧槽！！！这个 ComfyUI 节点有点东西！ MiniMax H3 原本生成视频有时长限制，想做一段长视频，就得不断生成、拼接、调整，特别折腾。 现在有人直接给它做了一套「无限接力」系统！ GitHub 项目：ComfyUI-MiniMa"
+    },
+    {
+      "likesNum": 321,
+      "handle": "hiwise_aigc",
+      "link": "https://x.com/hiwise_aigc/status/2129133007969853594",
+      "chars": 184,
+      "head": "😱卧超！一句大白话直接扩成带运镜音效的千字提示词，本地 MiniMax H3 有救了！！ 刚挖到开源前置扩写器 Wuli-art/Gemma4-for-MiniMax-H3-Prompt-Extend，文生音视频、首尾帧、多参考图主体编号"
+    },
+    {
+      "likesNum": 224,
+      "handle": "superfang119",
+      "link": "https://x.com/superfang119/status/2129854517302948150",
+      "chars": 160,
+      "head": "用 ComfyUI 跑 MiniMax H3 给实拍或游戏视频整段换主角，不用再去练角色 LoRA，也不用抠人像遮罩。刚开源的工作流套件 h3-side-by-side-chain 靠一招“上下同框临摹画布”，在单张 16GB 消费卡（RT"
+    }
+  ]
+}

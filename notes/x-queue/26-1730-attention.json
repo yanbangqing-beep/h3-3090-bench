@@ -1,0 +1,10 @@
+{
+ "handle": "qing392372",
+ "text": "同一台 3090，spark 注意力和 dense 放一起比，4 组同尺寸同 seed：\n\n4 步：66.0 → 36.0 秒，省 45%\n8 步：132.1 → 62.0 秒，省 53%\n\n差别就是「多花一倍步数」和「一次到底」之间怎么选。\n\n显存几乎没动（都在 23.9 G 上下），省的是时间不是显存。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/attention-2x2.png",
+ "send": false,
+ "slot": "17:30",
+ "draft": 42,
+ "date": "2026-12-12",
+ "hold_reason": "12-11 19:24 曝光实测：单条原创 2 次曝光，原创压到 3 条，这条留作备用"
+}

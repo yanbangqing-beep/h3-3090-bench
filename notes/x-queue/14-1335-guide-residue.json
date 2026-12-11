@@ -2,7 +2,9 @@
  "handle": "qing392372",
  "text": "锚帧落位准，但清不掉模型自己的切点。\n\n要求 1.25/2.75/4.17/5.83/7.5/8.75 秒，实测偏差 1–2 帧，全兑现。\n提示词写「每秒一刀」，片里会多一层整秒切点；删掉那句整秒层没了，但模型自插 4 刀（2.58/5.33/6.5/9.54）。\n锚帧保证你要的那几刀，不保证只有那几刀。",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/guide-1s-residue.png",
- "send": true,
+ "send": false,
  "slot": "14:00",
- "draft": 38
+ "draft": 38,
+ "date": "2026-12-12",
+ "hold_reason": "12-11 用户提醒封号风险：日发压到 6 条，这条留作备用"
 }

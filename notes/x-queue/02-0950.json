@@ -1,8 +1,10 @@
 {
  "handle": "qing392372",
- "text": "3090 上五条路线，同尺寸 544×960×124 帧：pi-H3 2 步 18.0 秒，HyperFlow 8 步 60.0，DMD turbo 8 步 74.1。\n\nHyperFlow 墙钟是 2 步的 3.3 倍，榜单分只差 0.6%。也别按 2 步跑：运动量 6.61 → 2.97（−55%），画面基本停住。\n\n先问多几秒换多少画质，别只看榜。你们停 2 步还是 4 步？",
+ "text": "同一个 5 秒片（544×960×124），五条路线最快 18.0 秒、最慢 74.1 秒。\n\nHyperFlow 墙钟是 2 步的 3.3 倍，榜单分只差 0.6%。2 步也别贪：运动量 6.61 → 2.97（−55%），画面基本停住。\n\n先问多几秒换多少画质，别只看榜。你们停 2 步还是 4 步？",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/three-accelerators-1210.png",
- "send": true,
+ "send": false,
  "slot": "19:30",
- "draft": 18
+ "draft": 18,
+ "date": "2026-12-12",
+ "hold_reason": "12-11 用户提醒封号风险：日发压到 6 条，这条留作备用"
 }

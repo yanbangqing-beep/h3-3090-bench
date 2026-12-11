@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-11T11:02:28.929Z",
+  "items": [
+    {
+      "likes": "1.5K",
+      "chars": 269,
+      "head": "🧲 Save it. Qwen4-35B-A3B: magnet:?xt=urn:btih:cf0e8badfd27dedc8df2fff7c4c2699a7ceb67c5 Qwen4-35B-A3B FP8: magnet:?xt=ur",
+      "link": "/RyanLeeMiniMax/status/2131217573538922671",
+      "likesNum": 1500
+    },
+    {
+      "likes": "1.4K",
+      "chars": 277,
+      "head": "More and more AI agents visit your website, from Grok Bot to Muse. Some even buy or download your product. You now have ",
+      "link": "/janetyxhu/status/2123302394142638520/photo/1",
+      "likesNum": 1400
+    },
+    {
+      "likes": "270",
+      "chars": 217,
+      "head": "I'm testing if AI video models can count with voice and fingers. HappyWan is the only model that gets all 10 right. Seed",
+      "link": "/omidaziz/status/2131120922119778569",
+      "likesNum": 270
+    },
+    {
+      "likes": "206",
+      "chars": 191,
+      "head": "🎉本地跑 MiniMax H3 被 5B VAE 拖慢、多参考图还崩脸的痛点有救了！！ 开源项目 Relic-Studios/DWD-UltraFrame 仅靠 2.55G 适配器，直接甩掉 Video VAE，3 步直出 2K 音视频！",
+      "link": "/hiwise_aigc/status/2130936940904247586",
+      "likesNum": 206
+    },
+    {
+      "likes": "172",
+      "chars": 191,
+      "head": "🤯 在 ComfyUI 里用 MiniMax H3 喂参考图和参考视频，最劝退的是每多加一段素材就慢成幻灯片——12GB 显卡动辄干等十几分钟。Adobe Research 联合弗吉尼亚大学开源的 CodecOPSD 刚刚上线 Comfy",
+      "link": "/superfang119/status/2129267036069282154",
+      "likesNum": 172
+    },
+    {
+      "likes": "50",
+      "chars": 232,
+      "head": "We teamed up with @Snapmaker to give away 100 Snapmaker U1 3D printers! Hi3D AI V3.0 Flash is here: untextured 3D genera",
+      "link": "/Hi3D_AI/status/2130653036674781291/analytics",
+      "likesNum": 50
+    },
+    {
+      "likes": "42",
+      "chars": 195,
+      "head": "🎉兄弟们交作业了，0 OOM、峰值 7.7G！，8G 显存硬刚 MiniMax H3 多图参考，直接拉出 1080p 科幻短剧《量子芯》（4 镜 19.75s）🎬 专门治 5B VAE 爆显存和脸漂移，本轮实测（RTX 5060 8G ",
+      "link": "/hiwise_aigc/status/2131067989604909458",
+      "likesNum": 42
+    }
+  ]
+}

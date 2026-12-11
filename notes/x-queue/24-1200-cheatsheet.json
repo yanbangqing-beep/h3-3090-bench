@@ -1,0 +1,9 @@
+{
+  "handle": "qing392372",
+  "text": "把关于时间码的实测收成一张表。视频是同一组时间码的两个 seed：左边全对，右边打乱。\n\n静止测试片：间隔 ≥2 秒，三个切点都在 1 帧内。\n动态镜头：单刀约 2 帧，多刀每刀 0.1–1.1 秒且互不外推。\n声音锚点：5/10/15 秒三个片长，起点误差 ≤0.03 秒。\n\n画面要留余量，声音可以直接钉。",
+  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-media/compare-s42-vs-s7.mp4",
+  "send": true,
+  "slot": "12:00",
+  "draft": 48,
+  "date": "2026-12-12"
+}

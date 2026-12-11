@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-11T11:15:18.612Z",
+  "items": [
+    {
+      "likesNum": 2600,
+      "handle": "crow_number_8",
+      "link": "https://x.com/crow_number_8/status/2123180867048833108",
+      "chars": 269,
+      "head": "MiniMax-H3 is powerful too, but P-H3 does such a good job where it counts that I can’t do without it anymore. Compared w"
+    },
+    {
+      "likesNum": 695,
+      "handle": "rS_alonewolf",
+      "link": "https://x.com/rS_alonewolf/status/2129962135891394704",
+      "chars": 271,
+      "head": "A technique that reduces VRAM usage for video generation AI by about 10GB has been released. It’s “DWD UltraFrame” for M"
+    },
+    {
+      "likesNum": 245,
+      "handle": "superfang119",
+      "link": "https://x.com/superfang119/status/2129959115766014172",
+      "chars": 149,
+      "head": "本地跑 MiniMax H3 有声视频，tela 刚落地一个狠活：直接扔掉 2.95GB 的完整 Video VAE 解码器，换成仅 613MB 的 DWD 零 VAE 解码头。实测 124 帧真 1080p 有声视频解码从 15 秒压到 "
+    },
+    {
+      "likesNum": 133,
+      "handle": "superfang119",
+      "link": "https://x.com/superfang119/status/2130990266089877871",
+      "chars": 163,
+      "head": "AI 视频画质能数清毛孔，人一开口却像隔着玻璃演腹语？跑本地 MiniMax H3 时，多数人怪显存不够，其实 73% 的“蜡像演技”全是被两处顺手操作亲手催眠出来的。 拆完 63 份废片提示词和 12 路同种子对照才抓到元凶：一是词里塞满"
+    },
+    {
+      "likesNum": 100,
+      "handle": "goan999999",
+      "link": "https://x.com/goan999999/status/2130571440114262238",
+      "chars": 0,
+      "head": ""
+    },
+    {
+      "likesNum": 94,
+      "handle": "servasyy_ai",
+      "link": "https://x.com/servasyy_ai/status/2129044814264242623",
+      "chars": 192,
+      "head": "太疯狂了！3GB 显存就能本地运行满血 MiniMax H3！ 不量化、不蒸馏，AMD、Intel 核显通通能跑，还能生成带立体声音频的 AI 视频！ 开源作者 nihui 用 ncnn + Vulkan 写了 h3-ncnn-vulkan"
+    },
+    {
+      "likesNum": 42,
+      "handle": "hiwise_aigc",
+      "link": "https://x.com/hiwise_aigc/status/2131067989604909458",
+      "chars": 195,
+      "head": "🎉兄弟们交作业了，0 OOM、峰值 7.7G！，8G 显存硬刚 MiniMax H3 多图参考，直接拉出 1080p 科幻短剧《量子芯》（4 镜 19.75s）🎬 专门治 5B VAE 爆显存和脸漂移，本轮实测（RTX 5060 8G "
+    },
+    {
+      "likesNum": 35,
+      "handle": "HK_hncloud",
+      "link": "https://x.com/HK_hncloud/status/2125114106726564079",
+      "chars": 106,
+      "head": "VPS服务器低至2折-三网精品CN2/CMIN2/9929线路，不限流量，支持USDT/支付宝付款。 高性能E5/Gold 6138处理器 + NVMe高速存储，独享1000M 带宽，支持无限ddos/cc防护。"
+    },
+    {
+      "likesNum": 27,
+      "handle": "superfang119",
+      "link": "https://x.com/superfang119/status/2129750238164345209",
+      "chars": 196,
+      "head": "本地跑 MiniMax H3 开源引擎选哪个？同一台 RTX PRO 6000（96GB）上，我把 tela v0.4.21、ComfyUI 0.46 和今天刚更新的 stable-diffusion.cpp（master-1202）拉到同"
+    },
+    {
+      "likesNum": 23,
+      "handle": "YikunChen1983",
+      "link": "https://x.com/YikunChen1983/status/2127172053287747954",
+      "chars": 177,
+      "head": "炸裂！国产 AI 视频模型的本地部署门槛，又被打穿了！！ 4GB 内存 + 6GB 显存，普通电脑也有机会跑起来 MiniMax H3，而且能同步生成视频和立体声！ 开源大神 nihui 放出了 h3-ncnn-vulkan。 不用 CUD"
+    },
+    {
+      "likesNum": 10,
+      "handle": "MultiverseCompu",
+      "link": "https://x.com/MultiverseCompu/status/2128174348959961121",
+      "chars": 141,
+      "head": "⚡️ GLM-5.4 just dropped. Can it beat your go-to model on the prompt you run every day? Try it on our CompactifAI API and"
+    },
+    {
+      "likesNum": 10,
+      "handle": "hypurrdash",
+      "link": "https://x.com/hypurrdash/status/2127430109716209768",
+      "chars": 109,
+      "head": "What is the biggest Nvidia position opened on Hyperliquid today? Ask your agent using the Hyperdash Data MCP."
+    }
+  ]
+}

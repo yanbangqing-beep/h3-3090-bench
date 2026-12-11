@@ -1,8 +1,10 @@
 {
- "handle": "qing392372",
- "text": "X 上转得最多的 H3 四步方案 DMAD，我下了 2 GB 的 ComfyUI LoRA 跑了一遍：\n\n能跑通：4 步 544×960，峰值 22.9 G（现用适配器 23.9 G），画面更软（边缘 16.8 对 19.7）。\n\n时间没敢定论：别的任务占卡，三次 12.0/39.4/2.0 秒。官方 8 G 是它自己代码的 low-vram，ComfyUI 这条路仍要 24 G 级。",
- "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/dmad-4step-3090.png",
- "send": true,
- "slot": "17:00",
- "draft": 45
+  "handle": "qing392372",
+  "text": "X 上转得最多的 H3 四步方案 DMAD，我下了 2 GB 的 ComfyUI LoRA 跑了一遍：\n\n能跑通：4 步 544×960，峰值 22.9 G（现用适配器 23.9 G），画面更软（边缘 16.8 对 19.7）。\n\n时间没敢定论：别的任务占卡，三次 12.0/39.4/2.0 秒。官方 8 G 是它自己代码的 low-vram，ComfyUI 这条路仍要 24 G 级。",
+  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/dmad-4step-3090.png",
+  "send": false,
+  "slot": "17:00",
+  "draft": 45,
+  "date": "2026-12-12",
+  "hold_reason": "12-11 复盘：原创曝光仅 2-6/条，砍到 8 条/天，这条待复用"
 }

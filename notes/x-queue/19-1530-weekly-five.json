@@ -1,8 +1,10 @@
 {
- "handle": "qing392372",
- "text": "本周 X 上关于 H3 本地跑的五件事，我们逐条复测：\n\n1 时间码能定刀数，切点整体后漂 1.12 倍\n2 锚帧能把切点钉到 1–2 帧\n3 UltraFrame 让 24G 卡出 2K，但没省 10 G 显存\n4 Pika-Flex 是画质档，不提速\n5 ncnn/Vulkan 3–6 GB 跑非量化（社区数据，我们没验）\n\n前四条都有 3090 实测。",
- "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/week1-five-things.png",
- "send": true,
- "slot": "15:30",
- "draft": 43
+  "handle": "qing392372",
+  "text": "本周 X 上关于 H3 本地跑的五件事，我们逐条复测：\n\n1 时间码能定刀数，切点整体后漂 1.12 倍\n2 锚帧能把切点钉到 1–2 帧\n3 UltraFrame 让 24G 卡出 2K，但没省 10 G 显存\n4 Pika-Flex 是画质档，不提速\n5 ncnn/Vulkan 3–6 GB 跑非量化（社区数据，我们没验）\n\n前四条都有 3090 实测。",
+  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/week1-five-things.png",
+  "send": false,
+  "slot": "15:30",
+  "draft": 43,
+  "date": "2026-12-12",
+  "hold_reason": "12-11 复盘：原创曝光仅 2-6/条，砍到 8 条/天，这条待复用"
 }
