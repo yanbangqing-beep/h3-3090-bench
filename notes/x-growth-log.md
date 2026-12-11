@@ -390,3 +390,10 @@
 https://x.com/qing392372/status/2131224035870531984
 
 排队条目本来定在 09:15，整晚没跑；11:05 的后台补发还静默失败了：`tools/x-post.js` 里我加的 `require("path")` 与顶层 await 冲突（`ReferenceError: Cannot determine intended module format…`），而 `x-send.sh` 的 grep 把错误吞成了空输出。现已改成动态 `import("node:path")`，`x-send.sh` 全量日志落 `notes/x-queue/last-send.log`，失败必须打印 `SEND FAILED`。
+
+### 11:08 回复 @GalkaMudzin（音色/口型）
+https://x.com/qing392372/status/2131224506324910266 （245 权重；实测基频 125/124 → 181.8/115.1 Hz 的数据贴）
+
+### 11:07 实验：切点是不是提示词能控（结论：跟 seed 走）
+- 20 镜稿 seed 1601 → 7 刀；10 镜每秒一刀稿 seed 1601 → **完全相同的 7 个切点**；同稿 seed 1602 → 10 刀、切点全变
+- 写进 `notes/h3-montage-prompt-anatomy.md`，卡片 `output/x-cards/cuts-follow-seed.png`（md5 `33cfe00d3395939b4cebdd9b10d5caaf`），队列 `notes/x-queue/09-1035-cuts-seed.json`（#32，273 权重）
