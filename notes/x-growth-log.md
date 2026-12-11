@@ -397,3 +397,6 @@ https://x.com/qing392372/status/2131224506324910266 （245 权重；实测基频
 ### 11:07 实验：切点是不是提示词能控（结论：跟 seed 走）
 - 20 镜稿 seed 1601 → 7 刀；10 镜每秒一刀稿 seed 1601 → **完全相同的 7 个切点**；同稿 seed 1602 → 10 刀、切点全变
 - 写进 `notes/h3-montage-prompt-anatomy.md`，卡片 `output/x-cards/cuts-follow-seed.png`（md5 `33cfe00d3395939b4cebdd9b10d5caaf`），队列 `notes/x-queue/09-1035-cuts-seed.json`（#32，273 权重）
+
+### 11:13 回复 @superfang119（唇音帖 102 赞）
+https://x.com/qing392372/status/2131225781821145371 （275 权重，顶到上限；贴 `<d>` 6/6、时间码 4/4 漂移 1.12×、F0 125/124 → 181.8/115.1）
