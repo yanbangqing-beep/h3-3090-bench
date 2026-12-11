@@ -518,3 +518,9 @@ https://x.com/qing392372/status/2131247224177000886 （223 权重，本地换 Qw
 ### 13:48–13:54 spark 加速比与显存帖
 - 补充 dense 对照（544×960×124、seed 42、fl2va）：dense 4 步 50.0 s / 23860 MiB；dense 2 步 34.0 s / 23860 MiB。配上已有 spark 4 步 36.0 s、spark 2 步 18.0 s、dense 8 步 132.1 s、spark 8 步 62.0 s → 加速比 2 步 1.89×、4 步 1.39×、8 步 2.13×，**不自洽**，说明今天的计时被别的任务污染；要用 3 次重复在空闲时重测才能下结论。
 - 13:53 发出「显存卡在编码器」帖 `https://x.com/qing392372/status/2131266189829808575`（原 #41，267 权重，卡 `vram-flat-24g.png`）；队列文件改名 `sent-17-vram-flat.json`、`send:false`。
+
+### 14:00–14:06 spark 干净 A/B 与发帖
+- 交替跑 3 轮（spark/dense）：spark 36.0/28.0/28.1，dense 42.0/44.0/44.0 → 稳定 1.57×；首跑预热 +8 秒。
+- 8 步跑不了：缺 `pi_h3_1_5_8step_dwd_adapter_int8_convrot.safetensors`。
+- 发帖 `https://x.com/qing392372/status/2131269169178112139`（251 权重）。
+- 笔记 `notes/h3-spark-vs-dense.md`。@GalkaMudzin 点赞了我们那条音频漂移回复。
