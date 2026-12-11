@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "X 上 @eternityspring 实测 Pika-H3-Flex：4080 上 20 步 475 秒 → 6 步 162 秒，快 3 倍画质还更好。\n\n我们在 3090 的 DMD 栈上叠同一个 LoRA：6 步 65.5 秒，比我们 8 步的 62.0 秒还慢；边缘强度 17.1 对 12.1，细节高 41%。\n它是画质档，不是速度档。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/flex-quality-not-speed.png",
+ "send": true,
+ "slot": "09:20",
+ "draft": 40
+}
