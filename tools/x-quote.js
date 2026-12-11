@@ -60,9 +60,30 @@ else {
   console.log("menu: " + menuBox.label.replace(/\s+/g, " "));
   await page.cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: menuBox.x, y: menuBox.y, button: "left", clickCount: 1 });
   await page.cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: menuBox.x, y: menuBox.y, button: "left", clickCount: 1 });
-  await new Promise((r) => setTimeout(r, 3500));
+  await new Promise((r) => setTimeout(r, 6000));
+  const hasComposer = await page.evaluate(() => !!document.querySelector('div[data-testid="tweetTextarea_0"]'));
+  console.log("composer present = " + hasComposer);
 
-  const quoted = await page.evaluate(() => !!document.querySelector('[data-testid="card.wrapper"], [data-testid="quoteTweet"]'));
+  const wantHandle = (cfg.quote || "").split("/status/")[0].split("/").pop();
+  const quoted = await page.evaluate((h) => {
+    if (document.querySelector('[data-testid="card.wrapper"], [data-testid="quoteTweet"]')) return true;
+    const ta = document.querySelector('div[data-testid="tweetTextarea_0"]');
+    const scope = ta ? ta.closest('[role="dialog"]') || document.body : document.body;
+    const txt = scope.innerText || "";
+    // 新版引用卡没有 card.wrapper：靠「引用对象作者出现在输入框同一容器里」判断
+    return txt.includes("@" + h) && /Quote|引用/.test(txt);
+  }, wantHandle);
+  if (!quoted) {
+    const dbg = await page.evaluate(() => {
+      const ta = document.querySelector('div[data-testid="tweetTextarea_0"]');
+      const scope = ta ? ta.closest('[role="dialog"]') || document.body : document.body;
+      const ids = [...scope.querySelectorAll('[data-testid]')].map((n) => n.getAttribute('data-testid'));
+      const uniq = [...new Set(ids)].slice(0, 40);
+      return { txt: (scope.innerText || "").replace(/\s+/g, " ").slice(0, 260), ids: uniq };
+    });
+    console.log("DEBUG txt: " + dbg.txt);
+    console.log("DEBUG ids: " + dbg.ids.join(","));
+  }
   console.log("quote card in composer = " + quoted);
   if (!quoted) { console.log("abort: composer has no quoted tweet"); await task.finish({ keep: "all" }); process.exit(0); }
 
@@ -72,6 +93,16 @@ else {
   await new Promise((r) => setTimeout(r, 600));
   await page.cdp("Input.insertText", { text: cfg.text });
   await new Promise((r) => setTimeout(r, 1200));
+
+  if (cfg.probeText === true) {
+    const typed = await page.evaluate(() => (document.querySelector('div[data-testid="tweetTextarea_0"]')?.innerText || "").replace(/\s+/g, " ").trim());
+    const want = cfg.text.replace(/\s+/g, " ").trim();
+    const ok = typed.includes(want.slice(0, 40));
+    console.log("PROBE-TEXT " + (ok ? "OK" : "MISMATCH") + " typed=" + typed.length + "ch");
+    if (!ok) console.log("typed sample: " + typed.slice(0, 120));
+    await task.finish({ keep: "all" });
+    process.exit(0);
+  }
 
   let st = null;
   for (let i = 0; i < 12; i++) {
