@@ -54,6 +54,21 @@ Every table below reports the **run time as measured**, and where it matters the
 says which. If you compare against a number from a fresh machine, expect the cold-start
 figure. See *The cache trap* below for the other way timings lie.
 
+## 2026-12-11 的六条结论（中文速览）
+
+给从 X 转过来的读者：下面每条都有两个 seed 或两次配置，单次的没写进来。
+
+| 结论 | 数字 | 详细 |
+|---|---|---|
+| 时间码准不准由**切点间隔**决定，不是点数 | 间隔 2.0 秒两 seed 全中（偏 1–3 帧）；1.6 秒第三刀必丢（4.8 → 6.08 / 5.17）；0.8 秒整体重排 | `notes/h3-timestamp-cuts.md` |
+| 声音锚点可以钉在任意位置，误差不随时长放大 | 5 / 10 / 15 秒片，起点误差 ≤0.03 秒；13.30 秒的锚实测 13.30 | `notes/h3-audio-anchor.md` |
+| 一条片能挂两个声音锚 | 目标 3.0 / 7.0 秒 → 实测 2.96 / 6.96，各偏 0.04 秒；代价 +10 秒渲染 | 同上 |
+| **挂了参考视频，时间码就废** | seed 42 变渐变染色、seed 7 完全不动；不挂参考视频时两 seed 都是硬切 | 同上 |
+| 同一 seed 是可复现的抽签号 | 同 seed 两次跑切点完全相同（2.04 / 4.12 / 6.12），md5 不同 | `notes/h3-timestamp-cuts.md` |
+| 省显存的加速器在 24 GB 卡上是**买时间**不是省钱 | CodecOPSD 剪枝：48.0 秒 vs 不启用 36.0 秒（同尺寸 5 秒 4 步）；UltraFrame 在 2K 冷启动 156.1 秒 / 23.1 GB | 本仓库结果表 |
+
+还有两条负结果，省得别人再踩：三锚大会链式接法会报 `list index out of range`（可用接法见笔记）；DMAD 8 步是 4 步的 2.06 倍耗时（70.1 秒 vs 34.0 秒）。
+
 ## Controlled experiments (2026-12-09)
 
 Same reference image, same seed (1209), 544×960, 4 steps. One variable per run, and every
