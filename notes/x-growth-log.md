@@ -490,3 +490,10 @@ https://x.com/qing392372/status/2131247224177000886 （223 权重，本地换 Qw
 
 ### 13:03 周报帖（#43）
 `notes/x-queue/19-1530-weekly-five.json`：把本周四条实测（时间码漂 1.12、锚帧钉 1–2 帧、UltraFrame 不省 10 G、Flex 是画质档）+ 一条未验的 ncnn/Vulkan 并成一张清单，266 权重，卡 `week1-five-things.png` md5 `261c20e7146ec97c9935d12fad926f9c`，12-12 15:30。
+
+### 13:18–13:24 账号层诊断与两个新帖
+- **粉丝 23**（早上 22，+1）。个人页显示「16K impressions on your posts in the last 7 days」：一周 1.6 万曝光，转发化约 1 粉 / 1.5k 曝光。
+- 单帖曝光：置顶（12-07 全表）107 views，今天 #39 38 views，其余更低 → 不是没曝光，是**每次曝光都很少且转化极差**。
+- 13:19 发「这是什么号」的置顶候选帖 `https://x.com/qing392372/status/2131257562943430933`（232 权重，列出五条已测结论 + 每天 1–2 条承诺）。
+- **置顶自动化失败**：caret 菜单能点开、能点到「Pin to your profile」「Unpin from profile」，但个人页刷新后仍是 12-07 那条钉着。三种点法（element.click、dispatchEvent、真实鼠标点击坐标）都无效 → 需要用户手动置顶。
+- 13:23 发提问帖征集痛点 `https://x.com/qing392372/status/2131258627419717765`（172 权重）。发布脚本第一次报 `button false / matches after = 0 NOT POSTED`，实际已发出 —— 与之前 `NOT POSTED` 假阳性同型，**一律以 URL 回读为准**。
