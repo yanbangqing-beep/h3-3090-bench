@@ -437,3 +437,17 @@ https://x.com/qing392372/status/2131235116261228768 （273 权重，问硬切靠
 ### 11:58 发出 AddGuide 锚帧控切点（今日第 8 条原创）
 https://x.com/qing392372/status/2131237112561213668 （253 权重，卡片 guides-control-cuts.png md5 ed63f2b3c4e7effff4521e7ed4701a13）
 - 关键发现：`MiniMaxH3AddGuide` 把图锚到指定帧，切点精确落在 1.00–9.00 秒；不挂锚点则 7–10 刀随机。详见 `notes/h3-guide-anchors.md`。
+
+### 12:10 回 @ailker（时间码 1.12 漂移）
+https://x.com/qing392372/status/2131240200152207369 （254 权重，带测量，问他 fal 的 H3 Max 有没有同样漂移）
+
+### 12:16 回 @eternityspring（Pika-Flex 复测）
+https://x.com/qing392372/status/2131241871179464720 （194 权重，3090 上 6 步 65.5 s 不提速、细节 +41%）
+- 第一次发失败：`matches before = 1` 后就 NOT POSTED，是假阳性（with_replies 里没有这条）；改写措辞后重发成功。以后 reply 出现 `matches before ≥1` 要当作可疑，必须去 with_replies 核实。
+
+### 12:11 新建「发现系列」台账
+`notes/x-discovery-series.md`：候选池 7 条（@ailker 时间码/无缝转场、@superfang119 多硬切、DMAD、Pika-Flex、@alin_zone Blender+MAGI-2、@vastxie HappyWan、首尾帧修文字），每条记「别人说了什么 → 我们怎么验 → 数字 → 是否已发」。节奏定每天 2 条：一条拆别人、一条自己实测。
+
+### 队列新增
+- `notes/x-queue/15-1235-timestamps.json`（#39，271 权重，卡 timestamp-drift-1p12.png md5 4aa5d5165bd22244be260f3588e5a47a，12:35 发）
+- `notes/x-queue/16-0920-pika-flex.json`（#40，237 权重，卡 flex-quality-not-speed.png md5 3bd6e12fc1e59fa36064ea3bddb6ffa8，12-12 09:20 发）
