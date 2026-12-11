@@ -367,6 +367,21 @@
 - 10:20 蒙太奇 B（抽 8 镜）：166 s，切点 **10**，峰值 23.3 G。
 - 结论推翻假设：镜数要求既不遵守也不单调；三次实测（9→7、20→7、8→10）都落在 7–10 刀，间隔 ≈1 秒。
 - 10:21 发帖 #29《要 20 镜给 7 刀》（230 权重）：https://x.com/qing392372/status/2131212813913735501 。**首图没挂上**（x-post.js 传相对路径，`DOM.setFileInputFiles` 静默失败，按钮仍可点、帖子照发），已修脚本：`path.resolve` + 等 `div[data-testid="attachments"]` 出现再点。
-- 10:23 补图回复自己那条：https://x.com/qing392372/status/2131213952545653109 （61 权重 + 卡片 `output/x-cards/shot-count-request.png`）。
-- 10:25 回 @KenMCharles（他在问是云还是本地大卡）：https://x.com/qing392372/status/2131214948500451561 （200 权重）——本地 3090 的 96–166 s、22.8–23.3 G，并点出「帧数比分辨率更吃显存」。
+- 10:23 补图回复自己那条：https://x.com/qing392372/status/2131213327976067413 （61 权重 + 卡片 `output/x-cards/shot-count-request.png`）。
+- 10:25 回 @KenMCharles（他在问是云还是本地大卡）：https://x.com/qing392372/status/2131213736233009324 （200 权重）——本地 3090 的 96–166 s、22.8–23.3 G，并点出「帧数比分辨率更吃显存」。
 - 待办：11:07 之后发队列 `01-0915.json`（#23 时间码漂移，269 权重）。
+
+### 修正：回复链接以 with_replies 实读为准
+上面 10:23–10:41 的回复链接先写过几个凭印象的号，已按 `/qing392372/with_replies` 实读改正。核过的真实链接：
+
+| 时间(UTC) | 回复对象 | 链接 |
+|---|---|---|
+| 02:25:25 | @KenMCharles | https://x.com/qing392372/status/2131213736233009324 |
+| 02:27:15 | @eternityspring | https://x.com/qing392372/status/2131214197090627838 |
+| 02:35:14 | @PixelAigc（3 步） | https://x.com/qing392372/status/2131216205902172511 |
+| 02:38:44 | @GalkaMudzin | https://x.com/qing392372/status/2131217089558188304 |
+| 02:40:28 | @techfren | https://x.com/qing392372/status/2131217522603204639 |
+| 02:41:32 | @aimikoda | https://x.com/qing392372/status/2131217791583932714 |
+| 02:42:28 | @Sunshin404 | https://x.com/qing392372/status/2131218028280844657 |
+
+规则：**没从页面读到的推文号一律不写**。`tools/x-reply.js` 已改成发完自动去 `with_replies` 读回并打印 `URL ...`，以后直接用那行。

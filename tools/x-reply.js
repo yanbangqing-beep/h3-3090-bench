@@ -69,5 +69,14 @@ if (!cfg.send) {
   let after = threaded ? await ownParts() : await verifyText();
   if (after === before) after = await ownReply(cfg.handle || "qing392372");
   console.log("matches after = " + after + (after > before ? "  POSTED" : "  NOT POSTED"));
+  if (after > before) {
+    const url = await (async () => { await page.goto("https://x.com/" + (cfg.handle || "qing392372") + "/with_replies");
+      try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
+      await new Promise((r) => setTimeout(r, 2500));
+      return page.evaluate((n) => { const a = [...document.querySelectorAll('article[data-testid="tweet"]')]
+        .find((x) => (x.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n));
+        return a ? (a.querySelector('a[href*="/status/"]')?.getAttribute("href") || "") : ""; }, needle); })();
+    console.log("URL " + url);
+  }
 }
 await task.finish({ keep: "all" });
