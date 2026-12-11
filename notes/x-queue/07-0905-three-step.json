@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "「3 步直出」不是新档位，是把 4 步适配器少走一步。\n\n同 seed 同尺寸（544×960×124 帧）梯度能量：2 步 18.07、3 步 19.46、4 步 20.99。大约是每多一步多 8% 细节，3 步比 4 步少 7%。\n\n能用，但别按「快 25%」算——我们这轮时间没测准，只敢报细节。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/three-step-tier.png",
+ "send": true,
+ "slot": "09:05",
+ "draft": 30
+}
