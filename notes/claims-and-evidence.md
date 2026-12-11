@@ -27,6 +27,8 @@ Every number the account quotes, with the run it came from. If a row says *autho
 | 蒙太奇 8 镜版（3387 字符）10 s 渲染 | **166.1 s**，峰值 **23.3 GB** | `montage8-10s` | 2026-12-11 |
 | 2 / 3 / 4 步梯度能量（544×960×124f，同 seed） | **18.07 / 19.46 / 20.99**（3 步 = 4 步适配器少走一步） | `notes/h3-step-count-sharpness.md` | 2026-12-11 |
 | 同参数两次跑（4 步 124f） | 空载 1980 MHz **36.0 s** vs 队列拥塞 1380 MHz **122.1 s**（3.4×） | 同上 | 2026-12-11 |
+| 切点与提示词/shots 的关系（544×960×243f, 4 步） | 20 镜稿 seed1601 与 10 镜稿 seed1601 切点完全相同（7 刀）；同稿 seed1602 为 10 刀 | `notes/h3-montage-prompt-anatomy.md` | 2026-12-11 |
+| 10 镜每秒一刀稿（1340 字符）10.12 s 渲染 | **92.2 s**，峰值 **23.2 GB**，seed 1601；seed 1602 **70.0 s** | `montage10-1s-seed1602` | 2026-12-11 |
 
 ## Rules the account follows
 1. Warm and cold are never mixed in one comparison.
