@@ -1,6 +1,6 @@
 {
  "handle": "qing392372",
- "text": "3090 24G 跑 H3，显存几乎不随分辨率涨。\n\n544×960 峰值 23.87 G\n720×1280 峰值 23.86 G\n15 秒 362 帧 22.70 G\n480×832 反而最高 24.01 G\n\n卡的是激活，不是像素。所以 24 G 一次只能跑一条，想并行得换实现（社区有 ncnn/tela 那类路线）或降精度。",
+ "text": "3090 24G 跑 H3，显存几乎不随分辨率涨：544×960 23.87 G、720×1280 23.86 G、15 秒 362 帧 22.70 G。\n\n瓶颈是文本编码器：截断的 Qwen3-VL-32B 固定吃 15.7 G。换 Qwen3VL-4B 省显存直接报错：mat1/mat2 维度不匹配（100×2560 对 5120×5376），4B 出 2560 维、H3 要 5120 维，缺投影层。",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/vram-flat-24g.png",
  "send": false,
  "slot": "21:00",
