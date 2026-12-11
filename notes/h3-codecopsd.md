@@ -32,3 +32,18 @@
 
 **没测出加速。** 两种可能：一是参考视频太短，66% 剪枝省下的 token 在 60 秒采样面前可以忽略；二是瓶颈根本在采样阶段（spark 8 步约 60 秒），VLM 编码只占几秒。
 下步要么换长参考视频（5–10 秒、720p 以上），要么只跑「编码节点」单独计时，把 VLM 那段时间从总时长里剥出来。
+
+## 14:37 编码节点单独计时（关键）
+
+新增 `/home/hunter/bench-h3/codec_enc_only.py <label> [off|default] [vid:file|img:file|none] [w] [h] [frames]`：只跑 `CodecOPSDRef2VAEncode` 并把 LATENT 存盘（`SaveLatent`），不采样。
+
+参考视频 `cyber_fight.mp4`、544×960、124 帧：
+
+| codec_pruning | 编码耗时 |
+|---|---|
+| off | 7.06 s |
+| default（66%） | 1.02 s |
+
+**剪枝确实生效，编码段快约 7 倍。** 但整条 8 步管线仍是 72.0 对 72.0，说明编码只占总时长约 8%，省下的 6 秒被 60 秒采样淹掉了。
+
+⚠ 待验：第一轮 7.06 秒可能含 CLIPLoader 加载 15.7 GB 编码器的时间，必须按「default 先、off 后」的反序再测一次，排除首次加载把 off 那一轮拉长的可能（14:37 起连续被 `GPU is reserved for speech` 拦截，未完成）。
