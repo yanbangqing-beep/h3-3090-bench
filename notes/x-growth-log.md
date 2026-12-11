@@ -458,3 +458,14 @@ https://x.com/qing392372/status/2131243593536877009 （271 权重，卡片 times
 
 ### 12:22 音频锚点首测（未发，样本不足）
 锚点 0/1/3 秒 → 880 Hz 峰 0.75/2.15/3.70 秒，滞后 0.7–1.1 秒且不按比例。详见 `notes/h3-audio-anchor.md`。
+
+### 12:27 回 @superfang119（tela 引擎显存）
+https://x.com/qing392372/status/2131244340773040183 （196 权重，3090 24G 峰值表 + 问 tela 是换 attention 还是换精度）
+
+### 12:30 删掉重复回复
+`2131241356819419149` 与 `2131241871179464720` 是同一问题的两条回复（第一次脚本显示失败、实际已发出，我又改措辞重发）。已删除前者，时间线核对只剩后者。
+- 教训：`tools/x-reply.js` 的 `matches before = 1`、以及输出里夹着 "This task space is no longer assigned" 这类提示，都不代表没发出去；**必须去 with_replies 或 xearch_read 核对 URL 再决定重发**。
+- 删除流程（脚本化可行）：打开推文 → `page.evaluate` 点该 article 内的 `[data-testid="caret"]`（页面上有两个 More，选择器要用 `:has-text` 定位到自己的回复，注意 ego 只支持终止型 `:has-text`）→ 点 `[role="menuitem"]` 文本 `Delete` → 点 `[data-testid="confirmationSheetConfirm"]`。删完页面回 /home。
+
+### 待发（今晚 21:00 试水）
+`notes/x-queue/17-2100-vram-flat.json`：3090 上 H3 显存不随分辨率涨（544×960 23.87 G / 720×1280 23.86 G / 15 秒 362 帧 22.70 G / 480×832 24.01 G），所以 24 G 只能串行。send:false，待手动。

@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "3090 24G 跑 H3，显存几乎不随分辨率涨。\n\n544×960 峰值 23.87 G\n720×1280 峰值 23.86 G\n15 秒 362 帧 22.70 G\n480×832 反而最高 24.01 G\n\n卡的是激活，不是像素。所以 24 G 一次只能跑一条，想并行得换实现（社区有 ncnn/tela 那类路线）或降精度。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/vram-flat-24g.png",
+ "send": false,
+ "slot": "21:00",
+ "draft": 41
+}
