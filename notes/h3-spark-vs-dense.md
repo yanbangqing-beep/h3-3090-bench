@@ -23,3 +23,9 @@
 `results.jsonl` 里 8 步都是 **ref2va** 家族、544×960×124：`01-ref2va-8step-dense` 132.1 s（SM 1965）、`04-ref2va-8step-spark` 62.0 s（1905）→ 2.13×。同配置换提示词再跑一次是 80.0 s（`14-wushu-8step-spark-5s`，1935）→ **同配置单次测量噪声 29%**。
 
 fl2va 8 步跑不了，是因为 fl2va 路径要 DWD 解码、按步数拼 `pi_h3_1_5_8step_dwd_adapter_int8_convrot.safetensors`，而 loras 目录只有 2/4 步适配器。ref2va 路径不需要 DWD，所以 8 步数据是有效的。
+
+## 14:09 8 步 ref2va 复测被抢占
+
+想给 8 步做交替三次，只跑出第一轮 spark 82.1 s（SM 1965），后三跑全部 `HTTP 503 {"error": "GPU is reserved for speech. Retry shortly."}` —— 家里这台机器上有别的服务把卡留给了语音任务。8 步 dense 因此没有同批对照，2.13× 仍然只有单次测量。
+
+要跑 8 步对照，得先确认语音服务不占卡（或在它空档跑）。
