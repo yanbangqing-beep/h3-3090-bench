@@ -46,3 +46,5 @@ Every number the account quotes, with the run it came from. If a row says *autho
 | 提示词控画面内容（镜头内），不控切点 | 20 镜稿与 10 镜稿在同 seed 下切点曾一致，但重跑不一致 → 该一致性不可复现 | 需要 ≥3 次重复才能下因果结论 |
 
 规则 6：**A/B 对比每组至少 3 次重复**，单次相同/不同都不写进结论；同 seed 不等于可复现，md5 必须一起报。
+
+规则 7：**判断两次生成是否相同用 `ffmpeg -f framemd5`，不用 mp4 md5**（容器时间戳会让同像素的两个 mp4 md5 不同；已实测 dense-a / dense-b 同帧哈希、md5 不同、字节数相同）。
