@@ -3,6 +3,6 @@
  "text": "同一条 20 秒片的公开实测，从 2 分 17 秒到 9 分 13 秒不等，显存却都在 10–14 GB。\n\n差的不是卡，是步数：\n我这边 3090 单卡，5 秒片 2 步 18 秒、4 步 30 秒、8 步 60–74 秒。\n\n所以选加速方案别看「占多少显存」，看「几步」——步数是线性成本，显存只是门槛。\n\n你们跑几秒的片子？",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/steps-not-vram.png",
  "send": true,
- "slot": "12:30",
+ "slot": "20:30",
  "draft": 26
 }
