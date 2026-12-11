@@ -6,6 +6,8 @@ const page = task.page("p1");
 await page.goto("https://x.com/" + cfg.handle);
 try { await page.waitForSelector('div[data-testid="UserName"]', { timeout: 25000 }); } catch (e) {}
 await new Promise((r) => setTimeout(r, 2500));
+const exists = await page.evaluate(() => !/doesn.t exist/i.test(document.body.innerText));
+if (!exists) { console.log("FOLLOW " + cfg.handle + " account-not-found"); await task.finish({ keep: "all" }); }
 const before = await page.evaluate(() => document.querySelector('div[data-testid="UserName"]')?.parentElement?.parentElement?.parentElement?.innerText.match(/(Following|Follow back|Follow)/)?.[0] || "");
 const btn = await page.evaluate(() => {
   const b = [...document.querySelectorAll('div[data-testid="UserName"] ~ * button, button')].find((x) => /^(Follow|Following|Follow back)$/.test((x.innerText || "").trim()));

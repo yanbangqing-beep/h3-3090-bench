@@ -40,6 +40,7 @@ if (!cfg.send) {
   const threaded = cfg.rootTweet && cfg.rootTweet !== cfg.parentTweet;
   const before = threaded ? await ownParts() : await verifyText();
   console.log("matches before = " + before);
+  if (before > 0) { console.log("abort: 该帖下已有同样文字，跳过（防重复）"); process.exit(0); }
 
   await page.goto(cfg.parentTweet);
   try { await page.waitForSelector('div[data-testid="tweetTextarea_0"]', { timeout: 20000 }); } catch (e) {}
@@ -55,17 +56,23 @@ if (!cfg.send) {
     await new Promise((r) => setTimeout(r, 6000));
   }
 
-  const state = await page.evaluate(() => {
-    const btn = document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]');
-    return { disabled: btn ? btn.disabled : null };
-  });
+  // 按钮要等它真正解锁；disabled 读到 null 也当未就绪（页面还没渲染完）
+  let state = null;
+  for (let i = 0; i < 12; i++) {
+    state = await page.evaluate(() => {
+      const btn = document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]');
+      return { disabled: btn ? btn.disabled : null };
+    });
+    if (state.disabled === false) break;
+    await new Promise((r) => setTimeout(r, 1000));
+  }
   console.log("button " + JSON.stringify(state));
   if (state.disabled !== false) throw new Error("button not ready");
 
   await page.evaluate(() => {
     document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]').click();
   });
-  await new Promise((r) => setTimeout(r, 7000));
+  await new Promise((r) => setTimeout(r, 9000));
   let after = threaded ? await ownParts() : await verifyText();
   if (after === before) after = await ownReply(cfg.handle || "qing392372");
   console.log("matches after = " + after + (after > before ? "  POSTED" : "  NOT POSTED"));
