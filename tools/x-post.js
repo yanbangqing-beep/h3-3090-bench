@@ -1,7 +1,7 @@
 // 发一条独立推文（可带一张图），发完在 profile 上核对。
 // 控制文件 /tmp/x-post.json：{"handle":"qing392372","text":"...","image":"/abs/card.png"|null,"send":false}
 const fs = await import("node:fs/promises");
-const path = require("path");
+const { resolve } = await import("node:path");
 const cfg = JSON.parse(await fs.readFile("/tmp/x-post.json", "utf8"));
 const weight = [...cfg.text].reduce((n, c) => n + (c.codePointAt(0) > 0x2000 ? 2 : 1), 0);
 console.log("weight=" + weight + (weight > 275 ? "  OVER LIMIT" : "  ok"));
@@ -32,7 +32,7 @@ else {
   await new Promise((r) => setTimeout(r, 900));
 
   if (cfg.image) {
-    cfg.image = path.resolve(cfg.image);
+    cfg.image = resolve(cfg.image);
     const doc = await page.cdp("DOM.getDocument", { depth: 2 });
     const q = await page.cdp("DOM.querySelectorAll", { nodeId: doc.root.nodeId, selector: 'input[data-testid="fileInput"]' });
     for (const nodeId of q.nodeIds) { try { await page.cdp("DOM.setFileInputFiles", { files: [cfg.image], nodeId }); } catch (e) {} }
