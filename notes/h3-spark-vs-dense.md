@@ -17,3 +17,9 @@
 ## 8 步跑不了（12-11 14:02）
 
 `bench.py` 按步数拼 DWD 适配器名，8 步要 `pi_h3_1_5_8step_dwd_adapter_int8_convrot.safetensors`，ComfyUI 适配器列表里没有 → `value_not_in_list`。当前 loras 目录只有 2/4 步适配器。要测 8 步得先补这个文件，或让 bench 在缺失时回退到 VAE 解码路径。
+
+## 8 步数据的来路（14:08 核实）
+
+`results.jsonl` 里 8 步都是 **ref2va** 家族、544×960×124：`01-ref2va-8step-dense` 132.1 s（SM 1965）、`04-ref2va-8step-spark` 62.0 s（1905）→ 2.13×。同配置换提示词再跑一次是 80.0 s（`14-wushu-8step-spark-5s`，1935）→ **同配置单次测量噪声 29%**。
+
+fl2va 8 步跑不了，是因为 fl2va 路径要 DWD 解码、按步数拼 `pi_h3_1_5_8step_dwd_adapter_int8_convrot.safetensors`，而 loras 目录只有 2/4 步适配器。ref2va 路径不需要 DWD，所以 8 步数据是有效的。

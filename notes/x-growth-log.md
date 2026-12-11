@@ -524,3 +524,7 @@ https://x.com/qing392372/status/2131247224177000886 （223 权重，本地换 Qw
 - 8 步跑不了：缺 `pi_h3_1_5_8step_dwd_adapter_int8_convrot.safetensors`。
 - 发帖 `https://x.com/qing392372/status/2131269169178112139`（251 权重）。
 - 笔记 `notes/h3-spark-vs-dense.md`。@GalkaMudzin 点赞了我们那条音频漂移回复。
+
+### 14:06–14:08 预热坑回给 @sep_is_heim；核实 8 步数据来路
+- 回帖 `https://x.com/qing392372/status/2131269481523482868`（185 权重）：spark 首跑多 8 秒，只看第一轮会算成 1.17×。
+- 核实：8 步 132.1/62.0 是 ref2va 家族数据，有效；同配置换提示词 62.0 vs 80.0，单次噪声 29%。fl2va 8 步因缺 8 步 DWD 适配器跑不了。
