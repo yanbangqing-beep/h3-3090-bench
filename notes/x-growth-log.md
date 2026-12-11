@@ -421,3 +421,12 @@ https://x.com/qing392372/status/2131232078326796697 （261 权重，卡片 cuts-
 ### 工具教训
 - `x-send.sh` 不是干跑：配置里 `send:true` 会直接发。想干跑要先把 send 改 false。
 - `x-reply.js` 的 `NOT POSTED` 有假阴性：线程里已有 4 条同前缀推文时核对会误判，实际已发出。**一律用 `/qing392372/with_replies` 读回 URL。**
+
+### 11:48 队列 #33 发出（今日第 6 条原创）
+https://x.com/qing392372/status/2131234591449153832 （272 权重，三条真做法 + 生态周卡）
+
+### 11:49 发出 #36（原计划 12:33，误发）
+https://x.com/qing392372/status/2131234823989526831 （216 权重，单次 vs 拆镜的账 + compose-tradeoff.png md5 7e80e3e7e22f90fd5ad3192521168c5c）
+
+### 教训：`tools/x-send.sh` 没有干跑
+它无条件调用 x-post.js，`send` 字段在队列文件里就是 true。今天我两次以为在试跑、实际都发出去了（#32、#36）。以后要干跑必须先把队列文件的 send 改成 false；或直接用 `tools/x-post.js` + 手工改 send。
