@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "算一笔电费账：5.17 秒的片子（544×960×124 帧，4 步），3090 满载按 300 W 估，36 秒跑完 = 0.003 度电。\n\n0.6 元一度的话，一条片子 0.2 分钱。\n\n成本不在电，在硬件和你的时间：卡 5000 元摊三年，一天跑 200 条也摊不完。\n\n云和本地比的从来不是画质，是「改一百遍不要钱」。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/electricity-cost.png",
+ "send": true,
+ "slot": "12:05",
+ "draft": 34
+}
