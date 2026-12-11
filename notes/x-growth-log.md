@@ -497,3 +497,11 @@ https://x.com/qing392372/status/2131247224177000886 （223 权重，本地换 Qw
 - 13:19 发「这是什么号」的置顶候选帖 `https://x.com/qing392372/status/2131257562943430933`（232 权重，列出五条已测结论 + 每天 1–2 条承诺）。
 - **置顶自动化失败**：caret 菜单能点开、能点到「Pin to your profile」「Unpin from profile」，但个人页刷新后仍是 12-07 那条钉着。三种点法（element.click、dispatchEvent、真实鼠标点击坐标）都无效 → 需要用户手动置顶。
 - 13:23 发提问帖征集痛点 `https://x.com/qing392372/status/2131258627419717765`（172 权重）。发布脚本第一次报 `button false / matches after = 0 NOT POSTED`，实际已发出 —— 与之前 `NOT POSTED` 假阳性同型，**一律以 URL 回读为准**。
+
+### 13:25–13:31 互动起来了
+- **+1 粉：@GalkaMudzin 关注**（就在我们回他参考音那条之后 11 分钟）。
+- @SolhawkGo 回技术细节：4bit 量化 VL + 投影层要手动接（不然就是我们的维度错）；8 G 是「分开加载」跑。
+- @superfang119 回了两条：单点时间码 1.5 帧级命中；MotionContext 只做段间 22 帧续写，段内靠时间码 + 首尾帧 + AddGuide。
+- @GalkaMudzin 给了音频漂移数据（见 `notes/h3-timestamp-cuts.md` 末尾）。
+- 我方三条跟进：`https://x.com/qing392372/status/2131259174814384238`（问漂移是否可预补偿）、`https://x.com/qing392372/status/2131259437247504859`（问投影层形态与分开加载）、`https://x.com/qing392372/status/2131260518337773896`（提出同台词同 seed 的对照表）。
+- 关注数 224 → 226（回关了 @GalkaMudzin、@superfang119）。
