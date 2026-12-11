@@ -65,3 +65,5 @@ Every number the account quotes, with the run it came from. If a row says *autho
 | Pika-H3-Flex 叠在 DMD 栈上不提速，但细节显著更高 | 6 步 spark 65.5 s / 边缘强度 17.1 vs 8 步 spark 62.0 s / 12.1（同 prompt、seed 42、544×960×124） | 未做「Flex 单独替换底模」的干净对照；边缘强度只是相对指标 |
 
 | 音频锚点会带动音轨，但有 0.7–1.1 秒滞后且不按比例 | 锚点 0/1/3 秒 → 880 Hz 峰 0.75/2.15/3.70 秒（Goertzel 50 ms 窗，每档 n=1） | 样本太薄，不能当结论；台词级未测 |
+
+| 20 个锚点（每 0.5 秒一个）也逐点命中，但模型会在锚点之间补刀 | guide-20anchors：20 个锚点帧色按 g01–g10 严格循环；cuts 27 个，多出 0.58/1.5/2.58/…/9.5 的半秒层 | 单次运行；锚点上限未触到 |
