@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "单点时间码到底多准？我补到三次：\n\n要求 1.60 秒，seed 42 切在 1.62，seed 7 也切在 1.62。\n要求 3.20 秒，切在 3.17。\n\n三次误差都在 1 帧内（1 帧 = 0.042 秒），跟 seed 无关。\n\n再加一条：一条 prompt 写多个时间点时，切点会被重排、还会多插刀。要多刀就一条一个点，最后拼。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/single-ts-1frame.png",
+ "send": true,
+ "slot": "18:00",
+ "draft": 46
+}
