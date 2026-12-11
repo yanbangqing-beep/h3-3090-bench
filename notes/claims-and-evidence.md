@@ -36,3 +36,13 @@ Every number the account quotes, with the run it came from. If a row says *autho
 3. A claim that turns out wrong gets a public correction, not a silent edit.
 4. Wall-clock numbers carry the GPU state: SM clock, power cap, peak VRAM, and whether another client was queueing (12-11 saw a 3.4× spread on identical settings).
 5. Tweet ids and reply links are only written after reading them back from the profile page.
+
+### 12-11 更正（撤回「切点跟 seed 走」）
+
+| 结论 | 证据 | 边界 |
+|---|---|---|
+| H3 切点布局带随机性，同稿同 seed 重跑 7 刀 vs 8 刀 | 4 次运行（seed 1601×2、1602、1603），GPU 均空闲 1935–1980 MHz | 单卡 3090 INT8，544×960，10 秒，4 步；未测 ref2va/更长时间 |
+| 请求镜数不被执行 | 要 9 镜得 7 刀、20 镜得 7 刀、8 镜得 10 刀、10 镜得 7–10 刀 | 同上 |
+| 提示词控画面内容（镜头内），不控切点 | 20 镜稿与 10 镜稿在同 seed 下切点曾一致，但重跑不一致 → 该一致性不可复现 | 需要 ≥3 次重复才能下因果结论 |
+
+规则 6：**A/B 对比每组至少 3 次重复**，单次相同/不同都不写进结论；同 seed 不等于可复现，md5 必须一起报。
