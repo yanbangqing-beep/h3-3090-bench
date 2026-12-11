@@ -1,0 +1,8 @@
+{
+ "handle": "qing392372",
+ "text": "今天做了个对照，结论有点反直觉：切点不是提示词决定的，是 seed 决定的。\n\n同一台 3090、544×960×10.12 秒、4 步：\n· 20 镜原文（5151 字符），seed 1601 → 7 刀\n· 换成 10 镜、每镜一秒写死（1340 字符），seed 还是 1601 → 同样 7 刀，切点毫秒级一致\n· 同一份 10 镜稿，seed 换 1602 → 10 刀，切点全变\n\n所以「要求 9 镜给我 7 刀」不是它不听话，是这个 seed 下的固定结果。上限仍在每秒一刀左右。\n\n想控切点：换 seed 抽，或者用参考视频和时间码驱动。改措辞没用。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/cuts-follow-seed.png",
+ "send": true,
+ "slot": "10:35",
+ "draft": 32
+}
