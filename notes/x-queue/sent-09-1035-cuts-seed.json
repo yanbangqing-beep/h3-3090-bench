@@ -2,7 +2,8 @@
  "handle": "qing392372",
  "text": "更正上一条：切点不跟 seed 走，是我采样太少。\n\n同一提示词、同一 seed（1601）重跑两次：一次 7 个切点，一次 8 个，位置全不同，md5 也不同。换 seed 是 9 个、10 个。\n所以 H3 的切点布局是随机的：提示词管不住，seed 也管不住。可控分镜只有两条路，拆镜生成，或给参考视频。",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/cuts-are-random.png",
- "send": true,
+ "send": false,
  "slot": "10:35",
- "draft": 32
+ "draft": 32,
+ "posted": "https://x.com/qing392372/status/2131232078326796697"
 }

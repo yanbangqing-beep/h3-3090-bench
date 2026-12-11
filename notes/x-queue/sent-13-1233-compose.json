@@ -2,7 +2,8 @@
  "handle": "qing392372",
  "text": "同一条 10 秒，两种做法的账：\n\n单次出片：70–122 秒，切点 7–10 个，位置随机，想改一刀都不行。\n拆镜生成：10 段各 10 秒，约 16 分钟，每一刀都是你定的。\n差的不是时间，是能不能重来一次：单次那条片子，你没法照着再拍一遍。",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/compose-tradeoff.png",
- "send": true,
+ "send": false,
  "slot": "12:33",
- "draft": 36
+ "draft": 36,
+ "posted": "https://x.com/qing392372/status/2131234823989526831"
 }

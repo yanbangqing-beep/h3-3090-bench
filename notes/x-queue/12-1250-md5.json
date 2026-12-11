@@ -2,7 +2,7 @@
  "handle": "qing392372",
  "text": "同提示词、同 seed 重跑，mp4 的 md5 一定不同，别拿它判断复现性。\n\n两次 dense 运行：mp4 md5 不同，字节数都是 3475711，但 243 帧 framemd5 完全一致。\nspark 下同 seed 重跑连帧都不同，切点 7 个变 8 个。\n判断是不是同一条片子，用 ffmpeg -f framemd5 看帧，别看文件哈希。",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/mp4-md5-trap.png",
- "send": false,
+ "send": true,
  "slot": "12:50",
  "draft": 35
 }
