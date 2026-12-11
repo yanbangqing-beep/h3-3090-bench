@@ -1,7 +1,7 @@
 {
  "handle": "qing392372",
- "text": "单点时间码到底多准？我补到三次：\n\n要求 1.60 秒，seed 42 切在 1.62，seed 7 也切在 1.62。\n要求 3.20 秒，切在 3.17。\n\n三次误差都在 1 帧内（1 帧 = 0.042 秒），跟 seed 无关。\n\n再加一条：一条 prompt 写多个时间点时，切点会被重排、还会多插刀。要多刀就一条一个点，最后拼。",
- "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/single-ts-1frame.png",
+ "text": "H3 的时间码，间隔比数量重要。\n\n间隔 2 秒的三个点：\nseed 42 → 2.04 / 4.12 / 6.12\nseed 7 → 2.04 / 4.12 / 6.08\n\n间隔 1.6 秒时第三点会跑（4.8 被推到 5.17 或 6.08）。\n\n排切点时留够 2 秒；密度大的地方分段生成再拼。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/ts-2s-rule.png",
  "send": true,
  "slot": "18:00",
  "draft": 46
