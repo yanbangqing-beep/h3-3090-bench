@@ -1,6 +1,6 @@
 {
  "handle": "qing392372",
- "text": "X 上那条「省 10 G 显存」的 DWD UltraFrame，我在 3090 上按它的节点接法跑了一遍：\n\n峰值 23.05 G，我们标准解码 23.89 G，只低 0.85 G；渲染 42.1 秒对 30.0 秒，边缘强度 13.4 对 19.7，画面更软。\n\n原因大概是我们这套本来就用剪枝过的 int8 VAE。省 10 G 的前提，是先有那 10 G 可省。",
+ "text": "X 上「省 10 G 显存」的 DWD UltraFrame，3090 实测分两种场景：\n\n2K（1920×1088）3 步：156.1 秒跑通，峰值 23.1 G，24 G 卡确实能出 2K。\n544×960 4 步：23.05 G 对常规 23.89 G，只省 0.85 G，还慢 12 秒、画面更软。\n\n省 10 G 是相对完整 5B VAE，我们这栈本来就用剪枝 int8 VAE。",
  "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/ultraframe-not-10g.png",
  "send": true,
  "slot": "10:00",

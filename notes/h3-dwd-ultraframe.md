@@ -29,3 +29,11 @@ UltraFrame 让视频模型直接出像素，省掉 5B 参数的 VAE 解码器，
 - 官方主打的 3 步 / 2K 场景（我们测的是 4 步 544×960，属于偏用）。
 - dense 版（`enable_sparse_attention=false`）对比。
 - 斑点噪声指标：社区说降 96–100%，需要专门构造高噪场景才测得出来。
+
+## 2K 场景（12:51 实测）
+
+`ultra-2k-3step`：1920×1088、3 步、124 帧，`render_s 156.1`、峰值 **23105 MiB**（24 G 卡跑通）、4.45 MB、md5 `b7b7aea243f097bbd6563c98d4fa30f9`。
+
+对照组没跑成：我们的常规 fl2va 路径按步数选适配器（`pi_h3_1_5_%dstep_dwd_adapter_int8_convrot.safetensors`），只有 2/4/8 步的，**3 步档缺文件**，标准路径在 2K/3 步这个组合上根本组不出图。所以「2K 只有 UltraFrame 能跑」严格说是「我们这栈没有 3 步适配器，UltraFrame 自带 3 步路径」。
+
+注意：12:53 时队列里有别的客户端的任务（`queue_running` 1），时间数据带一点干扰。
