@@ -385,3 +385,8 @@
 | 02:42:28 | @Sunshin404 | https://x.com/qing392372/status/2131218028280844657 |
 
 规则：**没从页面读到的推文号一律不写**。`tools/x-reply.js` 已改成发完自动去 `with_replies` 读回并打印 `URL ...`，以后直接用那行。
+
+### 11:06 #23 时间码切点（269 权重）
+https://x.com/qing392372/status/2131224035870531984
+
+排队条目本来定在 09:15，整晚没跑；11:05 的后台补发还静默失败了：`tools/x-post.js` 里我加的 `require("path")` 与顶层 await 冲突（`ReferenceError: Cannot determine intended module format…`），而 `x-send.sh` 的 grep 把错误吞成了空输出。现已改成动态 `import("node:path")`，`x-send.sh` 全量日志落 `notes/x-queue/last-send.log`，失败必须打印 `SEND FAILED`。
