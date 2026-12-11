@@ -22,8 +22,15 @@ Every number the account quotes, with the run it came from. If a row says *autho
 | ncnn Vulkan streaming, 3060, 3 GB VRAM | **138.9 s per DiT step** | *author* (@bebuu_ai) | 2026-12 |
 | Gemma4-12B prompt extender, int8 | **13.0 GB** | *author* (HF model card) | 2026-12 |
 | prompt rewriter needs | `TextGenerateV2` + `gemma4` clip type; absent in ComfyUI `a277b5b` | local node check | 2026-12-07 |
+| 镜数要求 vs 实测切点，10.12 s（243f），4 步 | 要求 9 → **7 刀**；要求 20 → **7 刀**；要求 8 → **10 刀** | `notes/h3-montage-prompt-anatomy.md` | 2026-12-11 |
+| 蒙太奇 20 镜原文（5151 字符）10 s 渲染 | **96.1 s**，峰值 **22.8 GB** | `montage20-10s` | 2026-12-11 |
+| 蒙太奇 8 镜版（3387 字符）10 s 渲染 | **166.1 s**，峰值 **23.3 GB** | `montage8-10s` | 2026-12-11 |
+| 2 / 3 / 4 步梯度能量（544×960×124f，同 seed） | **18.07 / 19.46 / 20.99**（3 步 = 4 步适配器少走一步） | `notes/h3-step-count-sharpness.md` | 2026-12-11 |
+| 同参数两次跑（4 步 124f） | 空载 1980 MHz **36.0 s** vs 队列拥塞 1380 MHz **122.1 s**（3.4×） | 同上 | 2026-12-11 |
 
 ## Rules the account follows
 1. Warm and cold are never mixed in one comparison.
 2. Anything marked *author* is quoted with the source, never presented as our measurement.
 3. A claim that turns out wrong gets a public correction, not a silent edit.
+4. Wall-clock numbers carry the GPU state: SM clock, power cap, peak VRAM, and whether another client was queueing (12-11 saw a 3.4× spread on identical settings).
+5. Tweet ids and reply links are only written after reading them back from the profile page.
