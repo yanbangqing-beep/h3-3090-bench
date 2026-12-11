@@ -469,3 +469,14 @@ https://x.com/qing392372/status/2131244340773040183 （196 权重，3090 24G 峰
 
 ### 待发（今晚 21:00 试水）
 `notes/x-queue/17-2100-vram-flat.json`：3090 上 H3 显存不随分辨率涨（544×960 23.87 G / 720×1280 23.86 G / 15 秒 362 帧 22.70 G / 480×832 24.01 G），所以 24 G 只能串行。send:false，待手动。
+
+### 12:38 回 @servasyy_ai（4B 编码器省显存）
+https://x.com/qing392372/status/2131247224177000886 （223 权重，本地换 Qwen3VL-4B 报维度错，问他是否接了投影层）
+
+### 12:37 4B 编码器替换失败（负结果）
+`enc_run.py` 把 fl2va 的 CLIPLoader 换成 `qwen3vl_4b_fp8_scaled.safetensors`（4.9 G），4 秒即失败：
+`mat1 and mat2 shapes cannot be multiplied (100x2560 and 5120x5376)`，节点 13 SamplerCustomAdvanced。
+4B 输出 2560 维、H3 要 5120 维，中间需要投影层；只换文件不够。已写进 `notes/claims-and-evidence.md`，并入今晚 21:00 那条帖。
+
+### 12:33 20 锚点实验
+20 个锚点（每 0.5 秒一个）逐点命中，但 `cuts.py` 检出 27 刀，多出半秒层（0.58/1.5/2.58/…/9.5）→ 锚点越密，模型越容易在缝里补刀。
