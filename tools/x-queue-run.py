@@ -79,12 +79,12 @@ def main():
             print("   skip: over limit"); continue
         is_quote = bool(j.get("quote"))
         if is_quote:
-            cfg = {"handle": j.get("handle", "qing392372"), "text": j["text"], "quote": j["quote"], "send": True}
-            tmp = pathlib.Path(tempfile.gettempdir()) / "x-quote.json"
+            cfg = {"handle": j.get("handle", "qing392372"), "text": j["text"], "quote": j["quote"], "send": True, "probe": False, "probeText": False}
+            tmp = pathlib.Path("/tmp") / "x-quote.json"
             script = QUOTE_JS
         else:
             cfg = {"handle": j.get("handle", "qing392372"), "text": j["text"], "image": j.get("image"), "send": True}
-            tmp = pathlib.Path(tempfile.gettempdir()) / "x-post.json"
+            tmp = pathlib.Path("/tmp") / "x-post.json"
             script = POST_JS
         tmp.write_text(json.dumps(cfg, ensure_ascii=False))
         r = subprocess.run([str(EGO), "nodejs"], stdin=open(script), capture_output=True, text=True, timeout=420)
