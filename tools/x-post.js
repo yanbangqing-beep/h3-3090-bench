@@ -18,15 +18,27 @@ const countOnProfile = async () => {
     const rows = [...document.querySelectorAll('article[data-testid="tweet"]')];
     const m = rows.map((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, ""))
       .filter((t) => t.includes(n));
-    return { count: m.length, sample: (m[0] || "").slice(0, 40) };
+    const first = rows.find((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n));
+    return {
+      count: m.length,
+      sample: (m[0] || "").slice(0, 40),
+      link: first?.querySelector('a[href*="/status/"]')?.href || "",
+      time: first?.querySelector("time")?.getAttribute("datetime") || "",
+    };
   }, needle);
-  if (hit.count) console.log("guard hit: " + hit.sample);
+  if (hit.count) console.log("guard hit: " + hit.sample + " @ " + (hit.link || "?") + " " + (hit.time || "?"));
   return hit.count;
 };
 
 if (!cfg.send) { console.log("DRY RUN\n" + cfg.text + (cfg.image ? "\nimage: " + cfg.image : "")); }
 else {
-  const before = await countOnProfile();
+  // 页面刚加载时可能读到旧状态：命中后等 4 秒重查，三次都命中才认定重复
+  let before = 0;
+  for (let i = 0; i < 3; i++) {
+    before = await countOnProfile();
+    if (before === 0) break;
+    await new Promise((r) => setTimeout(r, 4000));
+  }
   console.log("matches before = " + before);
   if (before > 0 && cfg.force !== true) { console.log("already posted"); await task.finish({ keep: "all" }); process.exit(0); }
   if (before > 0 && cfg.force === true) console.log("force: bypass duplicate guard");
