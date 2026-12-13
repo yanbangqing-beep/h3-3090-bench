@@ -34,3 +34,18 @@
 - md5 `964b9e948760faafa906c53bc7e0ca80`，8,959,294 字节，15.08 秒、720×1280、带音轨。
 - spark md5 `48ac119721174d34075b770ee775aefe`，8,863,769 字节。
 - 远端文件：`/media/hunter/文档/pi-H3/videos/bench/32-ref2va-4step-dense-720x1280-15s.mp4`、`33-ref2va-4step-spark-720x1280-15s.mp4`
+
+## 竖屏 1080p（2026-12-13 补测）
+请求 1080×1920、124 帧、4 步、seed 42。**出片实际 1072×1920**——宽度被对齐到 16 的倍数，想要真的 1080 宽得请求 1088。
+
+| 分辨率 | 像素 | dense | spark | 省 |
+|---|---|---|---|---|
+| 720×1280 | 0.92M | 142.1 秒 | 82.3 秒 | 42% |
+| 1080×1920 | 2.06M | 482.2 秒（8 分 2 秒） | 204.1 秒（3 分 24 秒） | 58% |
+
+- 像素 ×2.23 → spark 时间 ×2.48（接近线性），dense ×3.39（明显超线性）。
+- dense 跑 1080p 时 `nvidia-smi` 峰值 **23,804 MiB / 24,576 MiB**，余量 0.7 G；这个余量下它已经在显存上打转，超线性就是这么来的。spark 同尺寸没有这个问题。
+- md5：dense `e844fc42b7cedb6fd0f66e7ac82e4271`、spark `6d44c4bca0427e72847521c6268dab0a`。
+- 脚本 `/home/hunter/bench-h3/fhd_run.py`；结果已 append 到 `/home/hunter/bench-h3/results.jsonl`（这两行 `vram_peak` 字段是空的，峰值取自 `nvidia-smi` 采样）。
+- 跑之前 ComfyUI 占着 11 GB（pid 3117），用 `POST /free {"unload_models":true,"free_memory":true}` 释放到 1.2 GB 才跑得动；`curl` 不在远端 PATH，用 `python3 urllib` 发。
+- 卡片 `output/x-cards/vertical-1080p.png`（md5 见下）、成片 `output/x-media/vertical1080-spark.mp4`；已排 12-14 12:00（`38-1214-1200-vertical-1080p.json`，275 权重）。

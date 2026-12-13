@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-14",
+ "text": "竖屏 1080p，单卡 3090 能跑，但只有 spark 值得用。\n\n124 帧 4 步：dense 8 分 2 秒、峰值 23.8G 贴着上限；spark 3 分 24 秒，省 58%。\n\n像素只多 2.23 倍，spark 慢 2.48 倍，dense 慢 3.39 倍——差的那部分不是算力，是显存。\n\n顺带：我要 1080 宽，出来只有 1072，宽度被对齐到 16 的倍数。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-media/vertical1080-spark.mp4",
+ "handle": "xiyou392372",
+ "send": true,
+ "slot": "12:00"
+}
