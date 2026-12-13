@@ -37,9 +37,12 @@ Everything here was produced on the same machine with the same prompt and seed.
 |---|---|---|
 | 5 s 544×960, 2-step + sparse | **18.0 s** warm / 36.0 s cold | 23.3 GB |
 | 5 s 768×1344, 2-step | **58.0 s** | 23.2 GB |
-| 10 s 544×960, 2-step | 54.9 s | 23.3 GB |
-| 15 s 544×960, 2-step | 94.1 s | 23.3 GB |
+| 10 s 544×960, 2-step | 54.9 s | 22.5 GB |
+| 15 s 768×1344, 2-step | 94.1 s | 22.2 GB |
 | 5 s ~16 GB card (soft cap) | 38.0 s | 17.4 GB |
+
+Every row above is a `label` in `results.jsonl` with its `render_s` and `vram_peak_gb`;
+`notes/claims-and-evidence.md` maps each public number to the run it came from.
 
 Three things that are easy to get wrong elsewhere: sparse attention is 2.1× at 8 steps
 and saves **time, not memory**; the 2-step adapter and a 4-bit checkpoint are mutually
