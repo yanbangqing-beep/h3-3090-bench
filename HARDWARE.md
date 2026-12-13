@@ -40,6 +40,27 @@ Three notes that the table does not show, all of which cost us a re-run to learn
 - The `--reserve-vram 8` row is what a **physical 16 GB card** would see as a lower bound: it completes, at
   roughly the cold-start wall clock. It is an emulation on a 24 GB card, not a measurement on 16 GB silicon.
 
+## A cost curve, so you can predict your own case
+
+Four warm runs on the same stack (2-step DWD + Spark, standard prompt, weights in page
+cache) fit `render ≈ 1.07e-11 × (pixels × frames)^1.57`, within ±7% over a 3× range:
+
+| case | measured | fit |
+|---|---:|---:|
+| 544×960, 124f | 18.0 s | 18.6 s |
+| 544×960, 243f | 54.9 s | 53.5 s |
+| 544×960, 362f | 94.1 s | 99.9 s |
+| 768×1344, 124f | 58.0 s | 54.2 s |
+
+`python3 tools/scaling-fit.py` reproduces it. The practical multipliers are the useful part,
+because they are bigger than people expect:
+
+- **Double the clip length → 3.05× the time**, not 2× (124f → 243f: 18.0 → 54.9 s).
+- **Double the pixels → 3.22× the time** (544×960 → 768×1344 at the same 124f: 18.0 → 58.0 s).
+
+So "15 s is 3× a 5 s clip" is right, and "1080p costs 2× 540p" is wrong by half again. Half
+of every budget question here is a resolution question.
+
 ## Other published numbers (not re-verified here)
 
 Listed because they exist and are traceable; we have not reproduced them, and they are on different stacks,
