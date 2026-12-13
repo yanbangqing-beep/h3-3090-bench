@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-15",
+ "slot": "12:00",
+ "text": "步数翻倍时间也翻倍，但 4 步之后买的不是运动量。\n\n同一段 5 秒单镜（720×1280、dense、seed 42）：\n2 步 84.5 秒，逐帧变化均值 0.78\n4 步 142.1 秒，1.62\n8 步 313.0 秒，1.68\n\n4→8 多花 120% 时间，运动量只多 4%。短镜头我停在 4 步，要大位移打斗再往上加。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/steps-motion.png",
+ "handle": "xiyou392372",
+ "send": true
+}
