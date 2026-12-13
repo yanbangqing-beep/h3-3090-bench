@@ -1,0 +1,10 @@
+{
+ "handle": "xiyou392372",
+ "date": "2026-12-14",
+ "slot": "21:00",
+ "text": "单卡 3090 24G 跑 MiniMax H3，我把每次的耗时和显存都记下来：热缓存 18.0 秒，冷缓存 36.0 秒，768×1344 是 58.0 秒。\n\n同一个种子同一个提示词，冷热差一倍，多数人只报快的那次。\n\n数据、失败案例、复现脚本都在 → github.com/yanbangqing-beep/h3-3090-bench",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/coldwarm.png",
+ "send": false,
+ "draft": 42,
+ "posted": false
+}

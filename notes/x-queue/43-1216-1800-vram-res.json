@@ -1,0 +1,10 @@
+{
+ "handle": "xiyou392372",
+ "date": "2026-12-16",
+ "slot": "18:00",
+ "text": "同一台 3090，同一个种子，只换分辨率：544×960 峰值 23.3 G，768×1344 是 23.2 G，15 秒 362 帧反而降到 22.2 G。\n\n分辨率不是显存瓶颈，固定开销才是。24 G 卡只能串行跑。\n\n全部实测 → github.com/yanbangqing-beep/h3-3090-bench",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/vram-vs-res.png",
+ "send": false,
+ "draft": 43,
+ "posted": false
+}
