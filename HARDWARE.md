@@ -39,6 +39,12 @@ Three notes that the table does not show, all of which cost us a re-run to learn
   the process.
 - The `--reserve-vram 8` row is what a **physical 16 GB card** would see as a lower bound: it completes, at
   roughly the cold-start wall clock. It is an emulation on a 24 GB card, not a measurement on 16 GB silicon.
+- **Every row above was taken with the GPU otherwise idle.** On 2026-12-13 we re-timed the same stack at
+  864×480 / 124 frames while another model was resident (18.7 GB held by the ComfyUI process) and got
+  **42.4 s** and **40.9 s** on two consecutive runs — versus **18.0 s** for 544×960 / 124 frames on an idle
+  card, i.e. fewer pixels but 2.3× the wall clock, and no cold/warm split at all because the model was
+  evicted between runs. Those two runs are **not** in `results.jsonl`: a shared card changes the number.
+  If you are comparing against this table, check `nvidia-smi` first — an idle card is part of the config.
 
 ## A cost curve, so you can predict your own case
 
