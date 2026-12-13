@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-15",
+ "slot": "21:00",
+ "text": "时间不随时长线性涨，显存倒是平的。\n\n同栈 2 步 + 稀疏，四条实测：\n5 秒 544×960　18.0 秒\n10 秒　54.9 秒\n15 秒　94.1 秒\n5 秒 768×1344　58.0 秒\n\n拟合 render ∝（像素×帧数）^1.57：片长翻倍要 3.05 倍时间，像素翻倍要 3.22 倍。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/scaling.png",
+ "handle": "xiyou392372",
+ "send": true
+}
