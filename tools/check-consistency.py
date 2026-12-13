@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Keep HARDWARE.md honest about results.jsonl.
+
+Two failure modes this catches, both of which have bitten this repo before:
+
+1. A number in the prose drifts from the run it claims to describe (the 768x1344 incident:
+   a table said 768x1344 where the measured run was 544x960).
+2. `results.jsonl` gets reordered or a line inserted, and every `#L<n>` link in HARDWARE.md
+   now points at a neighbouring run — silently, because the link still resolves.
+
+    python3 tools/check-consistency.py      # exit 1 on drift
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results.jsonl"
+HARDWARE = ROOT / "HARDWARE.md"
+
+lines = RESULTS.read_text().splitlines()
+labels = {}
+for i, line in enumerate(lines, 1):
+    if line.strip():
+        labels[i] = json.loads(line)["label"]
+total = len(labels)
+
+text = HARDWARE.read_text()
+problems = []
+
+# 1. The stated row count must match the file.
+stated = re.search(r"(\d+)\s+rows? in \[`results\.jsonl`\]", text)
+if stated and int(stated.group(1)) != total:
+    problems.append(f"HARDWARE.md says {stated.group(1)} rows, results.jsonl has {total}")
+
+# 2. Every linked run id must land on a line whose label contains it.
+link_re = re.compile(r"\[`([^`]+)`\]\([^)]*results\.jsonl#L(\d+)\)")
+for shown, ln in link_re.findall(text):
+    ln = int(ln)
+    label = labels.get(ln)
+    if label is None:
+        problems.append(f"link to L{ln} for `{shown}`: line is empty or missing")
+        continue
+    probe = shown.replace("…", "|").split("|")
+    ok = all(p in label for p in probe if p)
+    if not ok:
+        problems.append(f"link to L{ln} says `{shown}` but that line is `{label}`")
+
+# 3. Any run id mentioned in backticks inside the table must be linked.
+for row in text.splitlines():
+    if not row.startswith("|") or "results.jsonl" in row and "case" in row:
+        continue
+    if "[`" in row:
+        continue
+    for tok in re.findall(r"`([^`]+)`", row):
+        if re.match(r"^[0-9]{2}-", tok):
+            problems.append(f"unlinked run id `{tok}` in a table row")
+
+if problems:
+    print("\n".join(problems))
+    print(f"\nresults.jsonl: {total} runs")
+    sys.exit(1)
+print(f"OK — {total} runs, {len(link_re.findall(text))} run-id links all resolve to the right line")

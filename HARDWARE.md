@@ -6,6 +6,8 @@ card, VRAM, ComfyUI + adapter + attention versions, a case (resolution × frames
 `nvidia-smi` peak. If the raw line isn't published, the row doesn't belong here — which is why every
 run id below is a link to the exact line in [`results.jsonl`](results.jsonl).
 
+Currently **27 rows in [`results.jsonl`](results.jsonl)** — that sentence and every `#L<n>` link are checked by `tools/check-consistency.py`, so they cannot quietly drift apart.
+
 To add yours: open an issue with the **Add a benchmark row** template (it asks for exactly those fields),
 or send a PR editing this file. Numbers on a different stack are fine — H3's numbers move 2× between
 step-distilled and stock sampling, so the column that matters most is the one naming the stack.

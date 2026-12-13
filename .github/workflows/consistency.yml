@@ -1,0 +1,25 @@
+name: consistency
+
+# HARDWARE.md 引用的每个 run id 都带一个 #L<n>，results.jsonl 一被重排就会指错行，
+# 而链接仍然能打开 —— 所以让机器去对，不靠人看。
+on:
+  push:
+    paths:
+      - "HARDWARE.md"
+      - "results.jsonl"
+      - "tools/check-consistency.py"
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/check-consistency.py
