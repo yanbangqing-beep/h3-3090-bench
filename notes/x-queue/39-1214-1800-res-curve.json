@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-14",
+ "slot": "18:00",
+ "text": "分辨率对我们是显存旋钮，不是画质旋钮。\n\n同一段 5 秒（124 帧、4 步、seed 42）：\n480×832：dense 54.0 / spark 28.0 秒\n608×1088：84.2 / 48.0\n720×1280：142.1 / 82.3\n1080×1920：482.2 / 204.1\n\n每百万像素代价一路涨：spark 70→98 秒，dense 135→232 秒。dense 在 1080p 顶到 23.8G。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/res-time-curve.png",
+ "handle": "xiyou392372",
+ "send": true
+}
