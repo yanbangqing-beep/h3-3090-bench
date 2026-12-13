@@ -18,7 +18,7 @@
 
 ![5 秒那条的实际输出](docs/demo-5s.gif)
 
-*这是 **18.0 秒**那一行的产出：5.17 秒、544×960、2 步 + 稀疏注意力、seed 42，带音频。GIF 压到 12 fps 是为了 README 别太重，原样 `h264` + `aac` 文件在 [`clips/06-fl2va-2step-spark.mp4`](clips/06-fl2va-2step-spark.mp4)（1.9 MB），也挂在 [release](https://github.com/yanbangqing-beep/h3-3090-bench/releases/tag/v1.0.0) 上。*
+*这是 **18.0 秒**那一行的产出：5.17 秒、544×960、2 步 + 稀疏注意力、seed 42，带音频。GIF 压到 12 fps 是为了 README 别太重，原样 `h264` + `aac` 文件在 [`docs/demo-5s.mp4`](docs/demo-5s.mp4)（1.9 MB），也挂在 [release](https://github.com/yanbangqing-beep/h3-3090-bench/releases/tag/v1.0.0) 上。*
 
 ![一张图看全部配置与结论](h3-3090-cheat-sheet-v2.png)
 
