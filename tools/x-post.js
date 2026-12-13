@@ -1,5 +1,5 @@
 // 发一条独立推文（可带一张图），发完在 profile 上核对。
-// 控制文件 /tmp/x-post.json：{"handle":"qing392372","text":"...","image":"/abs/card.png"|null,"send":false}
+// 控制文件 /tmp/x-post.json：{"handle":"xiyou392372","text":"...","image":"/abs/card.png"|null,"send":false}
 const fs = await import("node:fs/promises");
 const { resolve } = await import("node:path");
 const cfg = JSON.parse(await fs.readFile("/tmp/x-post.json", "utf8"));

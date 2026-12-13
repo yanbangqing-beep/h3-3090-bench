@@ -5,7 +5,7 @@ const PATH = "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/no
 
 const task = await taskSpace("x stats " + Date.now());
 const page = await task.page("p1");
-await page.goto("https://x.com/qing392372");
+await page.goto("https://x.com/xiyou392372");
 await new Promise((r) => setTimeout(r, 6000));
 const info = await page.evaluate(() => {
   const t = document.body.innerText;

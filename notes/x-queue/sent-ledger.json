@@ -1,6 +1,14 @@
 {
  "sent": [
   "2026-12-11 18:00 22-1800-single-ts.json",
-  "2026-12-12 09:05 07-0905-three-step.json"
+  "2026-12-12 09:05 07-0905-three-step.json",
+  "2026-12-12 10:30 27-1030-quote-codec.json",
+  "2026-12-12 12:00 24-1200-cheatsheet.json",
+  "2026-12-12 16:30 28-1630-quote-ultraframe.json",
+  "2026-12-12 21:30 12-1250-md5.json",
+  "2026-12-13 10:00 29-1300-ts-interval.json",
+  "2026-12-13 11:00 31-1311-ncnn-vram.json",
+  "2026-12-13 14:00 32-1314-prefixstream.json",
+  "2026-12-13 16:00 30-1316-audio-guide.json"
  ]
 }

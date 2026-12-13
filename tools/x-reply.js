@@ -74,12 +74,12 @@ if (!cfg.send) {
   });
   await new Promise((r) => setTimeout(r, 9000));
   let after = threaded ? await ownParts() : await verifyText();
-  if (after === before) after = await ownReply(cfg.handle || "qing392372");
+  if (after === before) after = await ownReply(cfg.handle || "xiyou392372");
   console.log("matches after = " + after + (after > before ? "  POSTED" : "  NOT POSTED"));
   if (after > before) {
     let url = "";
     try {
-      await page.goto("https://x.com/" + (cfg.handle || "qing392372") + "/with_replies");
+      await page.goto("https://x.com/" + (cfg.handle || "xiyou392372") + "/with_replies");
       try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
       await new Promise((r) => setTimeout(r, 2500));
       url = await page.evaluate((n) => {

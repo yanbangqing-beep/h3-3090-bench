@@ -1,6 +1,6 @@
 // X 账号只读体检：关注数、粉丝数，以及 pinned 线程当前写到第几条。
 // 用法：先把任务参数写进 /tmp/x-task.json，再 `~/.local/bin/ego-browser nodejs < tools/x-status.js`
-//   {"handle":"qing392372","threadTweet":"https://x.com/.../status/..."}
+//   {"handle":"xiyou392372","threadTweet":"https://x.com/.../status/..."}
 const fs = await import("node:fs/promises");
 const cfg = JSON.parse(await fs.readFile("/tmp/x-task.json", "utf8"));
 const task = await taskSpace("x status " + new Date().toISOString().slice(11, 19).replace(/:/g, ""));

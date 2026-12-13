@@ -26,7 +26,7 @@ for (const q of queries) {
     })
   );
   for (const r of rows) {
-    if (!r.link || r.link.includes("/qing392372/")) continue;
+    if (!r.link || r.link.includes("/xiyou392372/")) continue;
     const m = r.link.match(/\/([^/]+)\/status\/(\d+)/);
     if (!m) continue;
     const key = m[2];

@@ -29,7 +29,7 @@ for (const q of queries) {
   );
   for (const r of rows) {
     const m = r.link.match(/\/([^/]+)\/status\/(\d+)/);
-    if (!m || m[1] === "qing392372") continue;
+    if (!m || m[1] === "xiyou392372") continue;
     if (seen.has(m[2])) continue;
     const n = r.likes.endsWith("K") ? parseFloat(r.likes) * 1000 : parseFloat(r.likes) || 0;
     const hrs = r.when ? (now - Date.parse(r.when)) / 36e5 : 99;

@@ -79,17 +79,17 @@ def main():
             print("   skip: over limit"); continue
         is_quote = bool(j.get("quote"))
         if is_quote:
-            cfg = {"handle": j.get("handle", "qing392372"), "text": j["text"], "quote": j["quote"], "send": True, "probe": False, "probeText": False}
+            cfg = {"handle": j.get("handle", "xiyou392372"), "text": j["text"], "quote": j["quote"], "send": True, "probe": False, "probeText": False}
             tmp = pathlib.Path("/tmp") / "x-quote.json"
             script = QUOTE_JS
         else:
-            cfg = {"handle": j.get("handle", "qing392372"), "text": j["text"], "image": j.get("image"), "send": True}
+            cfg = {"handle": j.get("handle", "xiyou392372"), "text": j["text"], "image": j.get("image"), "send": True}
             tmp = pathlib.Path("/tmp") / "x-post.json"
             script = POST_JS
         tmp.write_text(json.dumps(cfg, ensure_ascii=False))
         r = subprocess.run([str(EGO), "nodejs"], stdin=open(script), capture_output=True, text=True, timeout=420)
         out = (r.stdout or "") + (r.stderr or "")
-        ok = "POSTED" in out
+        ok = ("POSTED" in out) and ("NOT POSTED" not in out)
         print("   ", "POSTED" if ok else "FAILED", out.strip().splitlines()[-1][:120] if out.strip() else "")
         if ok:
             led["sent"].append(key)

@@ -18,7 +18,7 @@ async function own() {
     const links = [...a.querySelectorAll('a[href*="/status/"]')]
       .map((x) => (x.getAttribute("href") || "").replace(/\/analytics$/, ""))
       .filter((h) => /^\/[^/]+\/status\/\d+$/.test(h));
-    const own = links.find((h) => h.includes("/qing392372/status/")) || links[links.length - 1] || "";
+    const own = links.find((h) => h.includes("/xiyou392372/status/")) || links[links.length - 1] || "";
     return { href: own, text: (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").trim().slice(0, 40) };
   }));
 }

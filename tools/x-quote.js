@@ -1,5 +1,5 @@
 // 引用转发：引用一条已有的帖，加自己的评论。
-// 控制文件 /tmp/x-quote.json：{"handle":"qing392372","quote":"https://x.com/someone/status/123","text":"...","send":true}
+// 控制文件 /tmp/x-quote.json：{"handle":"xiyou392372","quote":"https://x.com/someone/status/123","text":"...","send":true}
 const fs = await import("node:fs/promises");
 const cfg = JSON.parse(await fs.readFile("/tmp/x-quote.json", "utf8"));
 const weight = [...cfg.text].reduce((n, c) => n + (c.codePointAt(0) > 0x2000 ? 2 : 1), 0);

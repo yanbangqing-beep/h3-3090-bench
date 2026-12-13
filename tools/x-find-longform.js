@@ -29,7 +29,7 @@ for (const q of queries) {
     })
   );
   for (const r of rows) {
-    if (!r.link || r.link.includes("/qing392372/")) continue;
+    if (!r.link || r.link.includes("/xiyou392372/")) continue;
     if (seen.has(r.link)) continue;
     const n = r.likes.endsWith("K") ? parseFloat(r.likes) * 1000 : parseFloat(r.likes) || 0;
     if (n < 30) continue;
