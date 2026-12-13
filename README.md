@@ -15,6 +15,13 @@ Three things that are easy to get wrong, and that every table below depends on:
 | Restarting ComfyUI resets the clock | Cold costs **2.0×** the warm run — it is the OS file cache, not the app |
 | A 16 GB card cannot do this | Capped to ~16 GB it still finishes: **38.0 s**, 17.4 GB peak, +6% against the cold baseline |
 
+**The one finding we did not expect.** Mount a reference video and the timestamp cut
+stops firing. Seed 42 turns the hard cut into a gradient tint (red 1.25 → peak 2.0 →
+gone by 2.75); seed 7 ignores the cut entirely. Same prompt without the reference
+video: hard cuts at **2.04 s** and **4.12 s** against targets of 2.0 and 4.0. Two seeds
+plus one control — if you need a cut on the beat, do not mount a reference video.
+Evidence and raw runs: [`notes/h3-timestamp-cuts.md`](notes/h3-timestamp-cuts.md).
+
 每天一条实测，正结果和负结果都发（中文）：[@xiyou392372](https://x.com/xiyou392372)。
 
 ![Every measured config on one card](h3-3090-cheat-sheet-v2.png)
