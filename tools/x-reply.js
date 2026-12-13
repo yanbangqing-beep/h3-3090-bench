@@ -38,8 +38,9 @@ if (!cfg.send) {
   console.log("DRY RUN\n" + cfg.text);
 } else {
   const threaded = cfg.rootTweet && cfg.rootTweet !== cfg.parentTweet;
+  if (needle.length < 6) { console.log("abort: needle 太短 needle=" + JSON.stringify(needle)); process.exit(0); }
   const before = threaded ? await ownParts() : await verifyText();
-  console.log("matches before = " + before);
+  console.log("matches before = " + before + " needle=" + JSON.stringify(needle));
   if (before > 0) { console.log("abort: 该帖下已有同样文字，跳过（防重复）"); process.exit(0); }
 
   await page.goto(cfg.parentTweet);
