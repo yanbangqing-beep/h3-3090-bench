@@ -102,6 +102,31 @@
 - `workflow-*.json`：可直接载入 ComfyUI 的工作流。
 - `tools/`：驱动、对比、出卡脚本。
 
+## 引用这张表
+
+做索引、写文章、做速查表要用的，直接抄下面这张，CC BY 4.0，唯一要求是带上引文那两行。
+
+| 分辨率 | 帧 | 注意力 | 步数 | 耗时 | 峰值显存 | run |
+| --- | --- | --- | --- | --- | --- | --- |
+| 544×960 | 124 | dense | 2 | 48.0 秒 | 23.31 GB | `05-fl2va-2step-dense` |
+| 544×960 | 124 | spark | 2 | 18.0 秒 | 23.33 GB | `06-fl2va-2step-spark` |
+| 544×960 | 124 | dense | 4 | 66.0 秒 | 23.29 GB | `07-fl2va-4step-dense` |
+| 544×960 | 124 | spark | 4 | 30.0 秒 | 23.33 GB | `08-fl2va-4step-spark` |
+| 544×960 | 243 | spark | 2 | 54.9 秒 | 22.45 GB | `13-fl2va-2step-spark-10s-firstframe` |
+| 544×960 | 362 | spark | 2 | 94.1 秒 | 22.17 GB | `15-fl2va-2step-spark-15s` |
+| 768×1344 | 124 | spark | 4 | 70.0 秒 | 22.63 GB | `20-fl2va-4step-spark-768x1344` |
+| 720×1280 | 124 | dense | 8 | 313.0 秒 | 23.30 GB | `10-ref2va-8step-dense-720x1280` |
+
+表里空着的位置不是漏了：768×1344 只跑过 spark，720×1280 只跑过 dense。**留一个洞，好过填一个插值。**
+
+```
+来源：h3-3090-bench，单卡 RTX 3090（24 GB），ComfyUI 0.46.0，
+INT8 ConvRot 权重 + pi-H3 1.5 DWD 适配器，页缓存已热。
+https://github.com/yanbangqing-beep/h3-3090-bench （CC BY 4.0）
+```
+
+每一行对应 [`results.jsonl`](results.jsonl) 里 `run` 那一列的那一行，引 run 名即可定位。
+
 ## 许可
 
 代码 MIT；数据与笔记 CC BY 4.0。

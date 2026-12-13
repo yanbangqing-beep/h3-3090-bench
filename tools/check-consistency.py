@@ -57,6 +57,36 @@ for row in text.splitlines():
         if re.match(r"^[0-9]{2}-", tok):
             problems.append(f"unlinked run id `{tok}` in a table row")
 
+# 4. The "Citing this data" table is a promise: every row must match its run.
+by_label = {}
+for line in lines:
+    if line.strip():
+        r = json.loads(line)
+        by_label[r["label"]] = r
+
+CITE = ROOT / "README.md"
+CITE_ZH = ROOT / "README.zh.md"
+row_re = re.compile(r"^\|\s*([0-9]+)×([0-9]+)\s*\|\s*([0-9]+)\s*\|\s*(dense|spark)\s*\|\s*([0-9]+)\s*\|\s*([0-9.]+)\s*(?:s|秒)\s*\|\s*([0-9.]+)\s*GB\s*\|\s*`([^`]+)`")
+for path in (CITE, CITE_ZH):
+    if not path.exists():
+        continue
+    body = path.read_text()
+    rows = [ln for ln in body.splitlines() if row_re.match(ln)]
+    if not rows:
+        problems.append(f"{path.name}: no citing table rows found (table moved or broken)")
+        continue
+    for row in rows:
+        w, h, frames, attn, steps, secs, vram, label = row_re.match(row).groups()
+        run = by_label.get(label)
+        if run is None:
+            problems.append(f"{path.name}: citing row names `{label}`, not in results.jsonl")
+            continue
+        want = (f"{run['width']}×{run['height']}", str(run["frames"]), run["attention"],
+                str(run["steps"]), float(run["render_s"]), float(run["vram_peak_gb"]))
+        got = (f"{w}×{h}", frames, attn, steps, float(secs), float(vram))
+        if want != got:
+            problems.append(f"{path.name}: citing row `{label}` says {got}, results.jsonl says {want}")
+
 if problems:
     print("\n".join(problems))
     print(f"\nresults.jsonl: {total} runs")

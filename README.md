@@ -461,6 +461,36 @@ Measured 2026-12-07; cross-engine section 2026-12-08. Hardware and numbers only 
 - [tela-modes-lora-provenance.md](notes/tela-modes-lora-provenance.md) — capability matrix, LoRA fold vs branch results, and where each weight file actually came from (checked by exact byte size).
 - [helio-h3-ultra.md](notes/helio-h3-ultra.md) — the Helio sub-3-bit H3 release, its real VRAM caps, and the 7.80 GB emulation trick.
 
+## Citing this data
+
+If you keep an index, an article or a cheat sheet and want these numbers, copy the table
+below verbatim. It is CC BY 4.0; the only requirement is the one line under it.
+
+| Resolution | Frames | Attention | Steps | Wall clock | Peak VRAM | run |
+| --- | --- | --- | --- | --- | --- | --- |
+| 544×960 | 124 | dense | 2 | 48.0 s | 23.31 GB | `05-fl2va-2step-dense` |
+| 544×960 | 124 | spark | 2 | 18.0 s | 23.33 GB | `06-fl2va-2step-spark` |
+| 544×960 | 124 | dense | 4 | 66.0 s | 23.29 GB | `07-fl2va-4step-dense` |
+| 544×960 | 124 | spark | 4 | 30.0 s | 23.33 GB | `08-fl2va-4step-spark` |
+| 544×960 | 243 | spark | 2 | 54.9 s | 22.45 GB | `13-fl2va-2step-spark-10s-firstframe` |
+| 544×960 | 362 | spark | 2 | 94.1 s | 22.17 GB | `15-fl2va-2step-spark-15s` |
+| 768×1344 | 124 | spark | 4 | 70.0 s | 22.63 GB | `20-fl2va-4step-spark-768x1344` |
+| 720×1280 | 124 | dense | 8 | 313.0 s | 23.30 GB | `10-ref2va-8step-dense-720x1280` |
+
+Cells that do not exist here are not missing from this table by accident: 768×1344 was
+only run with spark, and 720×1280 only with dense. We would rather leave a hole than
+interpolate one.
+
+```
+Source: h3-3090-bench, single RTX 3090 (24 GB), ComfyUI 0.46.0,
+INT8 ConvRot checkpoint + pi-H3 1.5 DWD adapter, warm page cache.
+https://github.com/yanbangqing-beep/h3-3090-bench (CC BY 4.0)
+```
+
+Every row is one line in [`results.jsonl`](results.jsonl) under the `run` label shown, so
+that label is a stable citation for a single cell. If a number here ever changes, the commit says why and
+the old row stays in the history.
+
 ## License
 
 Scripts, workflow JSON and the generator in `tools/` are MIT, see [LICENSE](LICENSE).
