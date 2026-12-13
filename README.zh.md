@@ -97,6 +97,7 @@
 ## 文件与数据
 
 - `results.jsonl`：每次 run 一条，`label` / `render_s` / `vram_peak_gb` / `secs` / `frames` / `steps`。
+- `TROUBLESHOOTING.md`：十条踩过的坑，按报错/症状查——缺 8 步适配器、冷启动慢一倍、16 GB 上限、挂参考视频后时间码失效、S1/S2 不分声音。
 - `notes/`：每条约 3000 字的单题笔记，含失败过程和产不出结论的尝试。
 - `notes/claims-and-evidence.md`：对外引用过的每个数字 → 对应的 run。
 - `workflow-*.json`：可直接载入 ComfyUI 的工作流。
