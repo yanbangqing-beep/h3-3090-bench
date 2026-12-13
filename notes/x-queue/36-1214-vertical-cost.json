@@ -1,7 +1,7 @@
 {
  "date": "2026-12-14",
  "slot": "12:00",
- "text": "竖屏 1080p 不是免费翻倍。\n\n同一段 5 秒片，544×960 升到 720×1280（像素 1.76 倍）：\ndense 4 步 66 秒 → 142 秒，2.15 倍；\nspark 4 步 36 秒 → 82 秒，2.29 倍。\n峰值显存都在 23.8G 上下，卡的是算力，不是显存。\n\n做竖屏短剧，先在 544×960 把镜头定完，再升分辨率出片。",
- "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/vertical-720p-cost.png",
+ "text": "15 秒竖屏 1080p，3090 能出，但别用 dense。\n\n720×1280、362 帧、4 步：\ndense 13.9 分钟；\nspark 5.7 分钟，省 59%。\n峰值显存都是 23.9G。\n\n帧数只比 5 秒版多 2.9 倍，dense 时间却多 5.9 倍——长片的开销不在分辨率，在长度。\n15 秒以上先用 spark 跑，定完镜头再上 dense 补。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/vertical-15s-cost.png",
  "send": true
 }
