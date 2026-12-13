@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-14",
+ "slot": "21:30",
+ "text": "2 步省下来的时间，有三成又还给了解码。\n\n同一段 5 秒 720×1280：全程 67.6 秒 = 采样 47.5 + 视频解码 14.9 + 存盘 4.9；480×832 是 40.8 = 20.2 + 7.6 + 3.5。\n\n解码按像素走，稳定占 25–30%。所以「不算解码」的秒数和真正出片是两个数，比快慢前先说清哪一段。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/time-split.png",
+ "handle": "xiyou392372",
+ "send": true
+}
