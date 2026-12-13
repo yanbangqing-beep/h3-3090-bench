@@ -5,6 +5,8 @@ pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
 
 Everything here was produced on the same machine with the same prompt and seed.
 
+每天一条实测，正结果和负结果都发（中文）：[@xiyou392372](https://x.com/xiyou392372)。
+
 ## Start here: reproduce a number in three steps
 
 1. Load `workflow-544x960-124f-2step-spark.json` into ComfyUI (API format, 17 nodes,
