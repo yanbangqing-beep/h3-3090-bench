@@ -45,6 +45,9 @@ Three notes that the table does not show, all of which cost us a re-run to learn
   card, i.e. fewer pixels but 2.3× the wall clock, and no cold/warm split at all because the model was
   evicted between runs. Those two runs are **not** in `results.jsonl`: a shared card changes the number.
   If you are comparing against this table, check `nvidia-smi` first — an idle card is part of the config.
+  On 12-13 the block was a separate long-lived process (`pi-h3/.venv/bin/python`, 14.9 GB) sitting outside
+  ComfyUI, so freeing ComfyUI's own cache would not have been enough — check `--query-compute-apps`, not just
+  the ComfyUI queue.
 
 ## A cost curve, so you can predict your own case
 
