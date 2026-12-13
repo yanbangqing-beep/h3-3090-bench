@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-16",
+ "slot": "21:30",
+ "text": "想复核我们这些数，四行就够。\n\n同一段 prompt、seed 42、124 帧、int8 pruned 权重：\n480×832 dense 54 秒 / spark 28 秒\n720×1280 142 / 82\n1080×1920 482 / 204\n时间按 ±5% 读（同配置重跑差 4.7 秒）。\n\n跑法在仓库 bench.py，一条 spec 一个配置，结果写 results.jsonl。",
+ "image": null,
+ "handle": "xiyou392372",
+ "send": true
+}
