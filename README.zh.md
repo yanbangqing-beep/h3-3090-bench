@@ -50,6 +50,8 @@
 | 15 秒 544×960，2 步 | 94.1 秒 | 22.2 GB |
 | 5 秒，压到约 16 GB 卡（软上限） | 38.0 秒 | 17.4 GB |
 
+以上是 3090 的数。别的卡上的同类测量、以及怎么把自己的数加进去，在 [`HARDWARE.md`](./HARDWARE.md)：一行一张卡/一套栈，栈写在行里，数字才可比。
+
 每一行都是 `results.jsonl` 里的一条 `label`，`render_s` 与 `vram_peak_gb` 原始值都在那；
 `notes/claims-and-evidence.md` 记着每个对外数字出自哪一次 run。
 

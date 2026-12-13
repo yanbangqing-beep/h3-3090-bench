@@ -68,6 +68,10 @@ Grab the packed kit instead if you prefer a download: **[repro kit v1.0.0](https
 Every row above is a `label` in `results.jsonl` with its `render_s` and `vram_peak_gb`;
 `notes/claims-and-evidence.md` maps each public number to the run it came from.
 
+These are the 3090's rows. The same measurements on other cards — and how to add yours — live in
+[`HARDWARE.md`](./HARDWARE.md); one row per card/stack, with the stack in the row so the numbers are
+comparable.
+
 One constraint the table cannot show: the 2-step adapter and a 4-bit checkpoint are
 mutually exclusive. Pick one; there is no combination that gives you both.
 

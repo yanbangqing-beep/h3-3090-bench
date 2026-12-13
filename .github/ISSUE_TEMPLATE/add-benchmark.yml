@@ -1,0 +1,94 @@
+name: Add a benchmark row
+description: One measured H3 run on your card, for HARDWARE.md
+title: "[bench] <card> — <case>"
+labels: ["benchmark"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One row per card/stack. If you have a batch of runs, one issue is fine — put the extra cases in
+        the table at the bottom. Numbers from a cold cache and a warm cache are different rows, not a
+        disagreement: say which one you measured.
+  - type: input
+    id: card
+    attributes:
+      label: Card and VRAM
+      description: Exact model plus MiB as reported by nvidia-smi.
+      placeholder: RTX 3090, 24,122 MiB
+    validations:
+      required: true
+  - type: input
+    id: host
+    attributes:
+      label: OS, driver, system RAM
+      placeholder: Ubuntu 24.04, driver 620.73.04, 31 GB
+    validations:
+      required: true
+  - type: input
+    id: comfy
+    attributes:
+      label: ComfyUI version and commit
+      description: The commit matters — VRAM estimates changed between releases.
+      placeholder: 0.46.0 (a277b5b)
+    validations:
+      required: true
+  - type: input
+    id: stack
+    attributes:
+      label: Sampling stack
+      description: Adapter and step count, attention backend, and the checkpoints by filename.
+      placeholder: pi-H3 1.5 2-step DWD adapter, Spark-H3 0.2.0, fl2va_pruned_int8_convrot + qwen3vl_32b nvfp4_awq
+    validations:
+      required: true
+  - type: input
+    id: case
+    attributes:
+      label: Case
+      description: Resolution × frames × steps, and the clip length in seconds.
+      placeholder: 544×960, 124 frames (5.17 s), 2 steps
+    validations:
+      required: true
+  - type: input
+    id: timing
+    attributes:
+      label: Wall clock
+      placeholder: 18.0 s warm / 36.0 s cold
+    validations:
+      required: true
+  - type: input
+    id: vram
+    attributes:
+      label: Peak VRAM
+      description: Say how you measured it — nvidia-smi polling interval, or the runner's own sampling.
+      placeholder: 23.33 GB, nvidia-smi at 100 ms
+    validations:
+      required: true
+  - type: textarea
+    id: table
+    attributes:
+      label: Extra cases
+      description: Optional. One line per case, markdown table or plain text.
+      render: text
+    validations:
+      required: false
+  - type: textarea
+    id: surprises
+    attributes:
+      label: Anything that cost you a re-run
+      description: Cold-cache traps, node-cache hits, flags that changed nothing, failures. These are the most useful part.
+    validations:
+      required: false
+  - type: input
+    id: raw
+    attributes:
+      label: Raw log or results file
+      description: A gist, a repo path, anything traceable. Rows without a traceable source stay out of the table.
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Attribution
+      options:
+        - label: You may quote these numbers in HARDWARE.md and link to this issue.
+          required: true
