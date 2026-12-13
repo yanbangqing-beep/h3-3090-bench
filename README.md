@@ -2,10 +2,18 @@
 
 **English** | [简体中文](./README.zh.md)
 
-Measured wall-clock times and VRAM peaks for MiniMax H3 video generation with the
-pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
+One machine, one prompt, one seed, the pi-H3 1.5 step-distilled adapters in ComfyUI:
+**18.0 s** for a 5-second clip with audio, **94.1 s** for 15 seconds at 768×1344, both
+peaking around **22 GB** on a single 24 GB card. The same 5-second run takes **36.0 s**
+when the weights are cold.
 
-Everything here was produced on the same machine with the same prompt and seed.
+Three things that are easy to get wrong, and that every table below depends on:
+
+| You would expect | The runs show |
+|---|---|
+| Sparse attention buys memory | It buys **time**: 2.1× at 8 steps, VRAM peak unchanged |
+| Restarting ComfyUI resets the clock | Cold costs **2.0×** the warm run — it is the OS file cache, not the app |
+| A 16 GB card cannot do this | Capped to ~16 GB it still finishes: **38.0 s**, 17.4 GB peak, +6% against the cold baseline |
 
 每天一条实测，正结果和负结果都发（中文）：[@xiyou392372](https://x.com/xiyou392372)。
 
@@ -53,9 +61,8 @@ Grab the packed kit instead if you prefer a download: **[repro kit v1.0.0](https
 Every row above is a `label` in `results.jsonl` with its `render_s` and `vram_peak_gb`;
 `notes/claims-and-evidence.md` maps each public number to the run it came from.
 
-Three things that are easy to get wrong elsewhere: sparse attention is 2.1× at 8 steps
-and saves **time, not memory**; the 2-step adapter and a 4-bit checkpoint are mutually
-exclusive; and a 16 GB soft cap costs 6% wall clock, not a rejected run.
+One constraint the table cannot show: the 2-step adapter and a 4-bit checkpoint are
+mutually exclusive. Pick one; there is no combination that gives you both.
 
 **Two timings, not one.** "Restart ComfyUI" does not clear the OS file cache, so the same
 run costs very different wall-clock time depending on whether the weights are already in
@@ -329,6 +336,10 @@ It runs, and the cost is small: **about 1.06x** against the same cold-start base
 GPU utilisation drops to 54% while weights stream from system RAM, but the wall clock
 barely moves. This is a software cap, not a real 16 GB card, so treat it as a lower
 bound on what 16 GB allows.
+
+Two numbers exist for this run on purpose: `results.jsonl` records
+`vram_peak_gb: 17.01` from the runner's own sampler, while the nvidia-smi trace peaks
+at 17.42 GB. The tables in this file quote the trace.
 
 ### Residency (can an LLM live next to H3?)
 
