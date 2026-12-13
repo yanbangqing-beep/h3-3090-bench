@@ -73,6 +73,13 @@ else {
     await new Promise((r) => setTimeout(r, 3000));
   }
 
+  if (cfg.probe === true) {
+    const n = await page.evaluate(() => document.querySelectorAll('div[data-testid="attachments"] img, div[data-testid="attachments"] video').length);
+    console.log("PROBE OK attachments=" + n + " (nothing posted)");
+    await task.finish({ keep: "all" });
+    process.exit(0);
+  }
+
   const st = await page.evaluate(() => {
     const b = document.querySelector('button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]');
     return b ? b.disabled : null;

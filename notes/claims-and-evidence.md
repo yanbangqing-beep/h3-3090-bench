@@ -7,8 +7,8 @@ Every number the account quotes, with the run it came from. If a row says *autho
 | 3090, 544×960, 5.17 s (124f), 2-step FL2VA + sparse, weights resident | **18.0 s** | `24-fl2va-2step-spark-5s-warm-seed43` | 2026-12-07 |
 | same, cold start (weights not yet in page cache) | **36.0 s** | `23-fl2va-2step-spark-5s-coldctl` | 2026-12-07 |
 | same, capped to 16 GB via `--reserve-vram 8` | **38.0 s**, peak **17.42 GB** | `21-fl2va-2step-spark-16g-emul` | 2026-12-07 |
-| 768×1344, 5 s, 2-step / 4-step | **58.0 / 70.0 s** | `10-…-720x1280` family | 2026-11 |
-| 768×1344, 15.08 s (362f) | **94.1 s** | `15s-362f` run | 2026-11 |
+| 768×1344, 5 s, 2-step / 4-step | **58.0 / 70.0 s** | `19-…-768x1344`, `20-…-768x1344` | 2026-12 |
+| 544×960, 15.08 s (362f) | **94.1 s** | `15-fl2va-2step-spark-15s` | 2026-12 |
 | `--vram-headroom 1`, same clip | **18.0 s / 22912 MiB** (warm); 38.0 s / 22996 MiB (new process) | `26-…-headroom1-seed43`, `25-…-headroom1-seed42` | 2026-12-07 |
 | `--reserve-vram 8` | **17.4 GB peak, 38.0 s** vs 36.0 s | `21-fl2va-2step-spark-16g-emul` | 2026-12-07 |
 | prompt length 1466 chars vs 2 lines | **+2.1 s** (38.1 vs 36.0 cold) | `22-…-longprompt-5s` | 2026-12-07 |

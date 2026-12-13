@@ -3,7 +3,7 @@
 **English** | [简体中文](./README.zh.md)
 
 One machine, one prompt, one seed, the pi-H3 1.5 step-distilled adapters in ComfyUI:
-**18.0 s** for a 5-second clip with audio, **94.1 s** for 15 seconds at 768×1344, both
+**18.0 s** for a 5-second clip with audio, **94.1 s** for 15 seconds at 544×960, both
 peaking around **22 GB** on a single 24 GB card. The same 5-second run takes **36.0 s**
 when the weights are cold.
 
@@ -62,7 +62,7 @@ Grab the packed kit instead if you prefer a download: **[repro kit v1.0.0](https
 | 5 s 544×960, 2-step + sparse | **18.0 s** warm / 36.0 s cold | 23.3 GB |
 | 5 s 768×1344, 2-step | **58.0 s** | 23.2 GB |
 | 10 s 544×960, 2-step | 54.9 s | 22.5 GB |
-| 15 s 768×1344, 2-step | 94.1 s | 22.2 GB |
+| 15 s 544×960, 2-step | 94.1 s | 22.2 GB |
 | 5 s ~16 GB card (soft cap) | 38.0 s | 17.4 GB |
 
 Every row above is a `label` in `results.jsonl` with its `render_s` and `vram_peak_gb`;
