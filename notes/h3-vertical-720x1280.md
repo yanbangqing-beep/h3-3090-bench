@@ -49,3 +49,10 @@
 - 脚本 `/home/hunter/bench-h3/fhd_run.py`；结果已 append 到 `/home/hunter/bench-h3/results.jsonl`（这两行 `vram_peak` 字段是空的，峰值取自 `nvidia-smi` 采样）。
 - 跑之前 ComfyUI 占着 11 GB（pid 3117），用 `POST /free {"unload_models":true,"free_memory":true}` 释放到 1.2 GB 才跑得动；`curl` 不在远端 PATH，用 `python3 urllib` 发。
 - 卡片 `output/x-cards/vertical-1080p.png`（md5 见下）、成片 `output/x-media/vertical1080-spark.mp4`；已排 12-14 12:00（`38-1214-1200-vertical-1080p.json`，275 权重）。
+
+### 1080p 15 秒：跑不完（负结果）
+`38-ref2va-4step-spark-1080x1920-15s`（362 帧、4 步、spark、seed 42）：**`render_s: 1801.5` 是 `bench.py` 的 30 分钟超时，不是完成时间**，`error: "timeout"`、`out: null`、没有产出文件。
+- 过程观察：约第 11 分钟显存到 20.1G / GPU 92%；第 25 分钟 23.56G 但利用率只剩 **1%**——在显存里打转，不是算力瓶颈。
+- 对照：720p 同长度 spark 340.2 秒（5.7 分钟）。像素 ×2.23 × 帧数 ×2.92，线性外推 596 秒，实际 >1800 秒，差 3 倍以上。
+- 事后必须 `POST /free` 收尾：超时后 ComfyUI 那个 job 还挂着 23,116 MiB（pid 998726），`/queue` 已经空了但显存没还，free 之后回到 869 MiB。
+- 结论口径：**24G 单卡竖屏 1080p 的安全区是 5 秒左右；15 秒这档不要试。** 想要 1080 长片先降到 720p 或用分段拼接。
