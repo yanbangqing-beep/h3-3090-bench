@@ -3,7 +3,8 @@
 Every row here is one person's actual run, with the stack that produced it and a link to where the number
 lives. **Five rows you can trace are worth more than fifty you can't**, so the rule is strict: a row needs
 card, VRAM, ComfyUI + adapter + attention versions, a case (resolution × frames × steps), wall clock, and
-`nvidia-smi` peak. If the raw line isn't published, the row doesn't belong here.
+`nvidia-smi` peak. If the raw line isn't published, the row doesn't belong here — which is why every
+run id below is a link to the exact line in [`results.jsonl`](results.jsonl).
 
 To add yours: open an issue with the **Add a benchmark row** template (it asks for exactly those fields),
 or send a PR editing this file. Numbers on a different stack are fine — H3's numbers move 2× between
@@ -16,20 +17,20 @@ Linux, driver 620.73.04, 31 GB RAM, Ryzen 9 5900X. ComfyUI `0.46.0` (`a277b5b`),
 Checkpoints: `fl2va_pruned_int8_convrot` + `qwen3vl_32b nvfp4_awq` + `pi_h3_1_5_2step_dwd_adapter_int8_convrot`.
 "Warm" = weights already in the OS page cache; "cold" = first run after boot.
 
-| case | steps | attention | wall | peak | run id |
+| case | steps | attention | wall | peak | run id (links to the line in `results.jsonl`) |
 |---|---|---:|---|---:|---|
-| 544×960, 124f (5.17 s) | 2 | Spark | **18.0 s** (warm) | 23.33 GB | `06-fl2va-2step-spark` |
-| 544×960, 124f | 2 | Spark | 36.0 s (cold) | 22.68 GB | `23-…-coldctl` |
-| 544×960, 124f | 2 | dense | 48.0 s | 23.31 GB | `05-fl2va-2step-dense` |
-| 544×960, 124f | 4 | Spark | 30.0 s | 23.33 GB | `08-fl2va-4step-spark` |
-| 544×960, 124f | 4 | dense | 66.0 s | 23.29 GB | `07-fl2va-4step-dense` |
-| 768×1344, 124f | 2 | Spark | 58.0 s | 23.19 GB | `19-…-768x1344` |
-| 768×1344, 124f | 4 | Spark | 70.0 s | 22.63 GB | `20-…-768x1344` |
-| 544×960, 243f (10.1 s) | 2 | Spark | 54.9 s | 22.45 GB | `13-…-10s-firstframe` |
-| 544×960, 362f (15.08 s) | 2 | Spark | 94.1 s | 22.17 GB | `15-…-15s` |
-| 544×960, 362f (15.08 s) | 4 | Spark | 136.1 s | 22.60 GB | `18-…-15s` |
-| 544×960, 124f, `--reserve-vram 8` | 2 | Spark | 38.0 s | 17.01 GB | `21-…-16g-emul` |
-| ref2va, 544×960, 124f | 8 | dense → Spark | 132.1 → 62.0 s | 23.35 GB | `01`, `04` |
+| 544×960, 124f (5.17 s) | 2 | Spark | **18.0 s** (warm) | 23.33 GB | [`06-fl2va-2step-spark`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L2) |
+| 544×960, 124f | 2 | Spark | 36.0 s (cold) | 22.68 GB | [`23-…-coldctl`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L24) |
+| 544×960, 124f | 2 | dense | 48.0 s | 23.31 GB | [`05-fl2va-2step-dense`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L1) |
+| 544×960, 124f | 4 | Spark | 30.0 s | 23.33 GB | [`08-fl2va-4step-spark`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L4) |
+| 544×960, 124f | 4 | dense | 66.0 s | 23.29 GB | [`07-fl2va-4step-dense`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L3) |
+| 768×1344, 124f | 2 | Spark | 58.0 s | 23.19 GB | [`19-…-768x1344`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L20) |
+| 768×1344, 124f | 4 | Spark | 70.0 s | 22.63 GB | [`20-…-768x1344`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L21) |
+| 544×960, 243f (10.1 s) | 2 | Spark | 54.9 s | 22.45 GB | [`13-…-10s-firstframe`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L13) |
+| 544×960, 362f (15.08 s) | 2 | Spark | 94.1 s | 22.17 GB | [`15-…-15s`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L15) |
+| 544×960, 362f (15.08 s) | 4 | Spark | 136.1 s | 22.60 GB | [`18-…-15s`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L19) |
+| 544×960, 124f, `--reserve-vram 8` | 2 | Spark | 38.0 s | 17.01 GB | [`21-…-16g-emul`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L22) |
+| ref2va, 544×960, 124f | 8 | dense → Spark | 132.1 → 62.0 s | 23.35 GB | [`01`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L5), [`04`](https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/results.jsonl#L8) |
 
 Three notes that the table does not show, all of which cost us a re-run to learn:
 
