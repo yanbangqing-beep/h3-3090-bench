@@ -1,0 +1,57 @@
+name: 复现报告（跑通了 / 没跑通）
+description: 你按 README 或工具包跑了一遍，把你拿到的数字贴上来。跑不出来也请报，这比 star 有用。
+title: "[复现] <场景> — <你的耗时或显存>"
+labels: ["repro"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只需要填你实际看到的数字。跑不通、数对不上、README 写错，都是有效报告。
+
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: 结果
+      options:
+        - 跑通了，数字接近
+        - 跑通了，但数字差很多
+        - 跑不通 / 报错
+        - 只是在读，发现问题
+    validations:
+      required: true
+
+  - type: input
+    id: gpu
+    attributes:
+      label: 显卡与显存
+      placeholder: RTX 3090 24 GB / 4090 24 GB / A6000 48 GB …
+    validations:
+      required: true
+
+  - type: input
+    id: scenario
+    attributes:
+      label: 场景（对应 README 哪一行）
+      placeholder: 5 秒 544×960，2 步 + 稀疏，权重在显存 …
+
+  - type: input
+    id: measured
+    attributes:
+      label: 你测到的耗时 / 显存峰值
+      placeholder: 18.4 s / 23.1 GB
+
+  - type: textarea
+    id: detail
+    attributes:
+      label: 细节
+      description: 冷启动还是热缓存、步数、是不是同一条工作流、有没有开 reserve-vram。
+      placeholder: 冷启动，ComfyUI 刚重启；用的 workflow-544x960-124f-2step-spark.json，只换了 seed。
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: allow
+    attributes:
+      label: 可以引用吗
+      options:
+        - label: 可以把这条结果写进 repo 的复现记录（会标注来源）

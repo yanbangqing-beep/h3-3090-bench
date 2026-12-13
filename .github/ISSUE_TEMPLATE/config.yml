@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 单个数字想直接问
+    url: https://github.com/yanbangqing-beep/h3-3090-bench/blob/master/notes/claims-and-evidence.md
+    about: 每个对外引用的数字都对应一次 run，先在这里查 label，再开 issue。
