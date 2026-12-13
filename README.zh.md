@@ -44,6 +44,19 @@
 
    这里的 PSNR 在 RGB 上算，比 `ffmpeg` 的 Y 通道 PSNR 低 1–2 dB。两种数不要混进同一张表。
 
+## 跑之前先估一下
+
+`tools/plan.py` 用 `results.jsonl` 里**干净的**那几行拟合「耗时 ~ (像素×帧数)^指数 × 步数^指数」，强制显存余量和模拟小卡的行会被剔除，因为它们测的不是尺寸：
+
+```
+$ python3 tools/plan.py --width 768 --height 1344 --frames 124 --steps 2 --backend spark
+768x1344 124 frames, 2 steps, spark: about 58 s
+fit: time ~ (pixels x frames)^1.31 x steps^0.68, on 17 clean runs
+leave-one-out on our own runs: median +3%, worst 45%
+```
+
+它会把拟合在自己这批 run 上的留一误差一起打出来，目标超出实测范围时直接说「这是外推」。拟合不再能描述台账，CI 会失败。
+
 ## 一眼看数据
 
 | 场景 | 实际耗时 | 显存峰值 |

@@ -59,6 +59,20 @@ Grab the packed kit instead if you prefer a download: **[repro kit v1.0.0](https
    PSNR here is measured in RGB and reads 1–2 dB lower than `ffmpeg`'s PSNR on Y. Do not
    mix the two columns in one table.
 
+### Before you queue a run
+
+`tools/plan.py` fits wall clock against pixels x frames and step count, using only the clean runs in `results.jsonl` (runs that force VRAM headroom or emulate a smaller card are excluded, because they measure something other than size):
+
+```
+$ python3 tools/plan.py --width 768 --height 1344 --frames 124 --steps 2 --backend spark
+768x1344 124 frames, 2 steps, spark: about 58 s
+fit: time ~ (pixels x frames)^1.31 x steps^0.68, on 17 clean runs
+leave-one-out on our own runs: median +3%, worst 45%
+peak VRAM on 8 runs of comparable size: 22.13-23.30 GB on a 24 GB card
+```
+
+It prints the leave-one-out error of its own fit, and says so when a target sits outside the measured range instead of pretending to know. CI fails if the fit stops describing the ledger.
+
 ## At a glance
 
 | Case | Wall clock | VRAM peak |

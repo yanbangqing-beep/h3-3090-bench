@@ -11,6 +11,7 @@ Two failure modes this catches, both of which have bitten this repo before:
     python3 tools/check-consistency.py      # exit 1 on drift
 """
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -113,6 +114,38 @@ else:
             problems.append(f"cheat sheet row `{label}` says {secs} s / {mem} GB, results.jsonl says "
                             f"{run['render_s']} s / {run['vram_peak_gb']} GB")
     print(f"card: {linked} linked rows checked")
+
+# 6. The planner's fit has to stay honest: refit without each run and predict it back.
+try:
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("h3plan", ROOT / "tools" / "plan.py")
+    planner = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(planner)
+    by_backend = {}
+    for r in planner.load():
+        if r["_skip"]:
+            continue
+        by_backend.setdefault(r["attention"], []).append(r)
+    loo_all = []
+    for backend, basis in by_backend.items():
+        pts = [(r["width"] * r["height"] * r["frames"], r["steps"], r["render_s"]) for r in basis]
+        for i in range(len(pts)):
+            rest = pts[:i] + pts[i + 1:]
+            got = planner.fit(rest)
+            if not got:
+                continue
+            guess = math.exp(got[0]) * pts[i][0] ** got[1] * pts[i][1] ** got[2]
+            loo_all.append(abs(guess - pts[i][2]) / pts[i][2])
+    if loo_all:
+        loo_all.sort()
+        med = loo_all[len(loo_all) // 2]
+        worst = loo_all[-1]
+        print(f"planner: leave-one-out median {med:.0%}, worst {worst:.0%}")
+        if med > 0.30 or worst > 1.5:
+            problems.append(f"planner fit degraded: leave-one-out median {med:.0%}, worst {worst:.0%} "
+                            "(tools/plan.py no longer describes these runs)")
+except Exception as e:
+    problems.append(f"planner check could not run: {e}")
 
 if problems:
     print("\n".join(problems))
