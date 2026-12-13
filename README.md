@@ -24,6 +24,10 @@ Evidence and raw runs: [`notes/h3-timestamp-cuts.md`](notes/h3-timestamp-cuts.md
 
 每天一条实测，正结果和负结果都发（中文）：[@xiyou392372](https://x.com/xiyou392372)。
 
+![The 5-second run, actual output](docs/demo-5s.gif)
+
+*This is the output of the **18.0 s** row: 5.17 s, 544×960, 2-step + Spark attention, seed 42, audio included. GIF at 12 fps to keep the README light — the unmodified `h264` + `aac` file is [`clips/06-fl2va-2step-spark.mp4`](clips/06-fl2va-2step-spark.mp4) (1.9 MB) and is attached to [the release](https://github.com/yanbangqing-beep/h3-3090-bench/releases/tag/v1.0.0).*
+
 ![Every measured config on one card](h3-3090-cheat-sheet-v2.png)
 
 *One card: every measured config, the three negative results, and the two questions
