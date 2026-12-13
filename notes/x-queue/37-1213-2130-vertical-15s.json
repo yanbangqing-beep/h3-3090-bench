@@ -1,7 +1,7 @@
 {
  "date": "2026-12-13",
  "slot": "21:30",
- "text": "15 秒竖屏 1080p，3090 能出，但别用 dense。\n\n720×1280、362 帧、4 步：\ndense 13.9 分钟；\nspark 5.7 分钟，省 59%。\n峰值显存都是 23.9G。\n\n帧数只比 5 秒版多 2.9 倍，dense 时间却多 5.9 倍——长片的开销不在分辨率，在长度。\n15 秒以上先用 spark 跑，定完镜头再上 dense 补。",
- "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/vertical-15s-cost.png",
+ "text": "15 秒竖屏 1080p，3090 能出，但别用 dense。\n\n720×1280、362 帧、4 步：\ndense 13.9 分钟；\nspark 5.7 分钟，省 59%。\n峰值显存都是 23.9G。\n\n帧数只比 5 秒版多 2.9 倍，dense 时间却多 5.9 倍——长片的开销不在分辨率，在长度。\n15 秒以上先用 spark 跑，定完再上 dense 补。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-media/vertical15-dense.mp4",
  "send": true
 }
