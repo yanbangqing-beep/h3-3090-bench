@@ -1,5 +1,7 @@
 # MiniMax H3 on a single RTX 3090 (24 GB)
 
+**English** | [简体中文](./README.zh.md)
+
 Measured wall-clock times and VRAM peaks for MiniMax H3 video generation with the
 pi-H3 1.5 step-distilled adapters, run in ComfyUI on one RTX 3090.
 
