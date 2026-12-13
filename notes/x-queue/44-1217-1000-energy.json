@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-17",
+ "slot": "10:00",
+ "text": "本地跑一条 15 秒竖屏，电费一毛四。\n\n720×1280、362 帧、spark 4 步：5 分 17 秒，整机平均 299.6 瓦（598 次采样），耗电 0.026 度，按 0.55 元/度是 1.4 分钱。dense 同配置 13.9 分钟，按同功率估 0.08 度、4 分钱。\n\n所以真正的成本在等的时间，不在电。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/energy-15s.png",
+ "handle": "xiyou392372",
+ "send": true
+}
