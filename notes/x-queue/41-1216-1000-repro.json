@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-16",
+ "slot": "10:00",
+ "text": "同一条配置重跑两次，像素完全一样，md5 不一样。\n\n720×1280 dense 4 步 seed 42 跑两遍：全帧 SSIM 1.000、PSNR inf，md5 是 c36c6335… 和 821e9e86…；142.1 / 137.4 秒。\n\n但换步数就不行：同 seed 42 的 4 步对 8 步，PSNR 只 16 dB。seed 只管同配置复现。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/repro-repeat.png",
+ "handle": "xiyou392372",
+ "send": true
+}
