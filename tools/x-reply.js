@@ -27,11 +27,15 @@ async function ownReply(handle) {
     .filter((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n)).length, needle);
 }
 
+// Count tweets in the thread that already contain our text. It used to count every
+// article on the page, which is never zero, so every threaded reply aborted with
+// "duplicate" while nothing had been posted (hit on 2026-12-13).
 async function ownParts() {
   await page.goto(cfg.rootTweet);
   try { await page.waitForSelector('article[data-testid="tweet"]', { timeout: 20000 }); } catch (e) {}
   await new Promise((r) => setTimeout(r, 1500));
-  return page.evaluate(() => document.querySelectorAll('article[data-testid="tweet"]').length);
+  return page.evaluate((n) => [...document.querySelectorAll('article[data-testid="tweet"]')]
+    .filter((a) => (a.querySelector('div[data-testid="tweetText"]')?.textContent || "").replace(/\s+/g, "").includes(n)).length, needle);
 }
 
 if (!cfg.send) {
