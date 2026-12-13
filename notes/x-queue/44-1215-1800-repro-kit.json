@@ -1,0 +1,8 @@
+{
+ "date": "2026-12-15",
+ "slot": "18:00",
+ "text": "把这一个月的数据打成一个包了。\n\nv1.0.0 复现工具包：4 个工作流 + 11 个脚本 + results.jsonl + 每个数字的出处对照表，51 KB，下载即跑。\n\n5 秒 544×960 热缓存 18.0 秒、冷启动 36.0 秒、显存峰值 23.3 GB。冷热差一倍，这是各家数字对不上的主要原因。\n\ngithub.com/yanbangqing-beep/h3-3090-bench/releases/latest",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/coldwarm.png",
+ "handle": "xiyou392372",
+ "send": false
+}
