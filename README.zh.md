@@ -9,6 +9,8 @@ MiniMax H3 视频生成的实测耗时与显存峰值，pi-H3 1.5 步数蒸馏�
 
 ## 三分钟复现一个数字
 
+不想逐个拿文件的话，直接下打包好的 **[复现工具包 v1.0.0](https://github.com/yanbangqing-beep/h3-3090-bench/releases/latest)**：4 个工作流 + 11 个脚本 + `results.jsonl` + 数字出处对照表。
+
 1. 把 `workflow-544x960-124f-2step-spark.json` 载进 ComfyUI（API 格式，17 个节点，pi-H3 2 步适配器 + Spark 稀疏注意力）。
 2. 命令行提交，脚本会打印实际耗时和输出文件：
 

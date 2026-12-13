@@ -11,6 +11,8 @@ Everything here was produced on the same machine with the same prompt and seed.
 
 ## Start here: reproduce a number in three steps
 
+Grab the packed kit instead if you prefer a download: **[repro kit v1.0.0](https://github.com/yanbangqing-beep/h3-3090-bench/releases/latest)** — 4 workflows, 11 scripts, `results.jsonl`, and the evidence map.
+
 1. Load `workflow-544x960-124f-2step-spark.json` into ComfyUI (API format, 17 nodes,
    uses the pi-H3 2-step adapter and the Spark sparse-attention node).
 2. Submit it from the command line, which prints the wall clock and the output file:
