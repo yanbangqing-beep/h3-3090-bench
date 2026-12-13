@@ -1,0 +1,7 @@
+{
+ "date": "2026-12-14",
+ "slot": "12:00",
+ "text": "竖屏 1080p 不是免费翻倍。\n\n同一段 5 秒片，544×960 升到 720×1280（像素 1.76 倍）：\ndense 4 步 66 秒 → 142 秒，2.15 倍；\nspark 4 步 36 秒 → 82 秒，2.29 倍。\n峰值显存都在 23.8G 上下，卡的是算力，不是显存。\n\n做竖屏短剧，先在 544×960 把镜头定完，再升分辨率出片。",
+ "image": "/Volumes/Data/work_space/AI_deepseek_harness/bench/h3-3090/repo/output/x-cards/vertical-720p-cost.png",
+ "send": true
+}
