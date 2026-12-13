@@ -7,6 +7,10 @@ MiniMax H3 视频生成的实测耗时与显存峰值，pi-H3 1.5 步数蒸馏�
 
 每天一条实测，中文：[X @xiyou392372](https://x.com/xiyou392372)
 
+![一张图看全部配置与结论](h3-3090-cheat-sheet-v2.png)
+
+*一张图：全部测过的配置、三条负结果、两个还开着的疑问。由 `make-cheat-sheet-v2.py` 生成。*
+
 ## 三分钟复现一个数字
 
 不想逐个拿文件的话，直接下打包好的 **[复现工具包 v1.0.0](https://github.com/yanbangqing-beep/h3-3090-bench/releases/latest)**：4 个工作流 + 11 个脚本 + `results.jsonl` + 数字出处对照表。
