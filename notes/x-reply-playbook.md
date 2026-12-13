@@ -96,3 +96,9 @@
 6. 不要一上来就认错 + 承诺改进，那是最像客服的句式。
 
 判断标准：把回复读出声，如果像发布会念稿，就重写。
+
+## 2026-12-13 账号改名与两个坑
+- 账号已改名：`@qing392372` → **`@xiyou392372`**（显示名「溪游 see you」）。工具、队列 json 的 handle 已全量替换；旧链接访问会自动跳到新 handle。
+- 坑 1（引用帖误判）：引用**视频帖**时，发布后的卡片没有 `card.wrapper`，被引作者以自己的头像容器 `UserAvatar-Container-<handle>` + `videoPlayer` 出现。只看 `card.wrapper` 会误判「没引用」，我因此误删了两条本来引用正常的帖。判定要同时接受这两种形态。
+- 坑 2（runner 假成功）：`ok = "POSTED" in out` 会把 `NOT POSTED` 也算成功。已改成 `("POSTED" in out) and ("NOT POSTED" not in out)`。
+- 坑 3（选择器串味）：引用弹窗和首页输入框都有 `tweetTextarea_0` / `tweetButton`，必须限定 `[role="dialog"] ` 前缀，否则内容可能发成一条普通帖。

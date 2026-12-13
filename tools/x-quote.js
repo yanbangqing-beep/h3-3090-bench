@@ -24,9 +24,10 @@ const countOnProfile = async () => {
   return hit.count;
 };
 
+const DLG = '[role="dialog"]';
 const clickAt = async (sel) => {
   const box = await page.evaluate((s) => {
-    const el = document.querySelector(s);
+    const el = document.querySelector('[role="dialog"] ' + s) || document.querySelector(s);
     if (!el) return null;
     el.scrollIntoView({ block: "center" });
     const r = el.getBoundingClientRect();
@@ -61,13 +62,13 @@ else {
   await page.cdp("Input.dispatchMouseEvent", { type: "mousePressed", x: menuBox.x, y: menuBox.y, button: "left", clickCount: 1 });
   await page.cdp("Input.dispatchMouseEvent", { type: "mouseReleased", x: menuBox.x, y: menuBox.y, button: "left", clickCount: 1 });
   await new Promise((r) => setTimeout(r, 6000));
-  const hasComposer = await page.evaluate(() => !!document.querySelector('div[data-testid="tweetTextarea_0"]'));
+  const hasComposer = await page.evaluate(() => !!document.querySelector('[role="dialog"] div[data-testid="tweetTextarea_0"]'));
   console.log("composer present = " + hasComposer);
 
   const wantHandle = (cfg.quote || "").split("/status/")[0].split("/").pop();
   const quoted = await page.evaluate((h) => {
     if (document.querySelector('[data-testid="card.wrapper"], [data-testid="quoteTweet"]')) return true;
-    const ta = document.querySelector('div[data-testid="tweetTextarea_0"]');
+    const ta = document.querySelector('[role="dialog"] div[data-testid="tweetTextarea_0"]');
     const scope = ta ? ta.closest('[role="dialog"]') || document.body : document.body;
     const txt = scope.innerText || "";
     // 新版引用卡没有 card.wrapper：靠「引用对象作者出现在输入框同一容器里」判断
@@ -89,13 +90,13 @@ else {
 
   if (cfg.probe === true) { console.log("PROBE OK: quote composer reached, nothing posted"); await task.finish({ keep: "all" }); process.exit(0); }
 
-  await page.click('div[data-testid="tweetTextarea_0"]', { label: "focus composer" });
+  await page.click('[role="dialog"] div[data-testid="tweetTextarea_0"]', { label: "focus composer" });
   await new Promise((r) => setTimeout(r, 600));
   await page.cdp("Input.insertText", { text: cfg.text });
   await new Promise((r) => setTimeout(r, 1200));
 
   if (cfg.probeText === true) {
-    const typed = await page.evaluate(() => (document.querySelector('div[data-testid="tweetTextarea_0"]')?.innerText || "").replace(/\s+/g, " ").trim());
+    const typed = await page.evaluate(() => (document.querySelector('[role="dialog"] div[data-testid="tweetTextarea_0"]')?.innerText || "").replace(/\s+/g, " ").trim());
     const want = cfg.text.replace(/\s+/g, " ").trim();
     const ok = typed.includes(want.slice(0, 40));
     console.log("PROBE-TEXT " + (ok ? "OK" : "MISMATCH") + " typed=" + typed.length + "ch");
@@ -107,7 +108,7 @@ else {
   let st = null;
   for (let i = 0; i < 12; i++) {
     st = await page.evaluate(() => {
-      const b = document.querySelector('button[data-testid="tweetButton"]');
+      const b = document.querySelector('[role="dialog"] button[data-testid="tweetButton"]') || document.querySelector('button[data-testid="tweetButton"]');
       return b ? b.disabled : null;
     });
     if (st === false) break;
@@ -115,9 +116,27 @@ else {
   }
   console.log("button " + st);
   if (st !== false) { console.log("button not ready"); await task.finish({ keep: "all" }); process.exit(0); }
-  await page.evaluate(() => document.querySelector('button[data-testid="tweetButton"]').click());
+  await page.evaluate(() => { const b = document.querySelector('[role="dialog"] button[data-testid="tweetButton"]') || document.querySelector('button[data-testid="tweetButton"]'); b.click(); });
   await new Promise((r) => setTimeout(r, 9000));
   const after = await countOnProfile();
-  console.log("matches after = " + after + (after > 0 ? "  POSTED" : "  NOT POSTED"));
+  // 发布后必须确认引用卡真的挂上了：只看文字会把「发成纯文本」当成功。
+  let cardOk = false;
+  try {
+    await page.goto("https://x.com/" + cfg.handle);
+    await new Promise((r) => setTimeout(r, 7000));
+    cardOk = await page.evaluate((h) => {
+      const arts = [...document.querySelectorAll('article[data-testid="tweet"]')].slice(0, 3);
+      const mine = arts.find((a) => !!a.querySelector('[data-testid="card.wrapper"]')) || arts[0];
+      if (!mine) return false;
+      const hasCard = !!mine.querySelector('[data-testid="card.wrapper"]');
+      // 引用视频帖时没有 card.wrapper：靠被引作者的头像容器/视频组件判断
+      const embedded = [...mine.querySelectorAll('[data-testid^="UserAvatar-Container-"]')]
+        .some((e) => (e.getAttribute("data-testid") || "").includes(h));
+      const media = !!mine.querySelector('[data-testid="placementTracking"], [data-testid="videoPlayer"]');
+      return (hasCard || (embedded && media)) && ((mine.innerText || "").includes("@" + h) || embedded);
+    }, wantHandle);
+  } catch (e) {}
+  console.log("quote card after publish = " + cardOk);
+  console.log("matches after = " + after + (after > 0 && cardOk ? "  POSTED" : "  NOT POSTED"));
 }
 await task.finish({ keep: "all" });
