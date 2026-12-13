@@ -6,18 +6,10 @@ def f(sz,bold=False):
     if pathlib.Path(FP).exists(): return ImageFont.truetype(FP,sz,index=1 if bold else 0)
     return ImageFont.load_default()
 W=1080
-rows=[("544×960 124f 2 步 稀疏","18.0 s","23.34 G","warm；关掉同段 132.1 s",ACC),
-      ("544×960 124f 4 步 稀疏","30.0 s","23.34 G","",ACC),
-      ("544×960 124f 2 步 稠密","48.0 s","23.31 G","cold 36.0 s / warm 18.0 s",FG),
-      ("544×960 124f 4 步 稠密","66.0 s","23.29 G","",FG),
-      ("544×960 124f 8 步 稠密","132.1 s","23.31 G","ref2va 基线",FG),
-      ("768×1344 124f 2 步","58.0 s","23.19 G","竖屏",FG),
-      ("15 s 长镜 2 步","94.1 s","22.17 G","接缝靠重叠帧",FG),
-      ("10 s 首帧 2 步","54.9 s","—","I2VA",FG),
-      ("1920×1088 UltraFrame 2+1","106.6 s","23.30 G","3 步，跳过 5B 解码",WARN),
-      ("1920×1088 UltraFrame + Spark","102.1 s","23.29 G","稀疏只省 4%",WARN),
-      ("1920×1088 5B VAE 解码","195.6 s","23.29 G","同一张图，锐一档",MUT),
-      ("720×1280 124f 8 步 稠密","313.0 s","23.30 G","1080p 竖屏基线",FG)]
+import json
+spec = json.loads(pathlib.Path("cheat-sheet-rows.json").read_text())
+COLOR = {"ACC": ACC, "FG": FG, "WARN": WARN, "MUT": MUT}
+rows = [(r["cfg"], r["secs"], r["mem"], r["note"], COLOR[r["color"]]) for r in spec]
 H=206+len(rows)*56+430+180
 img=Image.new("RGB",(W,H),BG);d=ImageDraw.Draw(img)
 cols=[64,438,652,838]

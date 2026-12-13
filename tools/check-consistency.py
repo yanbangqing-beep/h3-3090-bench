@@ -87,6 +87,33 @@ for path in (CITE, CITE_ZH):
         if want != got:
             problems.append(f"{path.name}: citing row `{label}` says {got}, results.jsonl says {want}")
 
+# 5. The shareable card (cheat-sheet-rows.json) must quote the same numbers as the ledger.
+CARD = ROOT / "cheat-sheet-rows.json"
+if not CARD.exists():
+    problems.append("cheat-sheet-rows.json is missing; the card could be regenerated from stale numbers")
+else:
+    try:
+        card_rows = json.loads(CARD.read_text())
+    except Exception as e:
+        problems.append(f"cheat-sheet-rows.json does not parse: {e}")
+        card_rows = []
+    linked = 0
+    for row in card_rows:
+        label = row.get("label")
+        if not label:
+            continue
+        linked += 1
+        run = by_label.get(label)
+        if run is None:
+            problems.append(f"cheat sheet row `{row['cfg']}` cites {label}, not in results.jsonl")
+            continue
+        secs = float(row["secs"].split()[0])
+        mem = float(row["mem"].split()[0])
+        if abs(secs - float(run["render_s"])) > 0.05 or abs(mem - float(run["vram_peak_gb"])) > 0.05:
+            problems.append(f"cheat sheet row `{label}` says {secs} s / {mem} GB, results.jsonl says "
+                            f"{run['render_s']} s / {run['vram_peak_gb']} GB")
+    print(f"card: {linked} linked rows checked")
+
 if problems:
     print("\n".join(problems))
     print(f"\nresults.jsonl: {total} runs")

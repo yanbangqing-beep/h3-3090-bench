@@ -1,0 +1,14 @@
+[
+  {"label": "06-fl2va-2step-spark", "cfg": "544×960 124f 2 步 稀疏", "secs": "18.0 s", "mem": "23.33 G", "note": "warm；关掉同段 132.1 s", "color": "ACC"},
+  {"label": "08-fl2va-4step-spark", "cfg": "544×960 124f 4 步 稀疏", "secs": "30.0 s", "mem": "23.33 G", "note": "", "color": "ACC"},
+  {"label": "05-fl2va-2step-dense", "cfg": "544×960 124f 2 步 稠密", "secs": "48.0 s", "mem": "23.31 G", "note": "cold 36.0 s / warm 18.0 s", "color": "FG"},
+  {"label": "07-fl2va-4step-dense", "cfg": "544×960 124f 4 步 稠密", "secs": "66.0 s", "mem": "23.29 G", "note": "", "color": "FG"},
+  {"label": "01-ref2va-8step-dense", "cfg": "544×960 124f 8 步 稠密", "secs": "132.1 s", "mem": "23.35 G", "note": "ref2va 基线", "color": "FG"},
+  {"label": "19-fl2va-2step-spark-768x1344", "cfg": "768×1344 124f 2 步", "secs": "58.0 s", "mem": "23.19 G", "note": "竖屏", "color": "FG"},
+  {"label": "15-fl2va-2step-spark-15s", "cfg": "15 s 长镜 2 步", "secs": "94.1 s", "mem": "22.17 G", "note": "接缝靠重叠帧", "color": "FG"},
+  {"label": "13-fl2va-2step-spark-10s-firstframe", "cfg": "10 s 首帧 2 步", "secs": "54.9 s", "mem": "22.45 G", "note": "I2VA", "color": "FG"},
+  {"label": null, "cfg": "1920×1088 UltraFrame 2+1", "secs": "106.6 s", "mem": "23.30 G", "note": "3 步，跳过 5B 解码", "color": "WARN"},
+  {"label": null, "cfg": "1920×1088 UltraFrame + Spark", "secs": "102.1 s", "mem": "23.29 G", "note": "稀疏只省 4%", "color": "WARN"},
+  {"label": null, "cfg": "1920×1088 5B VAE 解码", "secs": "195.6 s", "mem": "23.29 G", "note": "同一张图，锐一档", "color": "MUT"},
+  {"label": "10-ref2va-8step-dense-720x1280", "cfg": "720×1280 124f 8 步 稠密", "secs": "313.0 s", "mem": "23.30 G", "note": "1080p 竖屏基线", "color": "FG"}
+]
